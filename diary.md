@@ -1,0 +1,1 @@
+(02/10/24) - I have learnt core concurrency concepts from reading a paper on teaching concurrency concepts while playing games. I plan to continue research on concurrency and game environments to further my understanding on both topics.
