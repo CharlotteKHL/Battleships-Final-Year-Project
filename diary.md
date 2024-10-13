@@ -1,1 +1,2 @@
 (02/10/24) - I have learnt core concurrency concepts from reading a paper on teaching concurrency concepts while playing games. I plan to continue research on concurrency and game environments to further my understanding on both topics.
+(07/10/24) - I have learnt how concepts of concurrency can apply to multiplayer game environments and decided it is something I want to include in my project. I plan to continue research on concurrency to narrow down my goals for my project.
