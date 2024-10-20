@@ -1,5 +1,6 @@
-(02/10/24) - I have learnt core concurrency concepts from reading a paper on teaching concurrency concepts while playing games. I plan to continue research on concurrency and game environments to further my understanding on both topics.
-(07/10/24) - I have learnt how concepts of concurrency can apply to multiplayer game environments and decided it is something I want to include in my project. I plan to continue research on concurrency to narrow down my goals for my project.
-(08/10/24) - I have done more research on concurrency, learning how threads are used to achieve it and the benefits and hazards of threads. I plan to continue research on concurrency and its difference to parallelism.
-(10/10/24) - I have learnt about parallelism and its relation to concurrency as a concept. Additionally I have learnt about how synchronization is important and how it is done, including advantages and disadvantages of message passing. 
-    I plan to continue research on implementation of threads and game environments.
+| Date | Goals completed | Goals to focus on |
+| ------ | ------ | ------ |
+|(10/10/24)|<ul><li>Learnt about parallelism and its relation to concurrency as a concept through reading articles</li><br><li>Learnt about how synchronization is important and how it is done, including advantages and disadvantages of message passing</li><br><li>Added goal to explore message passing in my project plan</li></ul>|<ul><li>To continue research on implementation of threads and game environments using books and articles</li></ul>|
+|(08/10/24)|<ul><li>Completed more research on concurrency, how threads are used to achieve it and the benefits and hazards of threads</li></ul>|<ul><li>To continue research on concurrency and its difference to parallelism</li></ul>|
+|(07/10/24)|<ul><li>Learnt how concepts of concurrency can apply to multiplayer game environments</li><br><li>Added multiplayer aspects as a goal in my project due to aformentioned research</li></ul>|<ul><li>To continue research on concurrency to narrow down my goals for my project</li></ul>|
+|(02/10/24)|<ul><li>Learnt core concurrency concepts from reading a paper on teaching concurrency concepts while playing games</li></ul>|<ul><li>To continue research on concurrency and game environments to further my understanding on both topics</li></ul>|
