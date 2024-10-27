@@ -1,5 +1,6 @@
 | Date | Goals completed | Goals to focus on |
 | ------ | ------ | ------ |
+|(20/10/24)|<ul><li>Researched Playability of users in game environments</li><li>Learnt how to define Playability as an extension of Usability concepts through an article</li></ul>|<ul><li>To continue to do research on game environments, extending to multiplayer games</li></ul>|
 |(10/10/24)|<ul><li>Learnt about parallelism and its relation to concurrency as a concept through reading articles</li><br><li>Learnt about how synchronization is important and how it is done, including advantages and disadvantages of message passing</li><br><li>Added goal to explore message passing in my project plan</li></ul>|<ul><li>To continue research on implementation of threads and game environments using books and articles</li></ul>|
 |(08/10/24)|<ul><li>Completed more research on concurrency, how threads are used to achieve it and the benefits and hazards of threads</li></ul>|<ul><li>To continue research on concurrency and its difference to parallelism</li></ul>|
 |(07/10/24)|<ul><li>Learnt how concepts of concurrency can apply to multiplayer game environments</li><br><li>Added multiplayer aspects as a goal in my project due to aformentioned research</li></ul>|<ul><li>To continue research on concurrency to narrow down my goals for my project</li></ul>|
