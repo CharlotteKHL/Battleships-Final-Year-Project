@@ -8,7 +8,7 @@ public class TestShipType {
     
     @Test
     /*
-     * Test1: Test you can make instances of enum class.
+     * Test1: Test you can make instances of ShipTypes class.
      */
     void testConstructor(){
         ShipType ship = ShipType.SUBMARINE;
