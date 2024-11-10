@@ -12,11 +12,11 @@ public class TestOrientation {
      */
     void testConstructor(){
         Orientation type = Orientation.HORIZONTAL;
-        assertNotNull(type, "Test you can make an instance of a ship type");
-        assertEquals(Orientation.HORIZONTAL, type, "Test type assigned is horizontal as expected");
+        assertNotNull(type, "Test you can make an instance of orientation");
+        assertEquals(Orientation.HORIZONTAL, type, "Test orientation assigned is horizontal as expected");
         type = Orientation.VERTICAL;
         assertNotNull(type, "Test you can make instances for all orientations");
-        assertEquals(Orientation.VERTICAL, type, "Test type assigned is vertical as expected");
+        assertEquals(Orientation.VERTICAL, type, "Test orientation assigned is vertical as expected");
 
     }
 
