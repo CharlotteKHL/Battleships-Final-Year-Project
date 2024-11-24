@@ -1,11 +1,20 @@
 package battleships.game;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 /**
  * Class to represent the Grid that Ships are placed on.
  */
 public class ShipGrid {
     private int size;
     private int shipNumber = 0;
+    private int[][] grid;
+    private List<Ship> ships = new ArrayList<Ship>();
+    private final String OFFGRIDEXCEPTION = "This grid space is off the grid";
+    private final String INVALIDCHAREXCEPTION = "This grid space includes invalid characters";
 
     /**
      * Constructor for ShipGrids.
@@ -13,11 +22,54 @@ public class ShipGrid {
     public ShipGrid() {}
 
     public ShipGrid(int size){
-        this.size = size*size;
+
+        this.size = size;
+        grid = new int[size][size];
+        for(int i = 0; i < size; i++){
+            for(int j = 0; j < size; j++){
+                grid[i][j] = 0;
+            }
+        }
+
     }
 
     public void placeShip(Ship ship){
         shipNumber++;
+        String start = ship.getStart();
+        int column = start.charAt(0) - 'A';
+        int row = start.charAt(1) - '0' - 1;
+
+        if(ship.getOrientation() == Orientation.HORIZONTAL){
+
+            for(int i = column; i < ship.getLength(); i++){
+                grid[row][i] = shipNumber;
+            }
+
+        } else {
+
+            for(int i = row; i < ship.getLength(); i++){
+                grid[i][column] = shipNumber;
+            }
+        }
+    }
+
+    public PegType checkHit(String gridSpace)  throws InvalidGridSpaceException{
+        int column = gridSpace.charAt(0) - 'A';
+        int row = gridSpace.charAt(1) - '0'- 1;
+
+        if(column < 0 || column > size-1 || row < 0 || row > size-1){
+            if(gridSpace.charAt(0) >= 'A' && gridSpace.charAt(0) <= 'J' && gridSpace.charAt(1) >= '1' && gridSpace.charAt(1) <= '9'){
+                throw new InvalidGridSpaceException(OFFGRIDEXCEPTION);
+            } else  {
+                throw new InvalidGridSpaceException(INVALIDCHAREXCEPTION);
+            }
+            
+        }
+
+        return switch (grid[row][column]) {
+            case 0 -> PegType.MISS;
+            default -> PegType.HIT;
+        };
     }
 
     public int getShipNumber(){
