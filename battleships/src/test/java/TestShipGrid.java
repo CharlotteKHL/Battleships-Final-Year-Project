@@ -1,3 +1,4 @@
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -17,11 +18,10 @@ public class TestShipGrid {
     /*
      * Test1: Test class exists.
      */
-    void testConstructor(){
+    void testConstructor() {
         ShipGrid testShipGrid = new ShipGrid();
         assertNotNull(testShipGrid);
     }
-
 
     @Test
     /*
@@ -49,22 +49,22 @@ public class TestShipGrid {
         Ship testShip2 = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "B1");
         testShipGrid.placeShip(testShip2);
         assertEquals(2, testShipGrid.getShipNumber());
-        
+
     }
 
     @Test
     /*
      * Test4: Test hits
      */
-    void testForHits() throws InvalidGridSpaceException, InvalidGridSizeException{
+    void testForHits() throws InvalidGridSpaceException, InvalidGridSizeException {
         ShipGrid testShipGrid = new ShipGrid(3);
         Ship testShip = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A1");
         testShipGrid.placeShip(testShip);
 
-        assertEquals(PegType.HIT, testShipGrid.checkHit("A1"));      
-        assertEquals(PegType.HIT, testShipGrid.checkHit("B1"));          
-        assertEquals(PegType.MISS, testShipGrid.checkHit("A2"));          
-        assertEquals(PegType.MISS, testShipGrid.checkHit("C2"));                                                                                                                                                                                                                                                                                                                                    
+        assertEquals(PegType.HIT, testShipGrid.checkHit("A1"));
+        assertEquals(PegType.HIT, testShipGrid.checkHit("B1"));
+        assertEquals(PegType.MISS, testShipGrid.checkHit("A2"));
+        assertEquals(PegType.MISS, testShipGrid.checkHit("C2"));
 
     }
 
@@ -76,12 +76,11 @@ public class TestShipGrid {
         ShipGrid testShipGrid = new ShipGrid(3);
         Ship testShip = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A1");
         testShipGrid.placeShip(testShip);
-        InvalidGridSpaceException e = assertThrows(InvalidGridSpaceException.class, () -> testShipGrid.checkHit("D2"));  
-        assertEquals("This grid space is off the grid", e.getMessage());                                                                                                                                                                                                                                                                                                                      
+        InvalidGridSpaceException e = assertThrows(InvalidGridSpaceException.class, () -> testShipGrid.checkHit("D2"));
+        assertEquals("This grid space is off the grid", e.getMessage());
 
-        e = assertThrows(InvalidGridSpaceException.class, () -> testShipGrid.checkHit("@]z"));  
-        assertEquals("This grid space includes invalid characters", e.getMessage());                                                                                                                                                                                                                                                                                                                      
-
+        e = assertThrows(InvalidGridSpaceException.class, () -> testShipGrid.checkHit("@]z"));
+        assertEquals("This grid space includes invalid characters", e.getMessage());
 
     }
 
@@ -93,7 +92,7 @@ public class TestShipGrid {
         InvalidGridSizeException e = assertThrows(InvalidGridSizeException.class, () -> new ShipGrid(330));
         assertEquals("Invalid grid size, must be between 2 and 10", e.getMessage());
 
-        e = assertThrows(InvalidGridSizeException.class, () -> new ShipGrid(-20));  
+        e = assertThrows(InvalidGridSizeException.class, () -> new ShipGrid(-20));
         assertEquals("Invalid grid size, must be between 2 and 10", e.getMessage());
     }
 
@@ -101,18 +100,18 @@ public class TestShipGrid {
     /*
      * Test7: Test default constructor to initialise default size of 10
      */
-    void testDefaultConstructorSize() throws InvalidGridSpaceException{
+    void testDefaultConstructorSize() throws InvalidGridSpaceException {
         ShipGrid testShipGrid = new ShipGrid();
         assertEquals(10, testShipGrid.getSize());
-        
+
         Ship testShip = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A1");
         testShipGrid.placeShip(testShip);
 
-        assertEquals(PegType.HIT, testShipGrid.checkHit("A1"));      
-        assertEquals(PegType.HIT, testShipGrid.checkHit("B1"));          
-        assertEquals(PegType.MISS, testShipGrid.checkHit("A2"));          
-        assertEquals(PegType.MISS, testShipGrid.checkHit("J9"));   
-        assertEquals(PegType.MISS, testShipGrid.checkHit("A9"));   
+        assertEquals(PegType.HIT, testShipGrid.checkHit("A1"));
+        assertEquals(PegType.HIT, testShipGrid.checkHit("B1"));
+        assertEquals(PegType.MISS, testShipGrid.checkHit("A2"));
+        assertEquals(PegType.MISS, testShipGrid.checkHit("J9"));
+        assertEquals(PegType.MISS, testShipGrid.checkHit("A9"));
 
     }
 
@@ -122,7 +121,7 @@ public class TestShipGrid {
      */
     void testShipSinking() throws InvalidGridSpaceException {
         ShipGrid testShipGrid = new ShipGrid();
-        
+
         Ship testShip = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A1");
         testShipGrid.placeShip(testShip);
         testShipGrid.checkHit("A1");
