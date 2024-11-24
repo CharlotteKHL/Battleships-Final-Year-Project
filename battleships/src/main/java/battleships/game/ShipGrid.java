@@ -15,13 +15,18 @@ public class ShipGrid {
     private List<Ship> ships = new ArrayList<Ship>();
     private final String OFFGRIDEXCEPTION = "This grid space is off the grid";
     private final String INVALIDCHAREXCEPTION = "This grid space includes invalid characters";
+    private final String INVALIDGRIDSIZEEXCEPTION = "Invalid grid size, must be between 2 and 10";
 
     /**
      * Constructor for ShipGrids.
      */
     public ShipGrid() {}
 
-    public ShipGrid(int size){
+    public ShipGrid(int size) throws InvalidGridSizeException {
+
+        if(size < 3 || size > 10){
+            throw new InvalidGridSizeException(INVALIDGRIDSIZEEXCEPTION);
+        }
 
         this.size = size;
         grid = new int[size][size];
@@ -58,6 +63,7 @@ public class ShipGrid {
         int row = gridSpace.charAt(1) - '0'- 1;
 
         if(column < 0 || column > size-1 || row < 0 || row > size-1){
+
             if(gridSpace.charAt(0) >= 'A' && gridSpace.charAt(0) <= 'J' && gridSpace.charAt(1) >= '1' && gridSpace.charAt(1) <= '9'){
                 throw new InvalidGridSpaceException(OFFGRIDEXCEPTION);
             } else  {

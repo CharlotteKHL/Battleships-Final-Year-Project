@@ -3,6 +3,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Test;
 
+import battleships.game.InvalidGridSizeException;
 import battleships.game.InvalidGridSpaceException;
 import battleships.game.Orientation;
 import battleships.game.PegType;
@@ -26,7 +27,7 @@ public class TestShipGrid {
     /*
      * Test2: Test the grid changes size depending on input.
      */
-    void testConstructorWithParameter(){
+    void testConstructorWithParameter() throws InvalidGridSizeException {
         ShipGrid testShipGrid = new ShipGrid(3);
         assertNotNull(testShipGrid);
         assertEquals(3, testShipGrid.getSize());
@@ -39,7 +40,7 @@ public class TestShipGrid {
     /*
      * Test3: Test adding ships.
      */
-    void testGridAdd(){
+    void testGridAdd() throws InvalidGridSizeException {
         ShipGrid testShipGrid = new ShipGrid(3);
         Ship testShip = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A1");
         testShipGrid.placeShip(testShip);
@@ -55,7 +56,7 @@ public class TestShipGrid {
     /*
      * Test4: Test hits
      */
-    void testForHits() throws InvalidGridSpaceException {
+    void testForHits() throws InvalidGridSpaceException, InvalidGridSizeException{
         ShipGrid testShipGrid = new ShipGrid(3);
         Ship testShip = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A1");
         testShipGrid.placeShip(testShip);
@@ -71,7 +72,7 @@ public class TestShipGrid {
     /*
      * Test5: Test out of range hits
      */
-    void testForHitsExceptions() throws InvalidGridSpaceException {
+    void testForHitsExceptions() throws InvalidGridSpaceException, InvalidGridSizeException {
         ShipGrid testShipGrid = new ShipGrid(3);
         Ship testShip = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A1");
         testShipGrid.placeShip(testShip);
@@ -82,6 +83,18 @@ public class TestShipGrid {
         assertEquals("This grid space includes invalid characters", e.getMessage());                                                                                                                                                                                                                                                                                                                      
 
 
+    }
+
+    @Test
+    /*
+     * Test6: Test invalid size inputs for constructor
+     */
+    void testForSizeExceptions() throws InvalidGridSizeException {
+        InvalidGridSizeException e = assertThrows(InvalidGridSizeException.class, () -> new ShipGrid(330));
+        assertEquals("Invalid grid size, must be between 2 and 10", e.getMessage());
+
+        e = assertThrows(InvalidGridSizeException.class, () -> new ShipGrid(-20));  
+        assertEquals("Invalid grid size, must be between 2 and 10", e.getMessage());
     }
 
 }
