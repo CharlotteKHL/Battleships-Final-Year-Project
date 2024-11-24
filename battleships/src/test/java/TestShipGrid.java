@@ -97,4 +97,23 @@ public class TestShipGrid {
         assertEquals("Invalid grid size, must be between 2 and 10", e.getMessage());
     }
 
+    @Test
+    /*
+     * Test7: Test default constructor to initialise default size of 10
+     */
+    void testDefaultConstructorSize() throws InvalidGridSpaceException{
+        ShipGrid testShipGrid = new ShipGrid();
+        assertEquals(10, testShipGrid.getSize());
+        
+        Ship testShip = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A1");
+        testShipGrid.placeShip(testShip);
+
+        assertEquals(PegType.HIT, testShipGrid.checkHit("A1"));      
+        assertEquals(PegType.HIT, testShipGrid.checkHit("B1"));          
+        assertEquals(PegType.MISS, testShipGrid.checkHit("A2"));          
+        assertEquals(PegType.MISS, testShipGrid.checkHit("J9"));   
+        assertEquals(PegType.MISS, testShipGrid.checkHit("A9"));   
+
+    }
+
 }

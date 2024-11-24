@@ -1,9 +1,7 @@
 package battleships.game;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Class to represent the Grid that Ships are placed on.
@@ -20,7 +18,17 @@ public class ShipGrid {
     /**
      * Constructor for ShipGrids.
      */
-    public ShipGrid() {}
+    public ShipGrid() {
+
+        this.size = 10;
+
+        grid = new int[size][size];
+        for(int i = 0; i < size; i++){
+            for(int j = 0; j < size; j++){
+                grid[i][j] = 0;
+            }
+        }
+    }
 
     public ShipGrid(int size) throws InvalidGridSizeException {
 
