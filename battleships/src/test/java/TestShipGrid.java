@@ -116,4 +116,27 @@ public class TestShipGrid {
 
     }
 
+    @Test
+    /*
+     * Test8: Test ship destruction
+     */
+    void testShipSinking() throws InvalidGridSpaceException {
+        ShipGrid testShipGrid = new ShipGrid();
+        
+        Ship testShip = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A1");
+        testShipGrid.placeShip(testShip);
+        testShipGrid.checkHit("A1");
+        assertEquals(0, testShipGrid.getShipsSunk());
+        testShipGrid.checkHit("B1");
+        assertEquals(1, testShipGrid.getShipsSunk());
+
+        Ship testShip2 = new Ship(ShipType.SUBMARINE, Orientation.VERTICAL, "D2");
+        testShipGrid.placeShip(testShip2);
+        testShipGrid.checkHit("D2");
+        testShipGrid.checkHit("D3");
+        testShipGrid.checkHit("D4");
+        assertEquals(2, testShipGrid.getShipsSunk());
+
+    }
+
 }

@@ -8,9 +8,9 @@ import java.util.List;
  */
 public class ShipGrid {
     private int size;
-    private int shipNumber = 0;
+    private int shipsSunk = 0;
     private int[][] grid;
-    private List<Ship> ships = new ArrayList<Ship>();
+    private List<Ship> ships = new ArrayList<>();
     private final String OFFGRIDEXCEPTION = "This grid space is off the grid";
     private final String INVALIDCHAREXCEPTION = "This grid space includes invalid characters";
     private final String INVALIDGRIDSIZEEXCEPTION = "Invalid grid size, must be between 2 and 10";
@@ -47,28 +47,28 @@ public class ShipGrid {
     }
 
     public void placeShip(Ship ship){
-        shipNumber++;
         String start = ship.getStart();
         int column = start.charAt(0) - 'A';
-        int row = start.charAt(1) - '0' - 1;
+        int row = start.charAt(1) - '0';
+        ships.add(ship);
 
         if(ship.getOrientation() == Orientation.HORIZONTAL){
 
-            for(int i = column; i < ship.getLength(); i++){
-                grid[row][i] = shipNumber;
+            for(int i = column; i < column+ship.getLength(); i++){
+                grid[row][i] = ships.size();
             }
 
         } else {
 
-            for(int i = row; i < ship.getLength(); i++){
-                grid[i][column] = shipNumber;
+            for(int i = row; i < row+ship.getLength(); i++){
+                grid[i][column] = ships.size();
             }
         }
     }
 
-    public PegType checkHit(String gridSpace)  throws InvalidGridSpaceException{
+    public PegType checkHit(String gridSpace)  throws InvalidGridSpaceException {
         int column = gridSpace.charAt(0) - 'A';
-        int row = gridSpace.charAt(1) - '0'- 1;
+        int row = gridSpace.charAt(1) - '0';
 
         if(column < 0 || column > size-1 || row < 0 || row > size-1){
 
@@ -80,17 +80,34 @@ public class ShipGrid {
             
         }
 
-        return switch (grid[row][column]) {
-            case 0 -> PegType.MISS;
-            default -> PegType.HIT;
-        };
+        switch (grid[row][column]) {
+            case 0 -> {
+                return PegType.MISS;
+            }
+            default -> {
+                Ship ship = ships.get(grid[row][column] - 1);
+                ship.updateDestroyed();
+                if(ship.getDestroyed()){
+                    shipsSunk++;
+                }
+                return PegType.HIT;
+            }
+        }
     }
 
     public int getShipNumber(){
-        return shipNumber;
+        return ships.size();
     }
 
     public int getSize(){
         return size;
+    }
+
+    public int getShipsSunk(){
+        return shipsSunk;
+    }
+
+    public List<Ship> getShips() {
+        return ships;
     }
 }
