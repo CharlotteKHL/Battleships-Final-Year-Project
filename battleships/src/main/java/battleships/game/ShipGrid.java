@@ -3,8 +3,6 @@ package battleships.game;
 import java.util.ArrayList;
 import java.util.List;
 
-import battleships.InvalidShipPlacementException;
-
 /**
  * Class to represent the Grid that Ships are placed on.
  */

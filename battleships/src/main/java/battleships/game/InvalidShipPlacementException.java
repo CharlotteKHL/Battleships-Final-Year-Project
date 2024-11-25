@@ -1,4 +1,4 @@
-package battleships;
+package battleships.game;
 
 /**
  * Exception thrown when it is attempted to place a ship where another ship exists on the grid.

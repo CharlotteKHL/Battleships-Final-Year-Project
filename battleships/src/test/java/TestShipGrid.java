@@ -4,9 +4,9 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Test;
 
-import battleships.InvalidShipPlacementException;
 import battleships.game.InvalidGridSizeException;
 import battleships.game.InvalidGridSpaceException;
+import battleships.game.InvalidShipPlacementException;
 import battleships.game.Orientation;
 import battleships.game.PegType;
 import battleships.game.Ship;
