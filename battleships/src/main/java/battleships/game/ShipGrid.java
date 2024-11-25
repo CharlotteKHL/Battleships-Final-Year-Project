@@ -19,6 +19,7 @@ public class ShipGrid {
     private final String INVALIDGRIDSIZEEXCEPTION = "Invalid grid size, must be between 2 and 10";
     private final String INVALIDSHIPSTARTEXCEPTION = "The head of this ship is placed off the grid";
     private final String SHIPOFFGRIDEXCEPTION = "Ship cannot be placed here, the tail end is off the grid";
+    private final String OCCUPIEDSPACEEXCEPTION = "Ship cannot be placed here, there is another ship in this grid space";
 
     /**
      * Constructor for ShipGrids, initialising a grid of size 10x10.
@@ -79,7 +80,14 @@ public class ShipGrid {
 
             for (int i = column; i < column + ship.getLength(); i++) {
                 if(i >= size){
+                    ships.remove(ship);
                     throw new InvalidShipPlacementException(SHIPOFFGRIDEXCEPTION);
+                } else if(grid[row][i] != 0){
+                    for(int j = i; j >= column; j--){
+                        grid[row][j] = 0;
+                    }
+                    ships.remove(ship);
+                    throw new InvalidShipPlacementException(OCCUPIEDSPACEEXCEPTION);
                 }
                 grid[row][i] = ships.size();
             }
@@ -88,11 +96,19 @@ public class ShipGrid {
 
             for (int i = row; i < row + ship.getLength(); i++) {
                 if(i >= size){
+                    ships.remove(ship);
                     throw new InvalidShipPlacementException(SHIPOFFGRIDEXCEPTION);
+                } else if(grid[i][column] != 0){
+                    for(int j = i; j >= row; j--){
+                        grid[j][column] = 0;
+                    }
+                    ships.remove(ship);
+                    throw new InvalidShipPlacementException(OCCUPIEDSPACEEXCEPTION);
                 }
                 grid[i][column] = ships.size();
             }
         }
+
     }
 
     /**

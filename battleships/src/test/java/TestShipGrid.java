@@ -47,7 +47,7 @@ public class TestShipGrid {
         testShipGrid.placeShip(testShip);
         assertEquals(1, testShipGrid.getShipNumber());
 
-        Ship testShip2 = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "B1");
+        Ship testShip2 = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "C1");
         testShipGrid.placeShip(testShip2);
         assertEquals(2, testShipGrid.getShipNumber());
 
@@ -152,6 +152,7 @@ public class TestShipGrid {
 
         testShip.setStart("P1");
         assertThrows(InvalidShipPlacementException.class, () -> testShipGrid.placeShip(testShip));
+        assertEquals(0, testShipGrid.getShipNumber());
 
     }
 
@@ -169,6 +170,29 @@ public class TestShipGrid {
         Ship testShip2 = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "C2");
         e = assertThrows(InvalidShipPlacementException.class, () -> testShipGrid.placeShip(testShip2));
         assertEquals("Ship cannot be placed here, the tail end is off the grid", e.getMessage());
+
+        assertEquals(0, testShipGrid.getShipNumber());
+
+    }
+
+    @Test
+    /*
+     * Test11: Testing adding a ship onto where another ship is placed
+     */
+    void testAddingShipsOnEachOther() throws InvalidShipPlacementException, InvalidGridSizeException {
+        ShipGrid testShipGrid = new ShipGrid(3);
+        Ship testShip = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "A1");
+        testShipGrid.placeShip(testShip);
+
+        Ship testShip2 = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A2");
+        InvalidShipPlacementException e = assertThrows(InvalidShipPlacementException.class, () -> testShipGrid.placeShip(testShip2));
+        assertEquals("Ship cannot be placed here, there is another ship in this grid space", e.getMessage());
+        assertEquals(1, testShipGrid.getShipNumber());
+
+        Ship testShip3 = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "A1");
+        e = assertThrows(InvalidShipPlacementException.class, () -> testShipGrid.placeShip(testShip3));
+        assertEquals("Ship cannot be placed here, there is another ship in this grid space", e.getMessage());
+        assertEquals(1, testShipGrid.getShipNumber());
 
     }
 
