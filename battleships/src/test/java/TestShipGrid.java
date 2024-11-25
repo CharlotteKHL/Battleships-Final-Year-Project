@@ -91,10 +91,10 @@ public class TestShipGrid {
      */
     void testForSizeExceptions() throws InvalidGridSizeException {
         InvalidGridSizeException e = assertThrows(InvalidGridSizeException.class, () -> new ShipGrid(330));
-        assertEquals("Invalid grid size, must be between 2 and 10", e.getMessage());
+        assertEquals("Invalid grid size, must be between 3 and 10", e.getMessage());
 
         e = assertThrows(InvalidGridSizeException.class, () -> new ShipGrid(-20));
-        assertEquals("Invalid grid size, must be between 2 and 10", e.getMessage());
+        assertEquals("Invalid grid size, must be between 3 and 10", e.getMessage());
     }
 
     @Test

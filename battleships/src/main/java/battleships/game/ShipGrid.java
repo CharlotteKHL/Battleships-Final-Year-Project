@@ -14,7 +14,7 @@ public class ShipGrid {
     private List<Ship> ships = new ArrayList<>();
     private final String OFFGRIDEXCEPTION = "This grid space is off the grid";
     private final String INVALIDCHAREXCEPTION = "This grid space includes invalid characters";
-    private final String INVALIDGRIDSIZEEXCEPTION = "Invalid grid size, must be between 2 and 10";
+    private final String INVALIDGRIDSIZEEXCEPTION = "Invalid grid size, must be between 3 and 10";
     private final String INVALIDSHIPSTARTEXCEPTION = "The head of this ship is placed off the grid";
     private final String SHIPOFFGRIDEXCEPTION = "Ship cannot be placed here, the tail end is off the grid";
     private final String OCCUPIEDSPACEEXCEPTION = "Ship cannot be placed here, there is another ship in this grid space";
