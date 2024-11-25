@@ -51,4 +51,13 @@ public class TestPegGrid {
 
     }
 
+    @Test
+    /*
+     * Test4: Test default constructor set default size to 10
+     */
+    void testDefaultConstructorSize(){
+        PegGrid testGrid = new PegGrid();
+        assertEquals(10, testGrid.getSize());
+    }
+
 }
