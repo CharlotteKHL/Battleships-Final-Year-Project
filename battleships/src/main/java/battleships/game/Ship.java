@@ -6,9 +6,9 @@ package battleships.game;
 public class Ship {
 
     private String start;
-    private ShipType type;
-    private int length;
-    private Orientation orientation;
+    private final ShipType type;
+    private final int length;
+    private final Orientation orientation;
     private Boolean destroyed = false;
     private int partsDestroyed;
 
@@ -95,6 +95,10 @@ public class Ship {
      */
     public int getPartsDestroyed() {
         return partsDestroyed;
+    }
+
+    public void setStart(String start){
+        this.start = start;
     }
 
 }

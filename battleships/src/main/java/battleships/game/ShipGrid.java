@@ -3,6 +3,8 @@ package battleships.game;
 import java.util.ArrayList;
 import java.util.List;
 
+import battleships.InvalidShipPlacementException;
+
 /**
  * Class to represent the Grid that Ships are placed on.
  */
@@ -15,6 +17,7 @@ public class ShipGrid {
     private final String OFFGRIDEXCEPTION = "This grid space is off the grid";
     private final String INVALIDCHAREXCEPTION = "This grid space includes invalid characters";
     private final String INVALIDGRIDSIZEEXCEPTION = "Invalid grid size, must be between 2 and 10";
+    private final String INVALIDSHIPSTARTEXCEPTION = "The head of this ship is placed off the grid";
 
     /**
      * Constructor for ShipGrids, initialising a grid of size 10x10.
@@ -60,10 +63,15 @@ public class ShipGrid {
      *
      * @param ship The ship to be added to the grid
      */
-    public void placeShip(Ship ship) {
+    public void placeShip(Ship ship) throws InvalidShipPlacementException {
         String start = ship.getStart();
         int column = start.charAt(0) - 'A';
         int row = start.charAt(1) - '0';
+
+        if (column < 0 || column > size - 1 || row < 0 || row > size - 1) {
+            throw new InvalidShipPlacementException(INVALIDSHIPSTARTEXCEPTION);
+        }
+
         ships.add(ship);
 
         if (ship.getOrientation() == Orientation.HORIZONTAL) {

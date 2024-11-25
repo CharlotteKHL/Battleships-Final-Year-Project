@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Test;
 
+import battleships.InvalidShipPlacementException;
 import battleships.game.InvalidGridSizeException;
 import battleships.game.InvalidGridSpaceException;
 import battleships.game.Orientation;
@@ -40,7 +41,7 @@ public class TestShipGrid {
     /*
      * Test3: Test adding ships.
      */
-    void testGridAdd() throws InvalidGridSizeException {
+    void testGridAdd() throws InvalidGridSizeException, InvalidShipPlacementException {
         ShipGrid testShipGrid = new ShipGrid(3);
         Ship testShip = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A1");
         testShipGrid.placeShip(testShip);
@@ -56,7 +57,7 @@ public class TestShipGrid {
     /*
      * Test4: Test hits
      */
-    void testForHits() throws InvalidGridSpaceException, InvalidGridSizeException {
+    void testForHits() throws InvalidGridSpaceException, InvalidGridSizeException, InvalidShipPlacementException {
         ShipGrid testShipGrid = new ShipGrid(3);
         Ship testShip = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A1");
         testShipGrid.placeShip(testShip);
@@ -72,7 +73,7 @@ public class TestShipGrid {
     /*
      * Test5: Test out of range hits
      */
-    void testForHitsExceptions() throws InvalidGridSpaceException, InvalidGridSizeException {
+    void testForHitsExceptions() throws InvalidGridSpaceException, InvalidGridSizeException, InvalidShipPlacementException {
         ShipGrid testShipGrid = new ShipGrid(3);
         Ship testShip = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A1");
         testShipGrid.placeShip(testShip);
@@ -100,7 +101,7 @@ public class TestShipGrid {
     /*
      * Test7: Test default constructor to initialise default size of 10
      */
-    void testDefaultConstructorSize() throws InvalidGridSpaceException {
+    void testDefaultConstructorSize() throws InvalidGridSpaceException, InvalidShipPlacementException {
         ShipGrid testShipGrid = new ShipGrid();
         assertEquals(10, testShipGrid.getSize());
 
@@ -119,7 +120,7 @@ public class TestShipGrid {
     /*
      * Test8: Test ship destruction
      */
-    void testShipSinking() throws InvalidGridSpaceException {
+    void testShipSinking() throws InvalidGridSpaceException, InvalidShipPlacementException {
         ShipGrid testShipGrid = new ShipGrid();
 
         Ship testShip = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A1");
@@ -137,5 +138,22 @@ public class TestShipGrid {
         assertEquals(2, testShipGrid.getShipsSunk());
 
     }
+
+    @Test
+    /*
+     * Test9: Testing adding a ship with an invalid start grid space
+     */
+    void testShipInvalidStart() throws InvalidGridSizeException{
+
+        ShipGrid testShipGrid = new ShipGrid(3);
+        Ship testShip = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "F2");
+        InvalidShipPlacementException e = assertThrows(InvalidShipPlacementException.class, () -> testShipGrid.placeShip(testShip));
+        assertEquals("The head of this ship is placed off the grid", e.getMessage());
+
+        testShip.setStart("P1");
+        assertThrows(InvalidShipPlacementException.class, () -> testShipGrid.placeShip(testShip));
+
+    }
+
 
 }
