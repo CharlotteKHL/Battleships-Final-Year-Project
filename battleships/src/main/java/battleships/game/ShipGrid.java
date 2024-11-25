@@ -18,6 +18,7 @@ public class ShipGrid {
     private final String INVALIDCHAREXCEPTION = "This grid space includes invalid characters";
     private final String INVALIDGRIDSIZEEXCEPTION = "Invalid grid size, must be between 2 and 10";
     private final String INVALIDSHIPSTARTEXCEPTION = "The head of this ship is placed off the grid";
+    private final String SHIPOFFGRIDEXCEPTION = "Ship cannot be placed here, the tail end is off the grid";
 
     /**
      * Constructor for ShipGrids, initialising a grid of size 10x10.
@@ -77,12 +78,18 @@ public class ShipGrid {
         if (ship.getOrientation() == Orientation.HORIZONTAL) {
 
             for (int i = column; i < column + ship.getLength(); i++) {
+                if(i >= size){
+                    throw new InvalidShipPlacementException(SHIPOFFGRIDEXCEPTION);
+                }
                 grid[row][i] = ships.size();
             }
 
         } else {
 
             for (int i = row; i < row + ship.getLength(); i++) {
+                if(i >= size){
+                    throw new InvalidShipPlacementException(SHIPOFFGRIDEXCEPTION);
+                }
                 grid[i][column] = ships.size();
             }
         }

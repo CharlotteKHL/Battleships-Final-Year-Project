@@ -155,5 +155,21 @@ public class TestShipGrid {
 
     }
 
+    @Test
+    /*
+     * Test10: Testing adding a ship where it goes off the edge of the grid
+     */
+    void testShipPlaceOffEdge() throws InvalidGridSizeException {
+        ShipGrid testShipGrid = new ShipGrid(3);
+        Ship testShip = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "A2");
+
+        InvalidShipPlacementException e = assertThrows(InvalidShipPlacementException.class, () -> testShipGrid.placeShip(testShip));
+        assertEquals("Ship cannot be placed here, the tail end is off the grid", e.getMessage());
+
+        Ship testShip2 = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "C2");
+        e = assertThrows(InvalidShipPlacementException.class, () -> testShipGrid.placeShip(testShip2));
+        assertEquals("Ship cannot be placed here, the tail end is off the grid", e.getMessage());
+
+    }
 
 }
