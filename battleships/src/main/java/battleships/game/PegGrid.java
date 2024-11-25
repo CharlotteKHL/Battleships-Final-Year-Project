@@ -40,6 +40,24 @@ public class PegGrid {
     }
 
     public PegType checkPeg(String gridSpace) throws InvalidGridSpaceException {
+        checkSpace(gridSpace);
+
+        int row = gridSpace.charAt(1) - '0';
+        int column = gridSpace.charAt(0) - 'A';
+        
+        return grid[row][column];
+    }
+
+    public void addPeg(PegType peg, String gridSpace) throws InvalidGridSpaceException {
+        checkSpace(gridSpace);
+        
+        int row = gridSpace.charAt(1) - '0';
+        int column = gridSpace.charAt(0) - 'A';
+
+        grid[row][column] = peg;
+    }
+
+    private void checkSpace(String gridSpace) throws InvalidGridSpaceException{
         int row = gridSpace.charAt(1) - '0';
         int column = gridSpace.charAt(0) - 'A';
 
@@ -56,8 +74,6 @@ public class PegGrid {
             }
 
         }
-
-        return grid[row][column];
     }
 
 }

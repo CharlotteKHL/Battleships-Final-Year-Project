@@ -93,4 +93,34 @@ public class TestPegGrid {
         
     }
 
+    @Test
+    /*
+     * Test7: Test adding pegs to a gridSpace
+     */
+    void testAddingPegs() throws InvalidGridSpaceException {
+        PegGrid testGrid = new PegGrid();
+        testGrid.addPeg(PegType.HIT, "A1");
+        assertEquals(PegType.HIT, testGrid.checkPeg("A1"));
+
+        testGrid.addPeg(PegType.MISS, "A9");
+        assertEquals(PegType.MISS, testGrid.checkPeg("A9"));
+
+    }
+
+    @Test
+    /*
+     * Test8: Test adding pegs to invalid gridSpaces
+     */
+    void testAddingPegsOffGrid(){
+        PegGrid testGrid = new PegGrid();
+        InvalidGridSpaceException e = assertThrows(InvalidGridSpaceException.class, () -> testGrid.addPeg(PegType.HIT, "N9"));
+        assertEquals("This grid space is off the grid", e.getMessage());
+        e = assertThrows(InvalidGridSpaceException.class, () -> testGrid.addPeg(PegType.HIT, "A100"));
+        assertEquals("This grid space is too long, keep it to 2 characters long, e.g. A1", e.getMessage());
+
+        e = assertThrows(InvalidGridSpaceException.class, () -> testGrid.addPeg(PegType.HIT, "-+"));
+        assertEquals("This grid space includes invalid characters", e.getMessage());
+        
+    }
+
 }
