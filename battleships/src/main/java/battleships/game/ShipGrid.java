@@ -18,6 +18,7 @@ public class ShipGrid {
     private final String INVALIDSHIPSTARTEXCEPTION = "The head of this ship is placed off the grid";
     private final String SHIPOFFGRIDEXCEPTION = "Ship cannot be placed here, the tail end is off the grid";
     private final String OCCUPIEDSPACEEXCEPTION = "Ship cannot be placed here, there is another ship in this grid space";
+    private final String LONGGRIDSPACEEXCEPTION = "This grid space is too long, keep it to 2 characters long, e.g. A1";
 
     /**
      * Constructor for ShipGrids, initialising a grid of size 10x10.
@@ -122,9 +123,13 @@ public class ShipGrid {
         int column = gridSpace.charAt(0) - 'A';
         int row = gridSpace.charAt(1) - '0';
 
+        if (gridSpace.length() > 2){
+            throw new InvalidGridSpaceException(LONGGRIDSPACEEXCEPTION);
+        }
+
         if (column < 0 || column > size - 1 || row < 0 || row > size - 1) {
 
-            if (gridSpace.charAt(0) >= 'A' && gridSpace.charAt(0) <= 'J' && gridSpace.charAt(1) >= '1' && gridSpace.charAt(1) <= '9') {
+            if (gridSpace.charAt(0) >= 'A' && gridSpace.charAt(0) <= 'Z' && gridSpace.charAt(1) >= '1' && gridSpace.charAt(1) <= '9') {
                 throw new InvalidGridSpaceException(OFFGRIDEXCEPTION);
             } else {
                 throw new InvalidGridSpaceException(INVALIDCHAREXCEPTION);

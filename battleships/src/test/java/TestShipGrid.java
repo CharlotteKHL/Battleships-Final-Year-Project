@@ -80,9 +80,11 @@ public class TestShipGrid {
         InvalidGridSpaceException e = assertThrows(InvalidGridSpaceException.class, () -> testShipGrid.checkHit("D2"));
         assertEquals("This grid space is off the grid", e.getMessage());
 
-        e = assertThrows(InvalidGridSpaceException.class, () -> testShipGrid.checkHit("@]z"));
+        e = assertThrows(InvalidGridSpaceException.class, () -> testShipGrid.checkHit("@]"));
         assertEquals("This grid space includes invalid characters", e.getMessage());
 
+        e = assertThrows(InvalidGridSpaceException.class, () -> testShipGrid.checkHit("B102"));
+        assertEquals("This grid space is too long, keep it to 2 characters long, e.g. A1", e.getMessage());
     }
 
     @Test

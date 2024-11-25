@@ -4,7 +4,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Test;
 
 import battleships.game.InvalidGridSizeException;
+import battleships.game.InvalidGridSpaceException;
 import battleships.game.PegGrid;
+import battleships.game.PegType;
 
 public class TestPegGrid {
 
@@ -58,6 +60,37 @@ public class TestPegGrid {
     void testDefaultConstructorSize(){
         PegGrid testGrid = new PegGrid();
         assertEquals(10, testGrid.getSize());
+    }
+
+    @Test
+    /*
+     * Test5: Checking a peg on a new grid, should intialise all pegs to none
+     */
+    void testAddingPeg() throws InvalidGridSpaceException {
+        PegGrid testGrid = new PegGrid();
+
+        for (int i = 0; i < 10; i++) {
+            for(int j = 'A'; j < 'J'; j++){
+                assertEquals(PegType.NONE, testGrid.checkPeg("" + ((char)j) + i));
+            }
+        }
+
+    }
+
+    @Test
+    /*
+     * Test6: Test exception thrown when checkPeg is called with a gridSpace off the grid
+     */
+    void testInvalidGridCheck(){
+        PegGrid testGrid = new PegGrid();
+        InvalidGridSpaceException e = assertThrows(InvalidGridSpaceException.class, () -> testGrid.checkPeg("N9"));
+        assertEquals("This grid space is off the grid", e.getMessage());
+        e = assertThrows(InvalidGridSpaceException.class, () -> testGrid.checkPeg("A100"));
+        assertEquals("This grid space is too long, keep it to 2 characters long, e.g. A1", e.getMessage());
+
+        e = assertThrows(InvalidGridSpaceException.class, () -> testGrid.checkPeg("-+"));
+        assertEquals("This grid space includes invalid characters", e.getMessage());
+        
     }
 
 }
