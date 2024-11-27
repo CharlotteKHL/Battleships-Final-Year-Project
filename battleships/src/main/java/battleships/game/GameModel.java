@@ -52,4 +52,22 @@ public class GameModel {
     public void updatePlayerShipGrid(Ship playerShip) throws InvalidShipPlacementException, InvalidGridSpaceException {
         playerShipGrid.placeShip(playerShip);
     }
+
+    public boolean updateEnemyPegGrid(String gridSpace) throws InvalidGridSpaceException {
+       PegType move =  playerShipGrid.checkHit(gridSpace);
+       enemyPegGrid.addPeg(move, gridSpace);
+        return switch (move) {
+            case HIT -> true;
+            default -> false;
+        };
+    }
+
+    public boolean updatePlayerPegGrid(String gridSpace) throws InvalidGridSpaceException {
+        PegType move =  enemyShipGrid.checkHit(gridSpace);
+        playerPegGrid.addPeg(move, gridSpace);
+         return switch (move) {
+             case HIT -> true;
+             default -> false;
+         };
+    }
 }

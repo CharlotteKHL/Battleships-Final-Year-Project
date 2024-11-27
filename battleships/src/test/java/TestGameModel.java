@@ -9,6 +9,7 @@ import battleships.game.InvalidGridSpaceException;
 import battleships.game.InvalidShipPlacementException;
 import battleships.game.Orientation;
 import battleships.game.PegGrid;
+import battleships.game.PegType;
 import battleships.game.Ship;
 import battleships.game.ShipGrid;
 import battleships.game.ShipType;
@@ -129,6 +130,36 @@ public class TestGameModel {
         Ship shipStartInvalid = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A100");
         InvalidGridSpaceException a = assertThrows(InvalidGridSpaceException.class, () -> testModel.updateEnemyShipGrid(shipStartInvalid));
         assertEquals("This grid space is too long, keep it to 2 characters long, e.g. A1", a.getMessage());
+
+    }
+
+    @Test
+    /*
+     * Test7: Test update peg grids
+     */
+    void testPegGridUpdates() throws InvalidGridSizeException, InvalidShipPlacementException, InvalidGridSpaceException{
+        GameModel testModel = new GameModel(3);
+        Ship ship = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A1");
+        testModel.updateEnemyShipGrid(ship);
+
+        Ship ship2 = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "C1");
+        testModel.updatePlayerShipGrid(ship2);
+
+        assertEquals(true, testModel.updateEnemyPegGrid("C1"));
+        assertEquals(false, testModel.updateEnemyPegGrid("C0"));
+        assertEquals(true, testModel.updateEnemyPegGrid("C2"));
+
+        assertEquals(PegType.HIT, testModel.getEnemyPegGrid().checkPeg("C1"));
+        assertEquals(PegType.MISS, testModel.getEnemyPegGrid().checkPeg("C0"));
+        assertEquals(PegType.HIT, testModel.getEnemyPegGrid().checkPeg("C2"));
+
+        assertEquals(true, testModel.updatePlayerPegGrid("A1"));
+        assertEquals(false, testModel.updatePlayerPegGrid("C0"));
+        assertEquals(true, testModel.updatePlayerPegGrid("B1"));
+
+        assertEquals(PegType.HIT, testModel.getPlayerPegGrid().checkPeg("A1"));
+        assertEquals(PegType.HIT, testModel.getPlayerPegGrid().checkPeg("B1"));
+        assertEquals(PegType.MISS, testModel.getPlayerPegGrid().checkPeg("C0"));
 
     }
    
