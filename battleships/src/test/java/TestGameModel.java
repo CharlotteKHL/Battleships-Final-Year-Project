@@ -1,3 +1,4 @@
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -20,7 +21,7 @@ public class TestGameModel {
     /*
      * Test1: Test class initialisation
      */
-    void testConstructor() throws InvalidGridSizeException{
+    void testConstructor() throws InvalidGridSizeException {
         GameModel testModel = new GameModel();
         assertNotNull(testModel);
     }
@@ -29,7 +30,7 @@ public class TestGameModel {
     /*
      * Test2: Test initialisation with size parameter
      */
-    void testSizeConstructor() throws InvalidGridSizeException{
+    void testSizeConstructor() throws InvalidGridSizeException {
         GameModel testModel = new GameModel(6);
         assertEquals(6, testModel.getSize());
 
@@ -45,7 +46,7 @@ public class TestGameModel {
     void testInvalidGridSize() throws InvalidGridSizeException {
         InvalidGridSizeException e = assertThrows(InvalidGridSizeException.class, () -> new GameModel(-1));
         assertEquals("Invalid grid size, must be between 3 and 10", e.getMessage());
-        
+
         e = assertThrows(InvalidGridSizeException.class, () -> new GameModel(2));
         assertEquals("Invalid grid size, must be between 3 and 10", e.getMessage());
 
@@ -58,7 +59,7 @@ public class TestGameModel {
     /*
      * Test4: Test default constructor set size to 10
      */
-    void testDefaultConstructorSize() throws InvalidGridSizeException{
+    void testDefaultConstructorSize() throws InvalidGridSizeException {
         GameModel testModel = new GameModel();
         assertEquals(10, testModel.getSize());
 
@@ -137,7 +138,7 @@ public class TestGameModel {
     /*
      * Test7: Test update peg grids
      */
-    void testPegGridUpdates() throws InvalidGridSizeException, InvalidShipPlacementException, InvalidGridSpaceException{
+    void testPegGridUpdates() throws InvalidGridSizeException, InvalidShipPlacementException, InvalidGridSpaceException {
         GameModel testModel = new GameModel(3);
         Ship ship = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A1");
         testModel.updateEnemyShipGrid(ship);
@@ -162,6 +163,36 @@ public class TestGameModel {
         assertEquals(PegType.MISS, testModel.getPlayerPegGrid().checkPeg("C0"));
 
     }
-   
+
+    @Test
+    /*
+     * Test8: Test check winner (win condition is all ships on grid destroyed)
+     */
+    void testWinner() throws InvalidGridSizeException, InvalidShipPlacementException, InvalidGridSpaceException {
+        GameModel testModel = new GameModel(3);
+        Ship ship = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A1");
+        testModel.updateEnemyShipGrid(ship);
+
+        Ship ship2 = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "C1");
+        testModel.updatePlayerShipGrid(ship2);
+
+        assertEquals("None", testModel.checkWinner());
+
+        testModel.updatePlayerPegGrid("A1");
+        testModel.updatePlayerPegGrid("B1");
+
+        assertEquals("Player", testModel.checkWinner());
+
+        Ship ship3 = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "C1");
+        testModel.updateEnemyShipGrid(ship3);
+
+        assertEquals("None", testModel.checkWinner());
+
+        testModel.updateEnemyPegGrid("C1");
+        testModel.updateEnemyPegGrid("C2");
+
+        assertEquals("Enemy", testModel.checkWinner());
+
+    }
 
 }

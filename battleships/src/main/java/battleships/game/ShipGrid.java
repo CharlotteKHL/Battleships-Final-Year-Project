@@ -69,7 +69,7 @@ public class ShipGrid {
         int column = start.charAt(0) - 'A';
         int row = start.charAt(1) - '0';
 
-        if (ship.getStart().length() > 2){
+        if (ship.getStart().length() > 2) {
             throw new InvalidGridSpaceException(LONGGRIDSPACEEXCEPTION);
         }
 
@@ -82,11 +82,11 @@ public class ShipGrid {
         if (ship.getOrientation() == Orientation.HORIZONTAL) {
 
             for (int i = column; i < column + ship.getLength(); i++) {
-                if(i >= size){
+                if (i >= size) {
                     ships.remove(ship);
                     throw new InvalidShipPlacementException(SHIPOFFGRIDEXCEPTION);
-                } else if(grid[row][i] != 0){
-                    for(int j = i; j >= column; j--){
+                } else if (grid[row][i] != 0) {
+                    for (int j = i; j >= column; j--) {
                         grid[row][j] = 0;
                     }
                     ships.remove(ship);
@@ -98,11 +98,11 @@ public class ShipGrid {
         } else {
 
             for (int i = row; i < row + ship.getLength(); i++) {
-                if(i >= size){
+                if (i >= size) {
                     ships.remove(ship);
                     throw new InvalidShipPlacementException(SHIPOFFGRIDEXCEPTION);
-                } else if(grid[i][column] != 0){
-                    for(int j = i; j >= row; j--){
+                } else if (grid[i][column] != 0) {
+                    for (int j = i; j >= row; j--) {
                         grid[j][column] = 0;
                     }
                     ships.remove(ship);
@@ -127,7 +127,7 @@ public class ShipGrid {
         int column = gridSpace.charAt(0) - 'A';
         int row = gridSpace.charAt(1) - '0';
 
-        if (gridSpace.length() > 2){
+        if (gridSpace.length() > 2) {
             throw new InvalidGridSpaceException(LONGGRIDSPACEEXCEPTION);
         }
 

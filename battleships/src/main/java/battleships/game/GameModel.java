@@ -70,4 +70,13 @@ public class GameModel {
              default -> false;
          };
     }
+
+    public String checkWinner() {
+        if(playerShipGrid.getShipsSunk() == playerShipGrid.getShipNumber()){
+            return "Enemy";
+        } else if (enemyShipGrid.getShipsSunk() == enemyShipGrid.getShipNumber()){
+            return "Player";
+        }
+        return "None";
+    }
 }
