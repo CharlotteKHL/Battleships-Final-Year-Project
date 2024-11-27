@@ -41,7 +41,7 @@ public class TestShipGrid {
     /*
      * Test3: Test adding ships.
      */
-    void testGridAdd() throws InvalidGridSizeException, InvalidShipPlacementException {
+    void testGridAdd() throws InvalidGridSizeException, InvalidShipPlacementException, InvalidGridSpaceException {
         ShipGrid testShipGrid = new ShipGrid(3);
         Ship testShip = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A1");
         testShipGrid.placeShip(testShip);
@@ -181,7 +181,7 @@ public class TestShipGrid {
     /*
      * Test11: Testing adding a ship onto where another ship is placed
      */
-    void testAddingShipsOnEachOther() throws InvalidShipPlacementException, InvalidGridSizeException {
+    void testAddingShipsOnEachOther() throws InvalidShipPlacementException, InvalidGridSizeException, InvalidGridSpaceException {
         ShipGrid testShipGrid = new ShipGrid(3);
         Ship testShip = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "A1");
         testShipGrid.placeShip(testShip);

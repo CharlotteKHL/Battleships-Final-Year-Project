@@ -64,10 +64,14 @@ public class ShipGrid {
      *
      * @param ship The ship to be added to the grid
      */
-    public void placeShip(Ship ship) throws InvalidShipPlacementException {
+    public void placeShip(Ship ship) throws InvalidShipPlacementException, InvalidGridSpaceException {
         String start = ship.getStart();
         int column = start.charAt(0) - 'A';
         int row = start.charAt(1) - '0';
+
+        if (ship.getStart().length() > 2){
+            throw new InvalidGridSpaceException(LONGGRIDSPACEEXCEPTION);
+        }
 
         if (column < 0 || column > size - 1 || row < 0 || row > size - 1) {
             throw new InvalidShipPlacementException(INVALIDSHIPSTARTEXCEPTION);
