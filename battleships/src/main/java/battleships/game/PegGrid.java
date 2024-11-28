@@ -76,4 +76,8 @@ public class PegGrid {
         }
     }
 
+    public PegType[][] getGrid() {
+        return grid;
+    }
+
 }

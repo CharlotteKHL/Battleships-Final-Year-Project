@@ -1,17 +1,106 @@
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+import org.junit.jupiter.api.AfterEach;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import battleships.game.AsciiGameView;
+import battleships.game.InvalidGridSizeException;
+import battleships.game.InvalidGridSpaceException;
+import battleships.game.PegGrid;
+import battleships.game.PegType;
 
 public class TestAsciiGameView {
+    private final PrintStream printOut = System.out;
+    private final ByteArrayOutputStream streamCaptor = new ByteArrayOutputStream();
+
+    @BeforeEach
+    public void setUp() {
+        System.setOut(new PrintStream(streamCaptor));
+    }
+
+    @AfterEach
+    public void tearDown() {
+        System.setOut(printOut);
+    }
 
     @Test
     /*
-     * Test1 : Test constructor
+     * Test1: Test constructor
      */
     void testConstructor() {
         AsciiGameView testView = new AsciiGameView();
         assertNotNull(testView);
+    }
+
+    @Test
+    /*
+     * Test2: Test printing grids from model
+     */
+    void testGridPrints() throws InvalidGridSizeException, InvalidGridSpaceException {
+        AsciiGameView testView = new AsciiGameView();
+        PegGrid testGrid = new PegGrid(3);
+        testView.printPegGrid(testGrid.getGrid());
+        assertEquals("""
+                     *  A B C 
+                     0 [][][]
+                     1 [][][]
+                     2 [][][]""", streamCaptor.toString().trim());
+
+        
+        testGrid.addPeg(PegType.HIT, "A0");
+        testGrid.addPeg(PegType.HIT, "A1");
+        testGrid.addPeg(PegType.MISS, "A2");
+        
+        streamCaptor.reset();
+        
+        testView.printPegGrid(testGrid.getGrid());
+
+        assertEquals("""
+            *  A B C 
+            0  X[][]
+            1  X[][]
+            2  O[][] """, streamCaptor.toString().trim());
+
+        streamCaptor.reset();
+
+        PegGrid testGrid2 = new PegGrid(8);
+
+        testView.printPegGrid(testGrid2.getGrid());
+
+        assertEquals("""
+            *  A B C D E F G H
+            0 [][][][][][][][]
+            1 [][][][][][][][]
+            2 [][][][][][][][]
+            3 [][][][][][][][]
+            4 [][][][][][][][]
+            5 [][][][][][][][]
+            6 [][][][][][][][]
+            7 [][][][][][][][] """, streamCaptor.toString().trim());
+
+        
+        testGrid2.addPeg(PegType.HIT, "G5");
+        testGrid2.addPeg(PegType.MISS, "F2");
+        testGrid2.addPeg(PegType.HIT, "B7");
+
+        streamCaptor.reset();
+        testView.printPegGrid(testGrid2.getGrid());
+        
+        assertEquals("""
+            *  A B C D E F G H
+            0 [][][][][][][][]
+            1 [][][][][][][][]
+            2 [][][][][] O[][]
+            3 [][][][][][][][]
+            4 [][][][][][][][]
+            5 [][][][][][] X[]
+            6 [][][][][][][][]
+            7 [] X[][][][][][] """, streamCaptor.toString().trim());
+
     }
 
 }
