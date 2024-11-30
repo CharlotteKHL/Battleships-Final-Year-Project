@@ -10,8 +10,13 @@ import org.junit.jupiter.api.Test;
 import battleships.game.AsciiGameView;
 import battleships.game.InvalidGridSizeException;
 import battleships.game.InvalidGridSpaceException;
+import battleships.game.InvalidShipPlacementException;
+import battleships.game.Orientation;
 import battleships.game.PegGrid;
 import battleships.game.PegType;
+import battleships.game.Ship;
+import battleships.game.ShipGrid;
+import battleships.game.ShipType;
 
 public class TestAsciiGameView {
     private final PrintStream printOut = System.out;
@@ -38,9 +43,9 @@ public class TestAsciiGameView {
 
     @Test
     /*
-     * Test2: Test printing grids from model
+     * Test2: Test printing peg grids from model
      */
-    void testGridPrints() throws InvalidGridSizeException, InvalidGridSpaceException {
+    void testPegGridPrints() throws InvalidGridSizeException, InvalidGridSpaceException {
         AsciiGameView testView = new AsciiGameView();
         PegGrid testGrid = new PegGrid(3);
         testView.printPegGrid(testGrid.getGrid());
@@ -100,6 +105,87 @@ public class TestAsciiGameView {
             5 [][][][][][] X[]
             6 [][][][][][][][]
             7 [] X[][][][][][] """, streamCaptor.toString().trim());
+
+    }
+
+    @Test
+    /*
+     * Test3: Test printing ship grids from model
+     */
+    void testShipGridPrints() throws InvalidGridSizeException, InvalidShipPlacementException, InvalidGridSpaceException {
+        AsciiGameView testView = new AsciiGameView();
+        ShipGrid testGrid = new ShipGrid(3);
+
+        testView.printShipGrid(testGrid.getGrid(), testGrid.getShips());
+
+        assertEquals("""
+            *  A B C
+            0 [     ]
+            1 [     ]
+            2 [     ]""", streamCaptor.toString().trim());
+
+        streamCaptor.reset();
+
+        Ship testShip = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A0");
+        testGrid.placeShip(testShip);
+
+        testView.printShipGrid(testGrid.getGrid(), testGrid.getShips());
+
+        assertEquals("""
+            *  A B C
+            0 [ ==  ]
+            1 [     ]
+            2 [     ]""", streamCaptor.toString().trim());
+
+    
+        streamCaptor.reset();
+        Ship testShip2 = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "C1");
+        testGrid.placeShip(testShip2);
+
+        testView.printShipGrid(testGrid.getGrid(), testGrid.getShips());
+
+        assertEquals("""
+            *  A B C
+            0 [ ==  ]
+            1 [   ‖ ]
+            2 [   ‖ ]""", streamCaptor.toString().trim());
+        
+        testGrid.checkHit("A0");
+        streamCaptor.reset();
+
+        testView.printShipGrid(testGrid.getGrid(), testGrid.getShips());
+
+        assertEquals("""
+            *  A B C
+            0 [ x=  ]
+            1 [   ‖ ]
+            2 [   ‖ ]""", streamCaptor.toString().trim());
+
+        ShipGrid testGridLarge = new ShipGrid(5);
+        streamCaptor.reset();
+        testView.printShipGrid(testGridLarge.getGrid(), testGrid.getShips());
+
+        assertEquals("""
+            *  A B C D E 
+            0 [       ]
+            1 [       ]
+            2 [       ]
+            3 [       ]
+            4 [       ]""", streamCaptor.toString().trim());
+
+        Ship testShip3 = new Ship(ShipType.SUBMARINE, Orientation.VERTICAL, "D2");
+        testGridLarge.placeShip(testShip3);
+
+        streamCaptor.reset();
+        testView.printShipGrid(testGridLarge.getGrid(), testGridLarge.getShips());
+
+        assertEquals("""
+            *  A B C D E 
+            0 [       ]
+            1 [       ]
+            2 [    ‖  ]
+            3 [    ‖  ]
+            4 [    ‖  ]""", streamCaptor.toString().trim());
 
     }
 

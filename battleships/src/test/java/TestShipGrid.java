@@ -111,6 +111,7 @@ public class TestShipGrid {
         testShipGrid.placeShip(testShip);
 
         assertEquals(PegType.HIT, testShipGrid.checkHit("A1"));
+        assertEquals(-1, testShipGrid.getGrid()[1][0]);
         assertEquals(PegType.HIT, testShipGrid.checkHit("B1"));
         assertEquals(PegType.MISS, testShipGrid.checkHit("A2"));
         assertEquals(PegType.MISS, testShipGrid.checkHit("J9"));

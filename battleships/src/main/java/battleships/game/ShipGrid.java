@@ -147,6 +147,8 @@ public class ShipGrid {
             }
             default -> {
                 Ship ship = ships.get(grid[row][column] - 1);
+                grid[row][column] = grid[row][column] * -1;
+                System.err.println(grid[row][column]);
                 ship.updateDestroyed();
                 if (ship.getDestroyed()) {
                     shipsSunk++;
@@ -191,5 +193,9 @@ public class ShipGrid {
      */
     public List<Ship> getShips() {
         return ships;
+    }
+
+    public int[][] getGrid(){
+        return grid;
     }
 }

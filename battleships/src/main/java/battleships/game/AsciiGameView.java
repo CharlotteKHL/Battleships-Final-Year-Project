@@ -1,5 +1,7 @@
 package battleships.game;
 
+import java.util.List;
+
 public class AsciiGameView {
 
     public void printPegGrid(PegType[][] grid) {
@@ -30,6 +32,60 @@ public class AsciiGameView {
        }
 
        System.out.println(output);
+    }
+
+    public void printShipGrid(int[][] grid, List<Ship> ships) {
+        int currRow = 0;
+        String output = "";
+
+        output = output + "* ";
+        for(int j = 0; j < grid[0].length; j++){
+            output = output + " " + (char)('A' + j);
+        }
+        output = output + "\n";
+
+        for(int[] row : grid){
+            output = output + currRow + " ";
+            output = output + "[ ";
+            for(int item : row){
+                
+                System.err.println(item);
+                switch(item){
+                    case 0:
+                        output = output + " ";
+                        break;
+                    default:
+                        int current = item;
+                        if (item < 0){
+                            current = item*-1;
+                        }
+                        switch(ships.get(current-1).getOrientation()){
+                            case HORIZONTAL -> {
+                                if (item < 0){
+                                    output = output + "x";
+                                } else{
+                                    output = output + "=";
+                                }
+                        }
+                            default -> {
+                                if (item < 0){
+                                    output = output + "x";
+                                } else{
+                                    output = output + "‖";
+                                }
+                        }
+                        }
+                        break;
+
+                }
+
+            }
+            output = output + " ]";
+            output = output + "\n";
+            currRow++;
+        }
+
+        System.out.println(output);
     }
 
 }
