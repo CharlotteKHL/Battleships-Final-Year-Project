@@ -216,6 +216,24 @@ public class TestAsciiGameView {
         assertEquals("B5", testView.getCurrentMove());
 
     }
+
+    @Test
+    /*
+     * Test5: Test updating and presenting the result to the user
+     */
+    void testRoundResult(){
+        AsciiGameView testView = new AsciiGameView();
+        testView.setCurrentResult(PegType.HIT);
+        testView.printCurrentResult();
+        assertEquals("A hit!", streamCaptor.toString().trim());
+
+        streamCaptor.reset();
+
+        testView.setCurrentResult(PegType.MISS);
+        testView.printCurrentResult();
+        assertEquals("A miss!", streamCaptor.toString().trim());
+
+    }
     
 
 }

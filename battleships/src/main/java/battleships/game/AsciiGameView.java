@@ -5,6 +5,7 @@ import java.util.Scanner;
 
 public class AsciiGameView {
     private String currentMove = "";
+    private PegType currentResult = PegType.NONE;
 
     public void printPegGrid(PegType[][] grid) {
         String output = "";
@@ -101,6 +102,17 @@ public class AsciiGameView {
 
     public String getCurrentMove(){
         return currentMove;
+    }
+
+    public void setCurrentResult(PegType result) {
+        currentResult = result;
+    }
+
+    public void printCurrentResult() {
+        switch(currentResult){
+            case HIT -> System.out.println("A hit!");
+            default -> System.out.println("A miss!");
+        }
     }
 
 }
