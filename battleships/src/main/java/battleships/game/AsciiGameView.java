@@ -1,8 +1,10 @@
 package battleships.game;
 
 import java.util.List;
+import java.util.Scanner;
 
 public class AsciiGameView {
+    private String currentMove = "";
 
     public void printPegGrid(PegType[][] grid) {
         String output = "";
@@ -49,7 +51,6 @@ public class AsciiGameView {
             output = output + "[ ";
             for(int item : row){
                 
-                System.err.println(item);
                 switch(item){
                     case 0:
                         output = output + " ";
@@ -86,6 +87,20 @@ public class AsciiGameView {
         }
 
         System.out.println(output);
+    }
+
+    public void RoundMenu() {
+        Scanner input = new Scanner(System.in);
+        System.out.println("Input the space of your next move:");
+
+        String move = input.nextLine();
+        currentMove = move;
+        input.close();
+
+    }
+
+    public String getCurrentMove(){
+        return currentMove;
     }
 
 }

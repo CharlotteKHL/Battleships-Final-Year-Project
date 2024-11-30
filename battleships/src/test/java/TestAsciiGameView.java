@@ -1,3 +1,4 @@
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 
@@ -21,6 +22,12 @@ import battleships.game.ShipType;
 public class TestAsciiGameView {
     private final PrintStream printOut = System.out;
     private final ByteArrayOutputStream streamCaptor = new ByteArrayOutputStream();
+
+    //https://www.baeldung.com/java-junit-testing-system-in
+    void provideInput(String data) {
+        ByteArrayInputStream testIn = new ByteArrayInputStream(data.getBytes());
+        System.setIn(testIn);
+    }
 
     @BeforeEach
     public void setUp() {
@@ -188,5 +195,27 @@ public class TestAsciiGameView {
             4 [    ‖  ]""", streamCaptor.toString().trim());
 
     }
+
+    @Test
+    /*
+     * Test4 : Test round menu to receive the next move
+     */
+    void testRoundMenu(){
+        AsciiGameView testView = new AsciiGameView();
+
+        provideInput("A1");
+        testView.RoundMenu();
+        assertEquals("Input the space of your next move:", streamCaptor.toString().trim());
+        assertEquals("A1", testView.getCurrentMove());
+
+        streamCaptor.reset();
+        
+        provideInput("B5");
+        testView.RoundMenu();
+        assertEquals("Input the space of your next move:", streamCaptor.toString().trim());
+        assertEquals("B5", testView.getCurrentMove());
+
+    }
+    
 
 }
