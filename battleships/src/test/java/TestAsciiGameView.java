@@ -54,7 +54,6 @@ public class TestAsciiGameView {
      * Test2: Test printing peg grids from model
      */
     void testPegGridPrints() throws InvalidGridSizeException, InvalidGridSpaceException {
-        AsciiGameView testView = new AsciiGameView();
         PegGrid testGrid = new PegGrid(3);
         testView.printPegGrid(testGrid.getGrid());
         assertEquals("""

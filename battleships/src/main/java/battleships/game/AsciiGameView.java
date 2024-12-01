@@ -179,9 +179,9 @@ public class AsciiGameView {
      * 
      */
     public void printWinner(){
-        if(winner == "Player"){
+        if("Player".equals(winner)){
             System.out.println("Congrats, you won!");
-        } else if (winner == "Enemy"){
+        } else if ("Enemy".equals(winner)){
             System.out.println("Better luck next time, you lost!");
         } else {
             System.out.println("Keep playing, there is no winner yet");
