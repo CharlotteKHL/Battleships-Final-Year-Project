@@ -22,6 +22,7 @@ import battleships.game.ShipType;
 public class TestAsciiGameView {
     private final PrintStream printOut = System.out;
     private final ByteArrayOutputStream streamCaptor = new ByteArrayOutputStream();
+    private AsciiGameView testView = new AsciiGameView();
 
     //https://www.baeldung.com/java-junit-testing-system-in
     void provideInput(String data) {
@@ -31,6 +32,7 @@ public class TestAsciiGameView {
 
     @BeforeEach
     public void setUp() {
+        testView = new AsciiGameView();
         System.setOut(new PrintStream(streamCaptor));
     }
 
@@ -44,7 +46,6 @@ public class TestAsciiGameView {
      * Test1: Test constructor
      */
     void testConstructor() {
-        AsciiGameView testView = new AsciiGameView();
         assertNotNull(testView);
     }
 
@@ -120,7 +121,6 @@ public class TestAsciiGameView {
      * Test3: Test printing ship grids from model
      */
     void testShipGridPrints() throws InvalidGridSizeException, InvalidShipPlacementException, InvalidGridSpaceException {
-        AsciiGameView testView = new AsciiGameView();
         ShipGrid testGrid = new ShipGrid(3);
 
         testView.printShipGrid(testGrid.getGrid(), testGrid.getShips());
@@ -201,8 +201,6 @@ public class TestAsciiGameView {
      * Test4 : Test round menu to receive the next move
      */
     void testRoundMenu(){
-        AsciiGameView testView = new AsciiGameView();
-
         provideInput("A1");
         testView.RoundMenu();
         assertEquals("Input the space of your next move:", streamCaptor.toString().trim());
@@ -222,7 +220,6 @@ public class TestAsciiGameView {
      * Test5: Test updating and presenting the result to the user
      */
     void testRoundResult(){
-        AsciiGameView testView = new AsciiGameView();
         testView.setCurrentResult(PegType.HIT);
         testView.printCurrentResult();
         assertEquals("A hit!", streamCaptor.toString().trim());
@@ -234,6 +231,27 @@ public class TestAsciiGameView {
         assertEquals("A miss!", streamCaptor.toString().trim());
 
     }
-    
 
+    @Test
+    /*
+     * Test6: Test presenting error messages to the user
+     */
+    void testErrorMessage(){
+        testView.setErrorMessage("Error1");
+        testView.printErrorMessage();
+        assertEquals("Error: Error1", streamCaptor.toString().trim());
+
+        streamCaptor.reset();
+
+        testView.setErrorMessage("Error2");
+        testView.printErrorMessage();
+        assertEquals("Error: Error2", streamCaptor.toString().trim());
+
+        streamCaptor.reset();
+
+        testView.setErrorMessage("Error3");
+        testView.printErrorMessage();
+        assertEquals("Error: Error3", streamCaptor.toString().trim());
+    }
+    
 }

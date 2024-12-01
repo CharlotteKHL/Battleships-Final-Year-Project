@@ -9,6 +9,7 @@ import java.util.Scanner;
 public class AsciiGameView {
     private String currentMove = "";
     private PegType currentResult = PegType.NONE;
+    private String errorMessage = "";
 
     /**
      * Method to print out a PegGrid in a specific form.
@@ -143,6 +144,22 @@ public class AsciiGameView {
      */
     public void setCurrentResult(PegType result) {
         currentResult = result;
+    }
+
+    /**
+     * Setter for any error messages that need to be displayed to the user.
+     * 
+     * @param message The error message to be displayed to the user
+     */
+    public void setErrorMessage(String message){
+        errorMessage = message;
+    }
+
+    /**
+     * Prints out the error message for the user.
+     */
+    public void printErrorMessage(){
+        System.out.println("Error: " + errorMessage);
     }
 
 }
