@@ -10,6 +10,7 @@ public class AsciiGameView {
     private String currentMove = "";
     private PegType currentResult = PegType.NONE;
     private String errorMessage = "";
+    private String winner = "None";
 
     /**
      * Method to print out a PegGrid in a specific form.
@@ -160,6 +161,20 @@ public class AsciiGameView {
      */
     public void printErrorMessage(){
         System.out.println("Error: " + errorMessage);
+    }
+
+    public void setWinner(String winner){
+        this.winner = winner;
+    }
+
+    public void printWinner(){
+        if(winner == "Player"){
+            System.out.println("Congrats, you won!");
+        } else if (winner == "Enemy"){
+            System.out.println("Better luck next time, you lost!");
+        } else {
+            System.out.println("Keep playing, there is no winner yet");
+        }
     }
 
 }

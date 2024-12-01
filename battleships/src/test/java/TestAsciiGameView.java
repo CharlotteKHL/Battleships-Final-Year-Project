@@ -253,5 +253,27 @@ public class TestAsciiGameView {
         testView.printErrorMessage();
         assertEquals("Error: Error3", streamCaptor.toString().trim());
     }
+
+    @Test
+    /*
+     * Test7: Test presenting the winner to the user
+     */
+    void testPrintWinner(){
+        testView.printWinner();
+        assertEquals("Keep playing, there is no winner yet", streamCaptor.toString().trim());
+
+        streamCaptor.reset();
+
+        testView.setWinner("Player");
+        testView.printWinner();
+        assertEquals("Congrats, you won!", streamCaptor.toString().trim());
+
+        streamCaptor.reset();
+
+        testView.setWinner("Enemy");
+        testView.printWinner();
+        assertEquals("Better luck next time, you lost!", streamCaptor.toString().trim());
+
+    }
     
 }
