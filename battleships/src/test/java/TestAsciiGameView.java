@@ -217,18 +217,21 @@ public class TestAsciiGameView {
 
     @Test
     /*
-     * Test5: Test updating and presenting the result to the user
+     * Test5: Test updating and presenting the result of a round to the user
      */
     void testRoundResult(){
+        testView.setEnemyMove("A1", PegType.HIT);
         testView.setCurrentResult(PegType.HIT);
         testView.printCurrentResult();
-        assertEquals("A hit!", streamCaptor.toString().trim());
+        assertEquals("A hit!\nThe enemy has attacked A1, your ship was hit!", streamCaptor.toString().trim());
+
 
         streamCaptor.reset();
 
+        testView.setEnemyMove("B1", PegType.MISS);
         testView.setCurrentResult(PegType.MISS);
         testView.printCurrentResult();
-        assertEquals("A miss!", streamCaptor.toString().trim());
+        assertEquals("A miss!\nThe enemy has attacked B1, they have missed!", streamCaptor.toString().trim());
 
     }
 

@@ -11,6 +11,8 @@ public class AsciiGameView {
     private PegType currentResult = PegType.NONE;
     private String errorMessage = "";
     private String winner = "None";
+    private String enemyMove = "";
+    private String enemyResult = "";
 
     /**
      * Method to print out a PegGrid in a specific form.
@@ -124,8 +126,8 @@ public class AsciiGameView {
      */
     public void printCurrentResult() {
         switch(currentResult){
-            case HIT -> System.out.println("A hit!");
-            default -> System.out.println("A miss!");
+            case HIT -> System.out.println("A hit!" + "\nThe enemy has attacked " + enemyMove + ", " + enemyResult);
+            default -> System.out.println("A miss!" + "\nThe enemy has attacked " + enemyMove + ", " + enemyResult);
         }
     }
 
@@ -163,10 +165,19 @@ public class AsciiGameView {
         System.out.println("Error: " + errorMessage);
     }
 
+    /**
+     * Setter for the current winner. 
+     * 
+     * @param winner The winner to present to the user
+     */
     public void setWinner(String winner){
         this.winner = winner;
     }
 
+    /**
+     * Method to format and print the current winner to the user.
+     * 
+     */
     public void printWinner(){
         if(winner == "Player"){
             System.out.println("Congrats, you won!");
@@ -174,6 +185,23 @@ public class AsciiGameView {
             System.out.println("Better luck next time, you lost!");
         } else {
             System.out.println("Keep playing, there is no winner yet");
+        }
+    }
+
+    /**
+     * Setter for the enemys move for the current round.
+     * 
+     * @param gridSpace The grid space the enemy has chosen to attack for the round
+     * @param result The result of the enemies attack, HIT or MISS
+     */
+    public void setEnemyMove(String gridSpace, PegType result){
+        enemyMove = gridSpace;
+        switch(result){
+            case HIT:
+                enemyResult = "your ship was hit!";
+                break;
+            default:
+                enemyResult = "they have missed!";
         }
     }
 
