@@ -3,10 +3,18 @@ package battleships.game;
 import java.util.List;
 import java.util.Scanner;
 
+/**
+ * View class to represent the game UI in Ascii to the user.
+ */
 public class AsciiGameView {
     private String currentMove = "";
     private PegType currentResult = PegType.NONE;
 
+    /**
+     * Method to print out a PegGrid in a specific form.
+     * 
+     * @param grid The PegGrid to be printed out
+     */
     public void printPegGrid(PegType[][] grid) {
         String output = "";
         int currRow = 0;
@@ -37,6 +45,12 @@ public class AsciiGameView {
        System.out.println(output);
     }
 
+    /**
+     * Method to print out a ShipGrid in a specific form.
+     * 
+     * @param grid The ShipGrid to be printed out
+     * @param ships The list of ships placed on the associated ShipGrid
+     */
     public void printShipGrid(int[][] grid, List<Ship> ships) {
         int currRow = 0;
         String output = "";
@@ -90,6 +104,9 @@ public class AsciiGameView {
         System.out.println(output);
     }
 
+    /**
+     * Method to get the next move from the user.
+     */
     public void RoundMenu() {
         Scanner input = new Scanner(System.in);
         System.out.println("Input the space of your next move:");
@@ -100,19 +117,32 @@ public class AsciiGameView {
 
     }
 
-    public String getCurrentMove(){
-        return currentMove;
-    }
-
-    public void setCurrentResult(PegType result) {
-        currentResult = result;
-    }
-
+    /**
+     * Method to print a message to the user to let them know the result of their most recent move.
+     */
     public void printCurrentResult() {
         switch(currentResult){
             case HIT -> System.out.println("A hit!");
             default -> System.out.println("A miss!");
         }
+    }
+
+    /**
+     * Getter for the users current move.
+     * 
+     * @return The users current move as a gridspace, e.g. "A1"
+     */
+    public String getCurrentMove(){
+        return currentMove;
+    }
+
+    /**
+     * Setter for the result of the users move.
+     * 
+     * @param result The PegType, HIT or MISS, as result of the users move
+     */
+    public void setCurrentResult(PegType result) {
+        currentResult = result;
     }
 
 }

@@ -195,6 +195,11 @@ public class ShipGrid {
         return ships;
     }
 
+    /**
+     * Getter for the 2D int grid representing the ShipGrid.
+     * 
+     * @return The grid, where 0 is no ship and any other number is the number of the ship in the ships list +1
+     */
     public int[][] getGrid(){
         return grid;
     }
