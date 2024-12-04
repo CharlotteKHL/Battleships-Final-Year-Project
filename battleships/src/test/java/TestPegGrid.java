@@ -1,3 +1,4 @@
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -14,7 +15,7 @@ public class TestPegGrid {
     /*
      * Test1: Test can construct an instance of a PregGrid
      */
-    void testConstructor(){
+    void testConstructor() {
         PegGrid testGrid = new PegGrid();
         assertNotNull(testGrid);
 
@@ -24,7 +25,7 @@ public class TestPegGrid {
     /*
      * Test2: Test constructing a PegGrid while specifying size
      */
-    void testSizeConstructor() throws InvalidGridSizeException{
+    void testSizeConstructor() throws InvalidGridSizeException {
         PegGrid testGrid = new PegGrid(5);
         assertNotNull(testGrid);
         assertEquals(5, testGrid.getSize());
@@ -38,7 +39,7 @@ public class TestPegGrid {
     /*
      * Test3: Invalid grid sizes (anything below 3 or above 10)
      */
-    void testInvalidGridSize(){
+    void testInvalidGridSize() {
         InvalidGridSizeException e = assertThrows(InvalidGridSizeException.class, () -> new PegGrid(-1));
         assertEquals("Invalid grid size, must be between 3 and 10", e.getMessage());
 
@@ -57,7 +58,7 @@ public class TestPegGrid {
     /*
      * Test4: Test default constructor set default size to 10
      */
-    void testDefaultConstructorSize(){
+    void testDefaultConstructorSize() {
         PegGrid testGrid = new PegGrid();
         assertEquals(10, testGrid.getSize());
     }
@@ -70,8 +71,8 @@ public class TestPegGrid {
         PegGrid testGrid = new PegGrid();
 
         for (int i = 0; i < 10; i++) {
-            for(int j = 'A'; j < 'J'; j++){
-                assertEquals(PegType.NONE, testGrid.checkPeg("" + ((char)j) + i));
+            for (int j = 'A'; j < 'J'; j++) {
+                assertEquals(PegType.NONE, testGrid.checkPeg("" + ((char) j) + i));
             }
         }
 
@@ -81,7 +82,7 @@ public class TestPegGrid {
     /*
      * Test6: Test exception thrown when checkPeg is called with a gridSpace off the grid
      */
-    void testInvalidGridCheck(){
+    void testInvalidGridCheck() {
         PegGrid testGrid = new PegGrid();
         InvalidGridSpaceException e = assertThrows(InvalidGridSpaceException.class, () -> testGrid.checkPeg("N9"));
         assertEquals("This grid space is off the grid", e.getMessage());
@@ -90,7 +91,7 @@ public class TestPegGrid {
 
         e = assertThrows(InvalidGridSpaceException.class, () -> testGrid.checkPeg("-+"));
         assertEquals("This grid space includes invalid characters", e.getMessage());
-        
+
     }
 
     @Test
@@ -111,7 +112,7 @@ public class TestPegGrid {
     /*
      * Test8: Test adding pegs to invalid gridSpaces
      */
-    void testAddingPegsOffGrid(){
+    void testAddingPegsOffGrid() {
         PegGrid testGrid = new PegGrid();
         InvalidGridSpaceException e = assertThrows(InvalidGridSpaceException.class, () -> testGrid.addPeg(PegType.HIT, "N9"));
         assertEquals("This grid space is off the grid", e.getMessage());
@@ -120,7 +121,7 @@ public class TestPegGrid {
 
         e = assertThrows(InvalidGridSpaceException.class, () -> testGrid.addPeg(PegType.HIT, "-+"));
         assertEquals("This grid space includes invalid characters", e.getMessage());
-        
+
     }
 
 }

@@ -9,6 +9,7 @@ import battleships.game.Ship;
 import battleships.game.ShipType;
 
 public class TestShip {
+
     private Ship testShip;
 
     @Test
@@ -30,7 +31,7 @@ public class TestShip {
     /*
      * Test2: Test you can update when a part of a ship is destroyed
      */
-    void testUpdateDestroyed(){
+    void testUpdateDestroyed() {
         testShip.updateDestroyed();
         assertEquals(1, testShip.getPartsDestroyed(), "Test when updated a part of the ship is destroyed");
     }
@@ -39,7 +40,7 @@ public class TestShip {
     /*
      * Test3: Test a ship is set to destroyed when its entire length has been hit
      */
-    void testDestroyed(){
+    void testDestroyed() {
         assertEquals(false, testShip.getDestroyed(), "Test initially not destroyed");
         testShip.updateDestroyed();
         testShip.updateDestroyed();

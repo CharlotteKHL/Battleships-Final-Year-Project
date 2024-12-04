@@ -1,3 +1,4 @@
+
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -21,6 +22,7 @@ import battleships.game.ShipGrid;
 import battleships.game.ShipType;
 
 public class TestAsciiGameView {
+
     private final PrintStream printOut = System.out;
     private final ByteArrayOutputStream streamCaptor = new ByteArrayOutputStream();
     private AsciiGameView testView = new AsciiGameView();
@@ -63,13 +65,12 @@ public class TestAsciiGameView {
                      1 [][][]
                      2 [][][]""", streamCaptor.toString().trim());
 
-        
         testGrid.addPeg(PegType.HIT, "A0");
         testGrid.addPeg(PegType.HIT, "A1");
         testGrid.addPeg(PegType.MISS, "A2");
-        
+
         streamCaptor.reset();
-        
+
         testView.printPegGrid(testGrid.getGrid());
 
         assertEquals("""
@@ -95,14 +96,13 @@ public class TestAsciiGameView {
             6 [][][][][][][][]
             7 [][][][][][][][] """, streamCaptor.toString().trim());
 
-        
         testGrid2.addPeg(PegType.HIT, "G5");
         testGrid2.addPeg(PegType.MISS, "F2");
         testGrid2.addPeg(PegType.HIT, "B7");
 
         streamCaptor.reset();
         testView.printPegGrid(testGrid2.getGrid());
-        
+
         assertEquals("""
             *  A B C D E F G H
             0 [][][][][][][][]
@@ -144,7 +144,6 @@ public class TestAsciiGameView {
             1 [     ]
             2 [     ]""", streamCaptor.toString().trim());
 
-    
         streamCaptor.reset();
         Ship testShip2 = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "C1");
         testGrid.placeShip(testShip2);
@@ -156,7 +155,7 @@ public class TestAsciiGameView {
             0 [ <<  ]
             1 [   ^ ]
             2 [   ^ ]""", streamCaptor.toString().trim());
-        
+
         testGrid.checkHit("A0");
         streamCaptor.reset();
 
@@ -200,16 +199,16 @@ public class TestAsciiGameView {
     /*
      * Test4 : Test round menu to receive the next move
      */
-    void testRoundMenu(){
+    void testRoundMenu() {
         provideInput("A1\nB5");
-        
+
         Scanner scanner = new Scanner(System.in);
         testView.RoundMenu(scanner);
         assertEquals("Input the space of your next move:", streamCaptor.toString().trim());
         assertEquals("A1", testView.getCurrentMove());
 
         streamCaptor.reset();
-        
+
         testView.RoundMenu(scanner);
         assertEquals("Input the space of your next move:", streamCaptor.toString().trim());
         assertEquals("B5", testView.getCurrentMove());
@@ -221,12 +220,11 @@ public class TestAsciiGameView {
     /*
      * Test5: Test updating and presenting the result of a round to the user
      */
-    void testRoundResult(){
+    void testRoundResult() {
         testView.setEnemyMove("A1", PegType.HIT);
         testView.setCurrentResult(PegType.HIT);
         testView.printCurrentResult();
         assertEquals("A hit!\nThe enemy has attacked A1, your ship was hit!", streamCaptor.toString().trim());
-
 
         streamCaptor.reset();
 
@@ -241,7 +239,7 @@ public class TestAsciiGameView {
     /*
      * Test6: Test presenting error messages to the user
      */
-    void testErrorMessage(){
+    void testErrorMessage() {
         testView.setErrorMessage("Error1");
         testView.printErrorMessage();
         assertEquals("Error: Error1", streamCaptor.toString().trim());
@@ -263,7 +261,7 @@ public class TestAsciiGameView {
     /*
      * Test7: Test presenting the winner to the user
      */
-    void testPrintWinner(){
+    void testPrintWinner() {
         testView.printWinner();
         assertEquals("Keep playing, there is no winner yet", streamCaptor.toString().trim());
 
@@ -280,5 +278,5 @@ public class TestAsciiGameView {
         assertEquals("Better luck next time, you lost!", streamCaptor.toString().trim());
 
     }
-    
+
 }

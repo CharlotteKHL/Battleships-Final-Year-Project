@@ -1,3 +1,4 @@
+
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -16,34 +17,35 @@ import battleships.game.GameModel;
 import battleships.game.InvalidGridSizeException;
 
 public class TestGameController {
+
     private final PrintStream printOut = System.out;
     private final ByteArrayOutputStream streamCaptor = new ByteArrayOutputStream();
     private AsciiGameView testView;
     private GameModel testModel;
     private GameController testController;
     private static Scanner scanner;
-    
-            //https://www.baeldung.com/java-junit-testing-system-in
-        void provideInput(String data) {
-            ByteArrayInputStream testIn = new ByteArrayInputStream(data.getBytes());
-            System.setIn(testIn);
-        }
-    
-        @BeforeEach
-        public void setUp() {
-            testController = new GameController();
-            testController.setup();
-            System.setOut(new PrintStream(streamCaptor));
-        }
-    
-        @AfterEach
-        public void tearDown() {
-            System.setOut(printOut);
-        }
-    
-        @AfterAll
-        public static void close(){
-            scanner.close();
+
+    //https://www.baeldung.com/java-junit-testing-system-in
+    void provideInput(String data) {
+        ByteArrayInputStream testIn = new ByteArrayInputStream(data.getBytes());
+        System.setIn(testIn);
+    }
+
+    @BeforeEach
+    public void setUp() {
+        testController = new GameController();
+        testController.setup();
+        System.setOut(new PrintStream(streamCaptor));
+    }
+
+    @AfterEach
+    public void tearDown() {
+        System.setOut(printOut);
+    }
+
+    @AfterAll
+    public static void close() {
+        scanner.close();
     }
 
     @Test
@@ -60,7 +62,7 @@ public class TestGameController {
      */
     void testGameSetup() {
         testController.setup();
-        
+
         assertNotNull(testController.getView());
         assertNotNull(testController.getModel());
 
@@ -81,7 +83,7 @@ public class TestGameController {
         assertEquals(0, grid[1][1]);
 
         testController.getView().printShipGrid(grid, testController.getModel().getEnemyShipGrid().getShips());
-        
+
         assertEquals("""
             *  A B C
             0 [   ^ ]
@@ -168,7 +170,7 @@ public class TestGameController {
         provideInput("A0");
         scanner = new Scanner(System.in);
         streamCaptor.reset();
-    
+
         testController.round(scanner);
 
         String expected = """
@@ -194,7 +196,7 @@ public class TestGameController {
         String actual = streamCaptor.toString().trim();
         assertEquals(expected, actual);
         scanner.close();
-        
+
     }
 
     @Test
@@ -209,7 +211,7 @@ public class TestGameController {
         provideInput("Z0\nd\nA0");
         scanner = new Scanner(System.in);
         streamCaptor.reset();
-    
+
         testController.round(scanner);
 
         String expected = """
@@ -240,12 +242,12 @@ public class TestGameController {
         assertEquals(expected, actual);
         scanner.close();
     }
-    
+
     @Test
     /*
      * Test7: Test running a game.
      */
-    void gameRun(){
+    void gameRun() {
         provideInput("H\nA0\nH\nA2\nA0\nA2\nC0\nC2\nB2\nC1");
         testController.game();
 
@@ -407,7 +409,7 @@ public class TestGameController {
     /*
      * Test8: Test illegal move.
      */
-    void testIllegalMove(){
+    void testIllegalMove() {
         provideInput("H\nA0\nH\nA2\nA0\nA2\nA2\nC0\nC2\nB2\nC1");
         testController.game();
 

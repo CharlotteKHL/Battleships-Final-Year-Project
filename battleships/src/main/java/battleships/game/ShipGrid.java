@@ -70,7 +70,7 @@ public class ShipGrid {
         if (start.length() > 2 || start.length() < 2) {
             throw new InvalidGridSpaceException(INVALIDLENGTHGRIDSPACEEXCEPTION);
         }
-        
+
         int column = start.charAt(0) - 'A';
         int row = start.charAt(1) - '0';
 
@@ -79,7 +79,8 @@ public class ShipGrid {
                 throw new InvalidShipPlacementException(INVALIDSHIPSTARTEXCEPTION);
             } else {
                 throw new InvalidGridSpaceException(INVALIDCHAREXCEPTION);
-            }        }
+            }
+        }
 
         ships.add(ship);
 
@@ -128,14 +129,13 @@ public class ShipGrid {
      * to be checked is off the current grid or invalid
      */
     public PegType checkHit(String gridSpace) throws InvalidGridSpaceException {
-        
+
         if (gridSpace.length() > 2 || gridSpace.length() < 2) {
             throw new InvalidGridSpaceException(INVALIDLENGTHGRIDSPACEEXCEPTION);
         }
 
         int column = gridSpace.charAt(0) - 'A';
         int row = gridSpace.charAt(1) - '0';
-
 
         if (column < 0 || column > size - 1 || row < 0 || row > size - 1) {
 
@@ -202,10 +202,11 @@ public class ShipGrid {
 
     /**
      * Getter for the 2D int grid representing the ShipGrid.
-     * 
-     * @return The grid, where 0 is no ship and any other number is the number of the ship in the ships list +1
+     *
+     * @return The grid, where 0 is no ship and any other number is the number
+     * of the ship in the ships list +1
      */
-    public int[][] getGrid(){
+    public int[][] getGrid() {
         return grid;
     }
 }

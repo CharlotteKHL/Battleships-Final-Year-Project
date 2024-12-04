@@ -1,3 +1,4 @@
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import org.junit.jupiter.api.Test;
@@ -5,11 +6,12 @@ import org.junit.jupiter.api.Test;
 import battleships.game.PegType;
 
 public class TestPegType {
+
     @Test
     /*
      * Test1: Test you can make instances of PegType class.
      */
-    void testConstructor(){
+    void testConstructor() {
         PegType testPeg = PegType.HIT;
         assertNotNull(testPeg, "Test you can make an instance of a peg type");
         assertEquals(PegType.HIT, testPeg, "Test type assigned is hit as expected");

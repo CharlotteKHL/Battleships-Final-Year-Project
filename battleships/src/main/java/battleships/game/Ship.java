@@ -97,7 +97,7 @@ public class Ship {
         return partsDestroyed;
     }
 
-    public void setStart(String start){
+    public void setStart(String start) {
         this.start = start;
     }
 

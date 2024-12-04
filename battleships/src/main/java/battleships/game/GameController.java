@@ -3,9 +3,11 @@ package battleships.game;
 import java.util.Scanner;
 
 /**
- * Controller class to handle logic of the game and changes made to the view and model due to the user.
+ * Controller class to handle logic of the game and changes made to the view and
+ * model due to the user.
  */
 public class GameController {
+
     private int round = 0;
     private AsciiGameView view;
     private GameModel model;
@@ -14,19 +16,20 @@ public class GameController {
     /**
      * Default constructor.
      */
-    public GameController(){}
+    public GameController() {
+    }
 
     /**
      * Getter for view associated with GameController.
      */
-    public AsciiGameView getView(){
+    public AsciiGameView getView() {
         return view;
     }
 
     /**
      * Getter for Model associated with GameController.
      */
-    public GameModel getModel(){
+    public GameModel getModel() {
         return model;
     }
 
@@ -36,17 +39,19 @@ public class GameController {
     public void setup() {
         try {
             model = new GameModel(3);
-        } catch (InvalidGridSizeException e) {}
+        } catch (InvalidGridSizeException e) {
+        }
 
         view = new AsciiGameView();
 
         Ship enemyDestroyer = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "C0");
         Ship enemySubmarine = new Ship(ShipType.SUBMARINE, Orientation.HORIZONTAL, "A2");
-        
-        try {   
+
+        try {
             model.updateEnemyShipGrid(enemyDestroyer);
             model.updateEnemyShipGrid(enemySubmarine);
-        } catch (InvalidShipPlacementException | InvalidGridSpaceException e) {}
+        } catch (InvalidShipPlacementException | InvalidGridSpaceException e) {
+        }
 
     }
 
@@ -58,28 +63,27 @@ public class GameController {
         String start = "";
         view.printShipGrid(model.getPlayerShipGrid().getGrid(), model.getPlayerShipGrid().getShips());
 
-        while(!"H".equals(orientation) && !"V".equals(orientation)){
+        while (!"H".equals(orientation) && !"V".equals(orientation)) {
             System.out.println("What orientation do you want to place your destroyer (H/V)? [==]");
             orientation = input.nextLine();
         }
 
         boolean invalid = true;
-        while(invalid){
+        while (invalid) {
             System.out.println("Where do you want to place your destroyer? [==]");
             start = input.nextLine();
             Ship playerDestroyer;
 
-            if("H".equals(orientation)){
+            if ("H".equals(orientation)) {
                 playerDestroyer = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, start);
             } else {
                 playerDestroyer = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, start);
             }
-        
+
             try {
                 model.updatePlayerShipGrid(playerDestroyer);
                 invalid = false;
-            } 
-            catch (InvalidShipPlacementException | InvalidGridSpaceException e){
+            } catch (InvalidShipPlacementException | InvalidGridSpaceException e) {
                 System.out.println("Please make sure your ship stays within the grid");
             }
 
@@ -87,28 +91,27 @@ public class GameController {
 
         orientation = "";
 
-        while(!"H".equals(orientation) && !"V".equals(orientation)){
+        while (!"H".equals(orientation) && !"V".equals(orientation)) {
             System.out.println("What orientation do you want to place your submarine (H/V)? [===]");
             orientation = input.nextLine();
         }
 
         invalid = true;
-        while(invalid){
+        while (invalid) {
             System.out.println("Where do you want to place your submarine? [===]");
             start = input.nextLine();
             Ship playerSubmarine;
 
-            if("H".equals(orientation)){
+            if ("H".equals(orientation)) {
                 playerSubmarine = new Ship(ShipType.SUBMARINE, Orientation.HORIZONTAL, start);
             } else {
                 playerSubmarine = new Ship(ShipType.SUBMARINE, Orientation.VERTICAL, start);
             }
-        
+
             try {
                 model.updatePlayerShipGrid(playerSubmarine);
                 invalid = false;
-            } 
-            catch (InvalidShipPlacementException | InvalidGridSpaceException e){
+            } catch (InvalidShipPlacementException | InvalidGridSpaceException e) {
                 System.out.println("Please make sure your ship stays within the grid");
             }
 
@@ -126,8 +129,8 @@ public class GameController {
         System.out.println("Current peg board:");
         view.printPegGrid(model.getPlayerPegGrid().getGrid());
 
-        try{
-            switch(round){
+        try {
+            switch (round) {
                 case 0:
                     model.updateEnemyPegGrid("A0");
                     view.setEnemyMove("A0", model.getEnemyPegGrid().checkPeg("A0"));
@@ -152,7 +155,7 @@ public class GameController {
                     model.updateEnemyPegGrid("C1");
                     view.setEnemyMove("C1", model.getEnemyPegGrid().checkPeg("C1"));
                     break;
-                case 6: 
+                case 6:
                     model.updateEnemyPegGrid("A2");
                     view.setEnemyMove("A2", model.getEnemyPegGrid().checkPeg("A2"));
                     break;
@@ -165,27 +168,28 @@ public class GameController {
                     view.setEnemyMove("C2", model.getEnemyPegGrid().checkPeg("C2"));
                     break;
             }
-        } catch (InvalidGridSpaceException e){}
+        } catch (InvalidGridSpaceException e) {
+        }
 
         boolean invalid = true;
-        while(invalid){    
+        while (invalid) {
             view.RoundMenu(scanner);
             String move = view.getCurrentMove();
-            try{
-                if(model.getPlayerPegGrid().checkPeg(move).equals(PegType.NONE)){
+            try {
+                if (model.getPlayerPegGrid().checkPeg(move).equals(PegType.NONE)) {
                     model.updatePlayerPegGrid(view.getCurrentMove());
-                    view.setCurrentResult(model.getPlayerPegGrid().checkPeg(move));    
+                    view.setCurrentResult(model.getPlayerPegGrid().checkPeg(move));
                 } else {
                     throw new IllegalMoveException(ILLEGALMOVEEXCEPTION);
                 }
                 invalid = false;
-            } catch (InvalidGridSpaceException | IllegalMoveException e){
-                if(e.getClass().equals(InvalidGridSpaceException.class)){
+            } catch (InvalidGridSpaceException | IllegalMoveException e) {
+                if (e.getClass().equals(InvalidGridSpaceException.class)) {
                     System.out.println("Please make sure your move is on the grid");
                 } else {
                     System.out.println(e.getMessage());
-                } 
-            }           
+                }
+            }
         }
 
         System.out.println("Current peg board:");
@@ -199,7 +203,7 @@ public class GameController {
     /**
      * Method that runs the game.
      */
-    public void game(){
+    public void game() {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Welcome to battleships!");
         System.out.println();
@@ -209,7 +213,7 @@ public class GameController {
         System.out.println();
         String winner = model.checkWinner();
 
-        while("None".equals(winner)){
+        while ("None".equals(winner)) {
             System.out.println("<< Round " + (round + 1) + " >>");
             System.out.println();
             round(scanner);
@@ -223,6 +227,5 @@ public class GameController {
         scanner.close();
 
     }
-
 
 }

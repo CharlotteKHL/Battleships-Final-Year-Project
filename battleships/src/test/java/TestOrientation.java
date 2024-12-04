@@ -1,3 +1,4 @@
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import org.junit.jupiter.api.Test;
@@ -5,12 +6,12 @@ import org.junit.jupiter.api.Test;
 import battleships.game.Orientation;
 
 public class TestOrientation {
-    
+
     @Test
     /*
      * Test1: Test you can make instances of Orientation class.
      */
-    void testConstructor(){
+    void testConstructor() {
         Orientation type = Orientation.HORIZONTAL;
         assertNotNull(type, "Test you can make an instance of orientation");
         assertEquals(Orientation.HORIZONTAL, type, "Test orientation assigned is horizontal as expected");

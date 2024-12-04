@@ -146,7 +146,7 @@ public class TestShipGrid {
     /*
      * Test9: Testing adding a ship with an invalid start grid space
      */
-    void testShipInvalidStart() throws InvalidGridSizeException{
+    void testShipInvalidStart() throws InvalidGridSizeException {
 
         ShipGrid testShipGrid = new ShipGrid(3);
         Ship testShip = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "F2");
