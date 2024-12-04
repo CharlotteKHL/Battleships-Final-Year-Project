@@ -22,13 +22,13 @@ checkstyle-job:
     - cd battleships
     - mvn checkstyle:check
 
-package-job:
-  stage: package
-  script:
-    - cd battleships
-    - mvn package
-  artifacts:
-    when: on_success
-    expire_in: 30 days
-    paths:
-      - "battleships/target/*.jar"
+#package-job:
+#  stage: package
+#  script:
+#    - cd battleships
+#    - mvn package
+#  artifacts:
+#    when: on_success
+#    expire_in: 30 days
+#    paths:
+#      - "battleships/target/*.jar"
