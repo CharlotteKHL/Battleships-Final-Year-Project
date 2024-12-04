@@ -75,7 +75,7 @@ public class ShipGrid {
 
         if (column < 0 || column > size - 1 || row < 0 || row > size - 1) {
             if (start.charAt(0) >= 'A' && start.charAt(0) <= 'Z' && start.charAt(1) >= '1' && start.charAt(1) <= '9') {
-                throw new InvalidGridSpaceException(INVALIDSHIPSTARTEXCEPTION);
+                throw new InvalidShipPlacementException(INVALIDSHIPSTARTEXCEPTION);
             } else {
                 throw new InvalidGridSpaceException(INVALIDCHAREXCEPTION);
             }        }

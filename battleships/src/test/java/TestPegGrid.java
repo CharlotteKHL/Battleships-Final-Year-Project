@@ -86,7 +86,7 @@ public class TestPegGrid {
         InvalidGridSpaceException e = assertThrows(InvalidGridSpaceException.class, () -> testGrid.checkPeg("N9"));
         assertEquals("This grid space is off the grid", e.getMessage());
         e = assertThrows(InvalidGridSpaceException.class, () -> testGrid.checkPeg("A100"));
-        assertEquals("This grid space is too long, keep it to 2 characters long, e.g. A1", e.getMessage());
+        assertEquals("This grid space is not the right length, keep it to 2 characters long, e.g. A1", e.getMessage());
 
         e = assertThrows(InvalidGridSpaceException.class, () -> testGrid.checkPeg("-+"));
         assertEquals("This grid space includes invalid characters", e.getMessage());
@@ -116,7 +116,7 @@ public class TestPegGrid {
         InvalidGridSpaceException e = assertThrows(InvalidGridSpaceException.class, () -> testGrid.addPeg(PegType.HIT, "N9"));
         assertEquals("This grid space is off the grid", e.getMessage());
         e = assertThrows(InvalidGridSpaceException.class, () -> testGrid.addPeg(PegType.HIT, "A100"));
-        assertEquals("This grid space is too long, keep it to 2 characters long, e.g. A1", e.getMessage());
+        assertEquals("This grid space is not the right length, keep it to 2 characters long, e.g. A1", e.getMessage());
 
         e = assertThrows(InvalidGridSpaceException.class, () -> testGrid.addPeg(PegType.HIT, "-+"));
         assertEquals("This grid space includes invalid characters", e.getMessage());

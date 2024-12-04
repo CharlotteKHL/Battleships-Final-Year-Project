@@ -1,6 +1,7 @@
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.util.Scanner;
 
 import org.junit.jupiter.api.AfterEach;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -200,18 +201,20 @@ public class TestAsciiGameView {
      * Test4 : Test round menu to receive the next move
      */
     void testRoundMenu(){
-        provideInput("A1");
-        testView.RoundMenu();
+        provideInput("A1\nB5");
+        
+        Scanner scanner = new Scanner(System.in);
+        testView.RoundMenu(scanner);
         assertEquals("Input the space of your next move:", streamCaptor.toString().trim());
         assertEquals("A1", testView.getCurrentMove());
 
         streamCaptor.reset();
         
-        provideInput("B5");
-        testView.RoundMenu();
+        testView.RoundMenu(scanner);
         assertEquals("Input the space of your next move:", streamCaptor.toString().trim());
         assertEquals("B5", testView.getCurrentMove());
 
+        scanner.close();
     }
 
     @Test

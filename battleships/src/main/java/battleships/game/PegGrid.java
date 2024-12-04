@@ -9,7 +9,7 @@ public class PegGrid {
     private final String INVALIDGRIDSIZEEXCEPTION = "Invalid grid size, must be between 3 and 10";
     private final String OFFGRIDEXCEPTION = "This grid space is off the grid";
     private final String INVALIDCHAREXCEPTION = "This grid space includes invalid characters";
-    private final String LONGGRIDSPACEEXCEPTION = "This grid space is too long, keep it to 2 characters long, e.g. A1";
+    private final String INVALIDLENGTHGRIDSPACEEXCEPTION = "This grid space is not the right length, keep it to 2 characters long, e.g. A1";
 
     /**
      * Default constructor for PegGrid class, creates a grid of size 10x10.
@@ -92,12 +92,12 @@ public class PegGrid {
      * @throws InvalidGridSpaceException Thrown if the string is invalid, i.e. out of the grid, too long or including invalid characters
      */
     private void checkSpace(String gridSpace) throws InvalidGridSpaceException{
+        if (gridSpace.length() > 2 || gridSpace.length() < 2){
+            throw new InvalidGridSpaceException(INVALIDLENGTHGRIDSPACEEXCEPTION);
+        }
+
         int row = gridSpace.charAt(1) - '0';
         int column = gridSpace.charAt(0) - 'A';
-
-        if (gridSpace.length() > 2){
-            throw new InvalidGridSpaceException(LONGGRIDSPACEEXCEPTION);
-        }
 
         if (column < 0 || column > size - 1 || row < 0 || row > size - 1) {
 

@@ -148,4 +148,76 @@ public class TestGameController {
         assertEquals(expected, actual);
     }
 
+    @Test
+    /*
+     * Test5: Test a game round
+     */
+    void testRound() throws InvalidGridSpaceException {
+        provideInput("H\nA0\nH\nA2");
+        testController.playerSetup();
+
+        provideInput("A0");
+        streamCaptor.reset();
+    
+        testController.round();
+
+        String expected = """
+            Current peg board:\r
+            *  A B C 
+            0 [][][]
+            1 [][][]
+            2 [][][]
+            \r
+            Input the space of your next move:\r
+            Current peg board:\r
+            *  A B C 
+            0  O[][]
+            1 [][][]
+            2 [][][]
+            \r
+            A miss!\nThe enemy has attacked A0, your ship was hit!""";
+
+        String actual = streamCaptor.toString().trim();
+        assertEquals(expected, actual);
+        
+    }
+
+    @Test
+    /*
+     * Test6: Test a game round where the user has invalid input
+     */
+    void testInvalidRound() throws InvalidGridSpaceException{
+        provideInput("H\nA0\nH\nA2");
+        testController.playerSetup();
+
+        provideInput("Z0\nd\nA0");
+        streamCaptor.reset();
+    
+        testController.round();
+
+        String expected = """
+            Current peg board:\r
+            *  A B C 
+            0 [][][]
+            1 [][][]
+            2 [][][]
+            \r
+            Input the space of your next move:\r
+            Please make sure your move is on the grid\r
+            Input the space of your next move:\r
+            Please make sure your move is on the grid\r
+            Input the space of your next move:\r
+            Current peg board:\r
+            *  A B C 
+            0  O[][]
+            1 [][][]
+            2 [][][]
+            \r
+            A miss!\nThe enemy has attacked A0, your ship was hit!""";
+
+        String actual = streamCaptor.toString().trim();
+        assertEquals(expected, actual);
+    }
+    
+
 }

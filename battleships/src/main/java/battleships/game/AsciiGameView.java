@@ -111,14 +111,10 @@ public class AsciiGameView {
     /**
      * Method to get the next move from the user.
      */
-    public void RoundMenu() {
-        Scanner input = new Scanner(System.in);
+    public void RoundMenu(Scanner input) {
         System.out.println("Input the space of your next move:");
-
         String move = input.nextLine();
         currentMove = move;
-        input.close();
-
     }
 
     /**
