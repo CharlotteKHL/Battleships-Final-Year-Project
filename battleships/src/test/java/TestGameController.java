@@ -1,7 +1,9 @@
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
+import java.util.Scanner;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -12,8 +14,6 @@ import battleships.game.AsciiGameView;
 import battleships.game.GameController;
 import battleships.game.GameModel;
 import battleships.game.InvalidGridSizeException;
-import battleships.game.InvalidGridSpaceException;
-import battleships.game.InvalidShipPlacementException;
 
 public class TestGameController {
     private final PrintStream printOut = System.out;
@@ -21,23 +21,29 @@ public class TestGameController {
     private AsciiGameView testView;
     private GameModel testModel;
     private GameController testController;
-
-        //https://www.baeldung.com/java-junit-testing-system-in
-    void provideInput(String data) {
-        ByteArrayInputStream testIn = new ByteArrayInputStream(data.getBytes());
-        System.setIn(testIn);
-    }
-
-    @BeforeEach
-    public void setUp() throws InvalidShipPlacementException, InvalidGridSizeException, InvalidGridSpaceException {
-        testController = new GameController();
-        testController.setup();
-        System.setOut(new PrintStream(streamCaptor));
-    }
-
-    @AfterEach
-    public void tearDown() {
-        System.setOut(printOut);
+    private static Scanner scanner;
+    
+            //https://www.baeldung.com/java-junit-testing-system-in
+        void provideInput(String data) {
+            ByteArrayInputStream testIn = new ByteArrayInputStream(data.getBytes());
+            System.setIn(testIn);
+        }
+    
+        @BeforeEach
+        public void setUp() {
+            testController = new GameController();
+            testController.setup();
+            System.setOut(new PrintStream(streamCaptor));
+        }
+    
+        @AfterEach
+        public void tearDown() {
+            System.setOut(printOut);
+        }
+    
+        @AfterAll
+        public static void close(){
+            scanner.close();
     }
 
     @Test
@@ -52,7 +58,7 @@ public class TestGameController {
     /*
      * Test2: Test game setup
      */
-    void testGameSetup() throws InvalidShipPlacementException, InvalidGridSizeException, InvalidGridSpaceException {
+    void testGameSetup() {
         testController.setup();
         
         assertNotNull(testController.getView());
@@ -78,9 +84,9 @@ public class TestGameController {
         
         assertEquals("""
             *  A B C
-            0 [   ‖ ]
-            1 [   ‖ ]
-            2 [ === ]""", streamCaptor.toString().trim());
+            0 [   ^ ]
+            1 [   ^ ]
+            2 [ <<< ]""", streamCaptor.toString().trim());
 
     }
 
@@ -90,7 +96,8 @@ public class TestGameController {
      */
     void testPlayerSetup() {
         provideInput("H\nA0\nH\nA2");
-        testController.playerSetup();
+        scanner = new Scanner(System.in);
+        testController.playerSetup(scanner);
         String expected = """
             *  A B C
             0 [     ]
@@ -102,9 +109,9 @@ public class TestGameController {
             Where do you want to place your submarine? [===]\r
             Your ship grid:\r
             *  A B C
-            0 [ ==  ]
+            0 [ <<  ]
             1 [     ]
-            2 [ === ]""";
+            2 [ <<< ]""";
 
         String actual = streamCaptor.toString().trim();
 
@@ -118,7 +125,8 @@ public class TestGameController {
      */
     void testInvalidPlayerSetup() {
         provideInput("A\nD\nH\nNA\nA0\nL\nH\nZ0\n@\nA2");
-        testController.playerSetup();
+        scanner = new Scanner(System.in);
+        testController.playerSetup(scanner);
         String expected = """
             *  A B C
             0 [     ]
@@ -139,9 +147,9 @@ public class TestGameController {
             Where do you want to place your submarine? [===]\r
             Your ship grid:\r
             *  A B C
-            0 [ ==  ]
+            0 [ <<  ]
             1 [     ]
-            2 [ === ]""";
+            2 [ <<< ]""";
 
         String actual = streamCaptor.toString().trim();
 
@@ -152,14 +160,16 @@ public class TestGameController {
     /*
      * Test5: Test a game round
      */
-    void testRound() throws InvalidGridSpaceException {
+    void testRound() {
         provideInput("H\nA0\nH\nA2");
-        testController.playerSetup();
+        scanner = new Scanner(System.in);
+        testController.playerSetup(scanner);
 
         provideInput("A0");
+        scanner = new Scanner(System.in);
         streamCaptor.reset();
     
-        testController.round();
+        testController.round(scanner);
 
         String expected = """
             Current peg board:\r
@@ -175,10 +185,15 @@ public class TestGameController {
             1 [][][]
             2 [][][]
             \r
-            A miss!\nThe enemy has attacked A0, your ship was hit!""";
+            A miss!\nThe enemy has attacked A0, your ship was hit!\r
+            *  A B C
+            0 [ x<  ]
+            1 [     ]
+            2 [ <<< ]""";
 
         String actual = streamCaptor.toString().trim();
         assertEquals(expected, actual);
+        scanner.close();
         
     }
 
@@ -186,14 +201,16 @@ public class TestGameController {
     /*
      * Test6: Test a game round where the user has invalid input
      */
-    void testInvalidRound() throws InvalidGridSpaceException{
+    void testInvalidRound() {
         provideInput("H\nA0\nH\nA2");
-        testController.playerSetup();
+        scanner = new Scanner(System.in);
+        testController.playerSetup(scanner);
 
         provideInput("Z0\nd\nA0");
+        scanner = new Scanner(System.in);
         streamCaptor.reset();
     
-        testController.round();
+        testController.round(scanner);
 
         String expected = """
             Current peg board:\r
@@ -213,11 +230,341 @@ public class TestGameController {
             1 [][][]
             2 [][][]
             \r
-            A miss!\nThe enemy has attacked A0, your ship was hit!""";
+            A miss!\nThe enemy has attacked A0, your ship was hit!\r
+            *  A B C
+            0 [ x<  ]
+            1 [     ]
+            2 [ <<< ]""";
 
         String actual = streamCaptor.toString().trim();
         assertEquals(expected, actual);
+        scanner.close();
     }
     
+    @Test
+    /*
+     * Test7: Test running a game.
+     */
+    void gameRun(){
+        provideInput("H\nA0\nH\nA2\nA0\nA2\nC0\nC2\nB2\nC1");
+        testController.game();
+
+        String expected = """
+            Welcome to battleships!\r
+            \r
+            *  A B C
+            0 [     ]
+            1 [     ]
+            2 [     ]\n\r
+            What orientation do you want to place your destroyer (H/V)? [==]\r
+            Where do you want to place your destroyer? [==]\r
+            What orientation do you want to place your submarine (H/V)? [===]\r
+            Where do you want to place your submarine? [===]\r
+            Your ship grid:\r
+            *  A B C
+            0 [ <<  ]
+            1 [     ]
+            2 [ <<< ]
+            \r
+            << Game Start >>\r
+            \r
+            << Round 1 >>\r
+            \r
+            Current peg board:\r
+            *  A B C 
+            0 [][][]
+            1 [][][]
+            2 [][][]
+            \r
+            Input the space of your next move:\r
+            Current peg board:\r
+            *  A B C 
+            0  O[][]
+            1 [][][]
+            2 [][][]
+            \r
+            A miss!\nThe enemy has attacked A0, your ship was hit!\r
+            *  A B C
+            0 [ x<  ]
+            1 [     ]
+            2 [ <<< ]
+            \r
+            << Round 2 >>\r
+            \r
+            Current peg board:\r
+            *  A B C 
+            0  O[][]
+            1 [][][]
+            2 [][][]
+            \r
+            Input the space of your next move:\r
+            Current peg board:\r
+            *  A B C 
+            0  O[][]
+            1 [][][]
+            2  X[][]
+            \r
+            A hit!\nThe enemy has attacked B0, your ship was hit!\r
+            *  A B C
+            0 [ xx  ]
+            1 [     ]
+            2 [ <<< ]
+            \r
+            << Round 3 >>\r
+            \r
+            Current peg board:\r
+            *  A B C 
+            0  O[][]
+            1 [][][]
+            2  X[][]
+            \r
+            Input the space of your next move:\r
+            Current peg board:\r
+            *  A B C 
+            0  O[] X
+            1 [][][]
+            2  X[][]
+            \r
+            A hit!\nThe enemy has attacked C0, they have missed!\r
+            *  A B C
+            0 [ xx  ]
+            1 [     ]
+            2 [ <<< ]
+            \r
+            << Round 4 >>\r
+            \r
+            Current peg board:\r
+            *  A B C 
+            0  O[] X
+            1 [][][]
+            2  X[][]
+            \r
+            Input the space of your next move:\r
+            Current peg board:\r
+            *  A B C 
+            0  O[] X
+            1 [][][]
+            2  X[] X
+            \r
+            A hit!\nThe enemy has attacked A1, they have missed!\r
+            *  A B C
+            0 [ xx  ]
+            1 [     ]
+            2 [ <<< ]
+            \r         
+            << Round 5 >>\r
+            \r
+            Current peg board:\r
+            *  A B C 
+            0  O[] X
+            1 [][][]
+            2  X[] X
+            \r
+            Input the space of your next move:\r
+            Current peg board:\r
+            *  A B C 
+            0  O[] X
+            1 [][][]
+            2  X X X
+            \r
+            A hit!\nThe enemy has attacked B1, they have missed!\r
+            *  A B C
+            0 [ xx  ]
+            1 [     ]
+            2 [ <<< ]
+            \r
+            << Round 6 >>\r
+            \r
+            Current peg board:\r
+            *  A B C 
+            0  O[] X
+            1 [][][]
+            2  X X X
+            \r
+            Input the space of your next move:\r
+            Current peg board:\r
+            *  A B C 
+            0  O[] X
+            1 [][] X
+            2  X X X
+            \r
+            A hit!\nThe enemy has attacked C1, they have missed!\r
+            *  A B C
+            0 [ xx  ]
+            1 [     ]
+            2 [ <<< ]
+            \r
+            Congrats, you won!\r
+            \r
+            << Game End >>""";
+
+        String actual = streamCaptor.toString().trim();
+
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    /*
+     * Test8: Test illegal move.
+     */
+    void testIllegalMove(){
+        provideInput("H\nA0\nH\nA2\nA0\nA2\nA2\nC0\nC2\nB2\nC1");
+        testController.game();
+
+        String expected = """
+            Welcome to battleships!\r
+            \r
+            *  A B C
+            0 [     ]
+            1 [     ]
+            2 [     ]\n\r
+            What orientation do you want to place your destroyer (H/V)? [==]\r
+            Where do you want to place your destroyer? [==]\r
+            What orientation do you want to place your submarine (H/V)? [===]\r
+            Where do you want to place your submarine? [===]\r
+            Your ship grid:\r
+            *  A B C
+            0 [ <<  ]
+            1 [     ]
+            2 [ <<< ]
+            \r
+            << Game Start >>\r
+            \r
+            << Round 1 >>\r
+            \r
+            Current peg board:\r
+            *  A B C 
+            0 [][][]
+            1 [][][]
+            2 [][][]
+            \r
+            Input the space of your next move:\r
+            Current peg board:\r
+            *  A B C 
+            0  O[][]
+            1 [][][]
+            2 [][][]
+            \r
+            A miss!\nThe enemy has attacked A0, your ship was hit!\r
+            *  A B C
+            0 [ x<  ]
+            1 [     ]
+            2 [ <<< ]
+            \r
+            << Round 2 >>\r
+            \r
+            Current peg board:\r
+            *  A B C 
+            0  O[][]
+            1 [][][]
+            2 [][][]
+            \r
+            Input the space of your next move:\r
+            Current peg board:\r
+            *  A B C 
+            0  O[][]
+            1 [][][]
+            2  X[][]
+            \r
+            A hit!\nThe enemy has attacked B0, your ship was hit!\r
+            *  A B C
+            0 [ xx  ]
+            1 [     ]
+            2 [ <<< ]
+            \r
+            << Round 3 >>\r
+            \r
+            Current peg board:\r
+            *  A B C 
+            0  O[][]
+            1 [][][]
+            2  X[][]
+            \r
+            Input the space of your next move:\r
+            You have already attacked this grid space, pick another\r
+            Input the space of your next move:\r
+            Current peg board:\r
+            *  A B C 
+            0  O[] X
+            1 [][][]
+            2  X[][]
+            \r
+            A hit!\nThe enemy has attacked C0, they have missed!\r
+            *  A B C
+            0 [ xx  ]
+            1 [     ]
+            2 [ <<< ]
+            \r
+            << Round 4 >>\r
+            \r
+            Current peg board:\r
+            *  A B C 
+            0  O[] X
+            1 [][][]
+            2  X[][]
+            \r
+            Input the space of your next move:\r
+            Current peg board:\r
+            *  A B C 
+            0  O[] X
+            1 [][][]
+            2  X[] X
+            \r
+            A hit!\nThe enemy has attacked A1, they have missed!\r
+            *  A B C
+            0 [ xx  ]
+            1 [     ]
+            2 [ <<< ]
+            \r         
+            << Round 5 >>\r
+            \r
+            Current peg board:\r
+            *  A B C 
+            0  O[] X
+            1 [][][]
+            2  X[] X
+            \r
+            Input the space of your next move:\r
+            Current peg board:\r
+            *  A B C 
+            0  O[] X
+            1 [][][]
+            2  X X X
+            \r
+            A hit!\nThe enemy has attacked B1, they have missed!\r
+            *  A B C
+            0 [ xx  ]
+            1 [     ]
+            2 [ <<< ]
+            \r
+            << Round 6 >>\r
+            \r
+            Current peg board:\r
+            *  A B C 
+            0  O[] X
+            1 [][][]
+            2  X X X
+            \r
+            Input the space of your next move:\r
+            Current peg board:\r
+            *  A B C 
+            0  O[] X
+            1 [][] X
+            2  X X X
+            \r
+            A hit!\nThe enemy has attacked C1, they have missed!\r
+            *  A B C
+            0 [ xx  ]
+            1 [     ]
+            2 [ <<< ]
+            \r
+            Congrats, you won!\r
+            \r
+            << Game End >>""";
+
+        String actual = streamCaptor.toString().trim();
+
+        assertEquals(expected, actual);
+    }
 
 }

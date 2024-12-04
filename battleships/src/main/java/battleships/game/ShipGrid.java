@@ -18,7 +18,7 @@ public class ShipGrid {
     private final String INVALIDSHIPSTARTEXCEPTION = "The head of this ship is placed off the grid";
     private final String SHIPOFFGRIDEXCEPTION = "Ship cannot be placed here, the tail end is off the grid";
     private final String OCCUPIEDSPACEEXCEPTION = "Ship cannot be placed here, there is another ship in this grid space";
-    private final String LONGGRIDSPACEEXCEPTION = "This grid space is too long, keep it to 2 characters long, e.g. A1";
+    private final String INVALIDLENGTHGRIDSPACEEXCEPTION = "This grid space is not the right length, keep it to 2 characters long, e.g. A1";
 
     /**
      * Constructor for ShipGrids, initialising a grid of size 10x10.
@@ -66,8 +66,9 @@ public class ShipGrid {
      */
     public void placeShip(Ship ship) throws InvalidShipPlacementException, InvalidGridSpaceException {
         String start = ship.getStart();
+
         if (start.length() > 2 || start.length() < 2) {
-            throw new InvalidGridSpaceException(LONGGRIDSPACEEXCEPTION);
+            throw new InvalidGridSpaceException(INVALIDLENGTHGRIDSPACEEXCEPTION);
         }
         
         int column = start.charAt(0) - 'A';
@@ -127,12 +128,14 @@ public class ShipGrid {
      * to be checked is off the current grid or invalid
      */
     public PegType checkHit(String gridSpace) throws InvalidGridSpaceException {
+        
+        if (gridSpace.length() > 2 || gridSpace.length() < 2) {
+            throw new InvalidGridSpaceException(INVALIDLENGTHGRIDSPACEEXCEPTION);
+        }
+
         int column = gridSpace.charAt(0) - 'A';
         int row = gridSpace.charAt(1) - '0';
 
-        if (gridSpace.length() > 2) {
-            throw new InvalidGridSpaceException(LONGGRIDSPACEEXCEPTION);
-        }
 
         if (column < 0 || column > size - 1 || row < 0 || row > size - 1) {
 
@@ -151,7 +154,6 @@ public class ShipGrid {
             default -> {
                 Ship ship = ships.get(grid[row][column] - 1);
                 grid[row][column] = grid[row][column] * -1;
-                System.err.println(grid[row][column]);
                 ship.updateDestroyed();
                 if (ship.getDestroyed()) {
                     shipsSunk++;

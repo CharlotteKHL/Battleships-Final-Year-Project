@@ -84,7 +84,7 @@ public class TestShipGrid {
         assertEquals("This grid space includes invalid characters", e.getMessage());
 
         e = assertThrows(InvalidGridSpaceException.class, () -> testShipGrid.checkHit("B102"));
-        assertEquals("This grid space is too long, keep it to 2 characters long, e.g. A1", e.getMessage());
+        assertEquals("This grid space is not the right length, keep it to 2 characters long, e.g. A1", e.getMessage());
     }
 
     @Test

@@ -130,7 +130,7 @@ public class TestGameModel {
 
         Ship shipStartInvalid = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A100");
         InvalidGridSpaceException a = assertThrows(InvalidGridSpaceException.class, () -> testModel.updateEnemyShipGrid(shipStartInvalid));
-        assertEquals("This grid space is too long, keep it to 2 characters long, e.g. A1", a.getMessage());
+        assertEquals("This grid space is not the right length, keep it to 2 characters long, e.g. A1", a.getMessage());
 
     }
 

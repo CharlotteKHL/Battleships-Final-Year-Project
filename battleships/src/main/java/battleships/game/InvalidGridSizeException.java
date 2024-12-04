@@ -8,7 +8,7 @@ public class InvalidGridSizeException extends Exception {
     /**
      * Constructor for an InvalidGridSizeException.
      * 
-     * @param messageIs Is the message to display when exception is thrown
+     * @param message Is the message to display when exception is thrown
      */
     public InvalidGridSizeException(String message){
         super(message);

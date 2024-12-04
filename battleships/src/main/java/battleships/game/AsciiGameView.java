@@ -84,14 +84,14 @@ public class AsciiGameView {
                                 if (item < 0){
                                     output = output + "x";
                                 } else{
-                                    output = output + "=";
+                                    output = output + "<";
                                 }
                         }
                             default -> {
                                 if (item < 0){
                                     output = output + "x";
                                 } else{
-                                    output = output + "‖";
+                                    output = output + "^";
                                 }
                         }
                         }

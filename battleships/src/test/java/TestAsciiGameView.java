@@ -140,7 +140,7 @@ public class TestAsciiGameView {
 
         assertEquals("""
             *  A B C
-            0 [ ==  ]
+            0 [ <<  ]
             1 [     ]
             2 [     ]""", streamCaptor.toString().trim());
 
@@ -153,9 +153,9 @@ public class TestAsciiGameView {
 
         assertEquals("""
             *  A B C
-            0 [ ==  ]
-            1 [   ‖ ]
-            2 [   ‖ ]""", streamCaptor.toString().trim());
+            0 [ <<  ]
+            1 [   ^ ]
+            2 [   ^ ]""", streamCaptor.toString().trim());
         
         testGrid.checkHit("A0");
         streamCaptor.reset();
@@ -164,9 +164,9 @@ public class TestAsciiGameView {
 
         assertEquals("""
             *  A B C
-            0 [ x=  ]
-            1 [   ‖ ]
-            2 [   ‖ ]""", streamCaptor.toString().trim());
+            0 [ x<  ]
+            1 [   ^ ]
+            2 [   ^ ]""", streamCaptor.toString().trim());
 
         ShipGrid testGridLarge = new ShipGrid(5);
         streamCaptor.reset();
@@ -190,9 +190,9 @@ public class TestAsciiGameView {
             *  A B C D E 
             0 [       ]
             1 [       ]
-            2 [    ‖  ]
-            3 [    ‖  ]
-            4 [    ‖  ]""", streamCaptor.toString().trim());
+            2 [    ^  ]
+            3 [    ^  ]
+            4 [    ^  ]""", streamCaptor.toString().trim());
 
     }
 

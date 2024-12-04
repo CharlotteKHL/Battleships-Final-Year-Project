@@ -9,6 +9,7 @@ public class Main {
      * Main.
      */
     public static void main(String[] args) {
-        System.out.println("Hello world!");
+        GameController game = new GameController();
+        game.game();
     }
 }
