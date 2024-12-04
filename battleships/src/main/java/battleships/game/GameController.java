@@ -2,36 +2,56 @@ package battleships.game;
 
 import java.util.Scanner;
 
-import javax.swing.plaf.synth.SynthViewportUI;
-
-import javax.swing.plaf.synth.SynthViewportUI;
-
+/**
+ * Controller class to handle logic of the game and changes made to the view and model due to the user.
+ */
 public class GameController {
     private int round = 0;
     private AsciiGameView view;
     private GameModel model;
 
+    /**
+     * Default constructor.
+     */
     public GameController(){}
 
+    /**
+     * Getter for view associated with GameController.
+     */
     public AsciiGameView getView(){
         return view;
     }
 
+    /**
+     * Getter for Model associated with GameController.
+     */
     public GameModel getModel(){
         return model;
     }
 
-    public void setup() throws InvalidGridSizeException, InvalidShipPlacementException, InvalidGridSpaceException {
-        model = new GameModel(3);
+    /**
+     * Method to initialise enemy grid, the Model and the View.
+     */
+    public void setup() {
+        try {
+            model = new GameModel(3);
+        } catch (InvalidGridSizeException e) {}
+
         view = new AsciiGameView();
 
         Ship enemyDestroyer = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "C0");
         Ship enemySubmarine = new Ship(ShipType.SUBMARINE, Orientation.HORIZONTAL, "A2");
+        
+        try {   
+            model.updateEnemyShipGrid(enemyDestroyer);
+            model.updateEnemyShipGrid(enemySubmarine);
+        } catch (InvalidShipPlacementException | InvalidGridSpaceException e) {}
 
-        model.updateEnemyShipGrid(enemyDestroyer);
-        model.updateEnemyShipGrid(enemySubmarine);
     }
 
+    /**
+     * Method to initialise the players ship grid based on user input.
+     */
     public void playerSetup() {
         Scanner input = new Scanner(System.in);
         String orientation = "";
@@ -100,6 +120,9 @@ public class GameController {
 
     }
 
+    /**
+     * Method to simulate a round of the game.
+     */
     public void round() {
         System.out.println("Current peg board:");
         view.printPegGrid(model.getPlayerPegGrid().getGrid());
