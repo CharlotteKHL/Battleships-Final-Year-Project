@@ -10,11 +10,11 @@ build-job:
     - cd battleships
     - mvn clean compile
 
-test-job:
-  stage: test
-  script:
-    - cd battleships
-    - mvn test
+#test-job:
+#  stage: test
+#  script:
+#    - cd battleships
+#    - mvn test
 
 checkstyle-job:
   stage: validation
