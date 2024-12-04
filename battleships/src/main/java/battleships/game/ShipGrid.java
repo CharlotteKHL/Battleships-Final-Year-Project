@@ -66,16 +66,19 @@ public class ShipGrid {
      */
     public void placeShip(Ship ship) throws InvalidShipPlacementException, InvalidGridSpaceException {
         String start = ship.getStart();
+        if (start.length() > 2 || start.length() < 2) {
+            throw new InvalidGridSpaceException(LONGGRIDSPACEEXCEPTION);
+        }
+        
         int column = start.charAt(0) - 'A';
         int row = start.charAt(1) - '0';
 
-        if (ship.getStart().length() > 2) {
-            throw new InvalidGridSpaceException(LONGGRIDSPACEEXCEPTION);
-        }
-
         if (column < 0 || column > size - 1 || row < 0 || row > size - 1) {
-            throw new InvalidShipPlacementException(INVALIDSHIPSTARTEXCEPTION);
-        }
+            if (start.charAt(0) >= 'A' && start.charAt(0) <= 'Z' && start.charAt(1) >= '1' && start.charAt(1) <= '9') {
+                throw new InvalidGridSpaceException(INVALIDSHIPSTARTEXCEPTION);
+            } else {
+                throw new InvalidGridSpaceException(INVALIDCHAREXCEPTION);
+            }        }
 
         ships.add(ship);
 

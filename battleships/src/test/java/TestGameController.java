@@ -1,3 +1,8 @@
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
+import org.junit.jupiter.api.AfterEach;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import org.junit.jupiter.api.BeforeEach;
@@ -11,13 +16,28 @@ import battleships.game.InvalidGridSpaceException;
 import battleships.game.InvalidShipPlacementException;
 
 public class TestGameController {
-    AsciiGameView testView;
-    GameModel testModel;
-    GameController testController;
+    private final PrintStream printOut = System.out;
+    private final ByteArrayOutputStream streamCaptor = new ByteArrayOutputStream();
+    private AsciiGameView testView;
+    private GameModel testModel;
+    private GameController testController;
+
+        //https://www.baeldung.com/java-junit-testing-system-in
+    void provideInput(String data) {
+        ByteArrayInputStream testIn = new ByteArrayInputStream(data.getBytes());
+        System.setIn(testIn);
+    }
 
     @BeforeEach
-    void setup() throws InvalidGridSizeException{
+    public void setUp() throws InvalidShipPlacementException, InvalidGridSizeException, InvalidGridSpaceException {
         testController = new GameController();
+        testController.setup();
+        System.setOut(new PrintStream(streamCaptor));
+    }
+
+    @AfterEach
+    public void tearDown() {
+        System.setOut(printOut);
     }
 
     @Test
@@ -54,5 +74,78 @@ public class TestGameController {
         assertEquals(0, grid[1][0]);
         assertEquals(0, grid[1][1]);
 
+        testController.getView().printShipGrid(grid, testController.getModel().getEnemyShipGrid().getShips());
+        
+        assertEquals("""
+            *  A B C
+            0 [   ‖ ]
+            1 [   ‖ ]
+            2 [ === ]""", streamCaptor.toString().trim());
+
     }
+
+    @Test
+    /*
+     * Test3: Test player ship grid setup
+     */
+    void testPlayerSetup() {
+        provideInput("H\nA0\nH\nA2");
+        testController.playerSetup();
+        String expected = """
+            *  A B C
+            0 [     ]
+            1 [     ]
+            2 [     ]\n\r
+            What orientation do you want to place your destroyer (H/V)? [==]\r
+            Where do you want to place your destroyer? [==]\r
+            What orientation do you want to place your submarine (H/V)? [===]\r
+            Where do you want to place your submarine? [===]\r
+            Your ship grid:\r
+            *  A B C
+            0 [ ==  ]
+            1 [     ]
+            2 [ === ]""";
+
+        String actual = streamCaptor.toString().trim();
+
+        assertEquals(expected, actual);
+
+    }
+
+    @Test
+    /*
+     * Test4: Test invalid player input to setup
+     */
+    void testInvalidPlayerSetup() {
+        provideInput("A\nD\nH\nNA\nA0\nL\nH\nZ0\n@\nA2");
+        testController.playerSetup();
+        String expected = """
+            *  A B C
+            0 [     ]
+            1 [     ]
+            2 [     ]\n\r
+            What orientation do you want to place your destroyer (H/V)? [==]\r
+            What orientation do you want to place your destroyer (H/V)? [==]\r
+            What orientation do you want to place your destroyer (H/V)? [==]\r
+            Where do you want to place your destroyer? [==]\r
+            Please make sure your ship stays within the grid\r
+            Where do you want to place your destroyer? [==]\r
+            What orientation do you want to place your submarine (H/V)? [===]\r
+            What orientation do you want to place your submarine (H/V)? [===]\r
+            Where do you want to place your submarine? [===]\r
+            Please make sure your ship stays within the grid\r
+            Where do you want to place your submarine? [===]\r
+            Please make sure your ship stays within the grid\r
+            Where do you want to place your submarine? [===]\r
+            Your ship grid:\r
+            *  A B C
+            0 [ ==  ]
+            1 [     ]
+            2 [ === ]""";
+
+        String actual = streamCaptor.toString().trim();
+
+        assertEquals(expected, actual);
+    }
+
 }
