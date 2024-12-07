@@ -38,9 +38,9 @@ public class TestConcurrentPrototype {
 
         assertEquals("""
                      Threads start\r
-                     thread: 0\r
                      thread: 1\r
-                     thread: 2""" //
+                     thread: 2\r
+                     thread: 3""" //
         //
         //
         , streamCaptor.toString().trim());

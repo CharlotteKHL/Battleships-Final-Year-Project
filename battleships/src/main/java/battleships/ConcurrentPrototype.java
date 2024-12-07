@@ -3,7 +3,7 @@ package battleships;
 public class ConcurrentPrototype implements Runnable {
     public static int amount = 0;
 
-    public static void main() {
+    public static void main(String[] args) {
         ConcurrentPrototype obj = new ConcurrentPrototype();
         Thread thread = new Thread(obj);
         Thread thread2 = new Thread(obj);
@@ -19,8 +19,8 @@ public class ConcurrentPrototype implements Runnable {
     }
 
     public synchronized void print(){
-        System.out.println("thread: " + amount);
         amount++;
+        System.out.println("thread: " + amount);
     }
 
 }
