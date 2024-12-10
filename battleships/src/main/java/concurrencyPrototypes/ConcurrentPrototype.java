@@ -1,11 +1,7 @@
-package battleships;
+package concurrencyPrototypes;
 
-import java.util.Scanner;
-
-public class ConcurrentPrototypeWithInput implements Runnable {
+public class ConcurrentPrototype implements Runnable {
     public static int amount = 0;
-    public static int input = 0;
-    public Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
         ConcurrentPrototype obj = new ConcurrentPrototype();
@@ -19,17 +15,12 @@ public class ConcurrentPrototypeWithInput implements Runnable {
     }
 
     public void run() {
-       scan();
        print();
     }
 
-    public synchronized void scan(){
-        input = scanner.nextInt(); 
-    }
-
     public synchronized void print(){
-        System.out.println("thread: " + amount + " output: " + input);
         amount++;
+        System.out.println("thread: " + amount);
     }
 
 }
