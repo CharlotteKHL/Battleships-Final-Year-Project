@@ -33,13 +33,13 @@ public class AsciiGameView {
             for (PegType peg : row) {
                 switch (peg) {
                     case HIT:
-                        output = output + " " + "X";
+                        output = output + " " + "X"; // X denotes a hit on the peg board
                         break;
                     case MISS:
-                        output = output + " " + "O";
+                        output = output + " " + "O"; // O denotes a miss on the peg board
                         break;
                     default:
-                        output = output + "[]";
+                        output = output + "[]"; // default space where no peg has been placed
                         break;
                 }
             }
@@ -83,16 +83,16 @@ public class AsciiGameView {
                         switch (ships.get(current - 1).getOrientation()) {
                             case HORIZONTAL -> {
                                 if (item < 0) {
-                                    output = output + "x";
+                                    output = output + "x"; // x denotes part of ship destroyed
                                 } else {
-                                    output = output + "<";
+                                    output = output + "<"; // horizontal ship prints from left to right
                                 }
                             }
                             default -> {
                                 if (item < 0) {
-                                    output = output + "x";
+                                    output = output + "x"; // x denotes part of ship destroyed
                                 } else {
-                                    output = output + "^";
+                                    output = output + "^"; // vertical ship prints from top to bottom
                                 }
                             }
                         }

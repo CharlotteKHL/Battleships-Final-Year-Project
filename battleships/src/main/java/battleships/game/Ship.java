@@ -35,7 +35,7 @@ public class Ship {
      * @return the number of parts still intact after being hit
      */
     public int updateDestroyed() {
-        partsDestroyed--;
+        partsDestroyed--; // starts at length of the ship, for every part destroyed decreases - represents the parts left to destroy
         if (partsDestroyed == 0) {
             destroyed = true;
         }

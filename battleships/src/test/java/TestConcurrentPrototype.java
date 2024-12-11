@@ -13,16 +13,25 @@ public class TestConcurrentPrototype {
     private final PrintStream printOut = System.out;
     private final ByteArrayOutputStream streamCaptor = new ByteArrayOutputStream();
 
+    /*
+     * Setup System.out.println captor
+     */
     @BeforeEach
     public void setUp() {
         System.setOut(new PrintStream(streamCaptor));
     }
 
+    /*
+     * Setup reset of System.out.println captor
+     */
     @AfterEach
     public void tearDown() {
         System.setOut(printOut);
     }
 
+    /*
+     * Test: Test for correctness of concurrent prototype
+     */
     @Test
     void testOutput(){
         ConcurrentPrototype obj = new ConcurrentPrototype();

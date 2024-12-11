@@ -25,12 +25,14 @@ public class ShipGrid {
      */
     public ShipGrid() {
 
-        this.size = 10;
+        this.size = 10; // number of rows/columns
 
         grid = new int[size][size];
+
+        // initialise grid
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
-                grid[i][j] = 0;
+                grid[i][j] = 0; //0 means no ship occupies this grid space
             }
         }
     }
@@ -44,15 +46,19 @@ public class ShipGrid {
      */
     public ShipGrid(int size) throws InvalidGridSizeException {
 
+        /* grid size of 2 and lower is too small to place multiple ships
+        and grid size of more than 10 is too big for the number of ships in the real game (real board game is a 10x10 grid) */
         if (size < 3 || size > 10) {
             throw new InvalidGridSizeException(INVALIDGRIDSIZEEXCEPTION);
         }
 
-        this.size = size;
+        this.size = size; // number of rows/columns
+
+        // initialise grid
         grid = new int[size][size];
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
-                grid[i][j] = 0;
+                grid[i][j] = 0; //0 means no ship occupies this grid space
             }
         }
 
@@ -82,12 +88,12 @@ public class ShipGrid {
             }
         }
 
-        ships.add(ship);
+        ships.add(ship); // if ship starts in a valid space, add it to the list
 
         if (ship.getOrientation() == Orientation.HORIZONTAL) {
 
             for (int i = column; i < column + ship.getLength(); i++) {
-                if (i >= size) {
+                if (i >= size) { // if the ship is off the grid during placement, remove it from list, reset grid and throw exception
                     ships.remove(ship);
                     throw new InvalidShipPlacementException(SHIPOFFGRIDEXCEPTION);
                 } else if (grid[row][i] != 0) {
@@ -97,13 +103,15 @@ public class ShipGrid {
                     ships.remove(ship);
                     throw new InvalidShipPlacementException(OCCUPIEDSPACEEXCEPTION);
                 }
-                grid[row][i] = ships.size();
+                grid[row][i] = ships.size(); 
+                /* The ship is represented on the grid by the number it is in the list 
+                (e.g. if the first ship added, all 1s on grid is that ship) */
             }
 
         } else {
 
             for (int i = row; i < row + ship.getLength(); i++) {
-                if (i >= size) {
+                if (i >= size) { // if the ship is off the grid during placement, remove it from list, reset grid and throw exception
                     ships.remove(ship);
                     throw new InvalidShipPlacementException(SHIPOFFGRIDEXCEPTION);
                 } else if (grid[i][column] != 0) {
@@ -114,6 +122,8 @@ public class ShipGrid {
                     throw new InvalidShipPlacementException(OCCUPIEDSPACEEXCEPTION);
                 }
                 grid[i][column] = ships.size();
+                /* The ship is represented on the grid by the number it is in the list 
+                (e.g. if the first ship added, all 1s on grid is that ship) */
             }
         }
 
@@ -129,6 +139,8 @@ public class ShipGrid {
      * to be checked is off the current grid or invalid
      */
     public PegType checkHit(String gridSpace) throws InvalidGridSpaceException {
+
+        // validate gridspace is on the board, if not throw an exception:
 
         if (gridSpace.length() > 2 || gridSpace.length() < 2) {
             throw new InvalidGridSpaceException(INVALIDLENGTHGRIDSPACEEXCEPTION);
@@ -148,12 +160,14 @@ public class ShipGrid {
         }
 
         switch (grid[row][column]) {
-            case 0 -> {
+            case 0 -> { // 0 by default
                 return PegType.MISS;
             }
-            default -> {
+            default -> { 
+                /* The ship is represented on the grid by the number it is in the list 
+                (e.g. if the first ship added, all 1s on grid is that ship) */
                 Ship ship = ships.get(grid[row][column] - 1);
-                grid[row][column] = grid[row][column] * -1;
+                grid[row][column] = grid[row][column] * -1; // if a part is hit, sets that part of the ship on the grid to be the same int but negative
                 ship.updateDestroyed();
                 if (ship.getDestroyed()) {
                     shipsSunk++;

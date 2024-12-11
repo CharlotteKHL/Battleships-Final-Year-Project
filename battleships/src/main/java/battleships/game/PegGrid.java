@@ -18,6 +18,8 @@ public class PegGrid {
     public PegGrid() {
         size = 10;
         grid = new PegType[size][size];
+
+        // initialise peg grid
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
                 grid[i][j] = PegType.NONE;
@@ -38,6 +40,7 @@ public class PegGrid {
         }
         this.size = size;
 
+        // initialise peg grid
         grid = new PegType[size][size];
         for (int i = 0; i < size; i++) {
             for (int j = 0; j < size; j++) {
@@ -97,6 +100,7 @@ public class PegGrid {
      * out of the grid, too long or including invalid characters
      */
     private void checkSpace(String gridSpace) throws InvalidGridSpaceException {
+        
         if (gridSpace.length() > 2 || gridSpace.length() < 2) {
             throw new InvalidGridSpaceException(INVALIDLENGTHGRIDSPACEEXCEPTION);
         }

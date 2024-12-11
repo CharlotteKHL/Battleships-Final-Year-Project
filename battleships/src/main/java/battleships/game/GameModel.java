@@ -129,7 +129,7 @@ public class GameModel {
     public boolean updateEnemyPegGrid(String gridSpace) throws InvalidGridSpaceException {
         PegType move = playerShipGrid.checkHit(gridSpace);
         enemyPegGrid.addPeg(move, gridSpace);
-        return switch (move) {
+        return switch (move) { // returns true if the enemy move has resulted in a hit
             case HIT ->
                 true;
             default ->
@@ -150,7 +150,7 @@ public class GameModel {
     public boolean updatePlayerPegGrid(String gridSpace) throws InvalidGridSpaceException {
         PegType move = enemyShipGrid.checkHit(gridSpace);
         playerPegGrid.addPeg(move, gridSpace);
-        return switch (move) {
+        return switch (move) { // return true if the player move has resulted in a hit
             case HIT ->
                 true;
             default ->

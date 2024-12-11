@@ -126,59 +126,76 @@ public class GameController {
      * Method to simulate a round of the game.
      */
     public void round(Scanner scanner) {
+        // print the players current peg board
         System.out.println("Current peg board:");
         view.printPegGrid(model.getPlayerPegGrid().getGrid());
 
+        boolean enemyResult = false;
+        String enemyMove = "";
+
         try {
+            // currently enemy moves are hard coded to the round, attacking row by row
             switch (round) {
                 case 0:
-                    model.updateEnemyPegGrid("A0");
-                    view.setEnemyMove("A0", model.getEnemyPegGrid().checkPeg("A0"));
+                    enemyResult = model.updateEnemyPegGrid("A0");
+                    enemyMove = "A0";
                     break;
                 case 1:
-                    model.updateEnemyPegGrid("B0");
-                    view.setEnemyMove("B0", model.getEnemyPegGrid().checkPeg("B0"));
+                    enemyResult = model.updateEnemyPegGrid("B0");
+                    enemyMove = "B0";
                     break;
                 case 2:
-                    model.updateEnemyPegGrid("C0");
-                    view.setEnemyMove("C0", model.getEnemyPegGrid().checkPeg("C0"));
+                    enemyResult = model.updateEnemyPegGrid("C0");
+                    enemyMove = "C0";
                     break;
                 case 3:
-                    model.updateEnemyPegGrid("A1");
-                    view.setEnemyMove("A1", model.getEnemyPegGrid().checkPeg("A1"));
+                    enemyResult = model.updateEnemyPegGrid("A1");
+                    enemyMove = "A1";
                     break;
                 case 4:
-                    model.updateEnemyPegGrid("B1");
-                    view.setEnemyMove("B1", model.getEnemyPegGrid().checkPeg("B1"));
+                    enemyResult =model.updateEnemyPegGrid("B1");
+                    enemyMove = "B1";
                     break;
                 case 5:
-                    model.updateEnemyPegGrid("C1");
-                    view.setEnemyMove("C1", model.getEnemyPegGrid().checkPeg("C1"));
+                    enemyResult = model.updateEnemyPegGrid("C1");
+                    enemyMove = "C1";
                     break;
                 case 6:
-                    model.updateEnemyPegGrid("A2");
-                    view.setEnemyMove("A2", model.getEnemyPegGrid().checkPeg("A2"));
+                    enemyResult = model.updateEnemyPegGrid("A2");
+                    enemyMove = "A2";
                     break;
                 case 7:
-                    model.updateEnemyPegGrid("B2");
-                    view.setEnemyMove("B2", model.getEnemyPegGrid().checkPeg("B2"));
+                    enemyResult = model.updateEnemyPegGrid("B2");
+                    enemyMove = "B2";
                     break;
                 case 8:
-                    model.updateEnemyPegGrid("C2");
-                    view.setEnemyMove("C2", model.getEnemyPegGrid().checkPeg("C2"));
+                    enemyResult= model.updateEnemyPegGrid("C2");
+                    enemyMove = "C2";
                     break;
+            }
+            if(enemyResult){
+                view.setEnemyMove(enemyMove, PegType.HIT);
+            } else {
+                view.setEnemyMove(enemyMove, PegType.MISS);
             }
         } catch (InvalidGridSpaceException e) {
         }
 
+        // ask user for their move and validate:
+
         boolean invalid = true;
-        while (invalid) {
+        boolean moveResult = false;
+        while (invalid) { // while the move is invalid
             view.RoundMenu(scanner);
             String move = view.getCurrentMove();
             try {
-                if (model.getPlayerPegGrid().checkPeg(move).equals(PegType.NONE)) {
-                    model.updatePlayerPegGrid(view.getCurrentMove());
-                    view.setCurrentResult(model.getPlayerPegGrid().checkPeg(move));
+                if (model.getPlayerPegGrid().checkPeg(move).equals(PegType.NONE)) { // if the player has not tried this move yet
+                    moveResult = model.updatePlayerPegGrid(view.getCurrentMove());
+                    if(moveResult){
+                        view.setCurrentResult(PegType.HIT);
+                    } else {
+                        view.setCurrentResult(PegType.MISS);
+                    }
                 } else {
                     throw new IllegalMoveException(ILLEGALMOVEEXCEPTION);
                 }
@@ -192,6 +209,7 @@ public class GameController {
             }
         }
 
+        // print out the new current peg board, along with the result of the round and how the players ship grid has been affected
         System.out.println("Current peg board:");
         view.printPegGrid(model.getPlayerPegGrid().getGrid());
         view.printCurrentResult();
@@ -213,13 +231,17 @@ public class GameController {
         System.out.println();
         String winner = model.checkWinner();
 
+        // while no winner, keep running rounds 
         while ("None".equals(winner)) {
             System.out.println("<< Round " + (round + 1) + " >>");
             System.out.println();
+            // keep running a round
             round(scanner);
+            // check if there is a winner
             winner = model.checkWinner();
         }
 
+        // let user know the winner and end the game 
         view.setWinner(winner);
         view.printWinner();
         System.out.println();
