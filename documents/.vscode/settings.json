@@ -1,0 +1,4 @@
+{
+    "java.format.settings.url": "./battleships/src/main/resources/GoogleStyle.xml",
+    "java.checkstyle.configuration": "${workspaceFolder}\\.vscode\\GoogleStyle.xml"
+}
