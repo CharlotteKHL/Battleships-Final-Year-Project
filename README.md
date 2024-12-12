@@ -1,5 +1,3 @@
-# Final Year Project
+# Final Year Project - A concurrency-based game environment
 
-This repository has been created to store your final year project.
-
-You may edit it as you like, but please do not remove the default topics or the project members list. These need to stay as currently defined in order for your supervisor to be able to find your project.
+Aims: The aim of the project is to develop a game-playing environment using a programming language such as Java. Besides providing appropriate error reports, the system should have a nice graphical interface and provide such advanced features such as allowing multiple games to be played at the same time.
