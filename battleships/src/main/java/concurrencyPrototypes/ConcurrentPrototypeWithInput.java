@@ -8,7 +8,7 @@ public class ConcurrentPrototypeWithInput implements Runnable {
     public Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
-        ConcurrentPrototype obj = new ConcurrentPrototype();
+        ConcurrentPrototypeWithInput obj = new ConcurrentPrototypeWithInput();
         // start new threads running on this object
         Thread thread = new Thread(obj);
         Thread thread2 = new Thread(obj);
@@ -22,8 +22,8 @@ public class ConcurrentPrototypeWithInput implements Runnable {
     // the code that the threads run
     @Override
     public void run() {
-       scan();
-       print();
+        scan();
+        print();
     }
 
     /* thread-safe methods, synchronized meaning no other thread can access it while one thread is running it:
