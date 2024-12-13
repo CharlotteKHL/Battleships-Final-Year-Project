@@ -1,5 +1,6 @@
 | Date | Goals completed | Goals to focus on |
 | ------ | ------ | ------ |
+|(13/12/24)|<ul><li>Interim report completed</li><li>UML package diagram created to semi-formally show Object-oriented decomposition view during software design stage</li></ul>|<ul><li>Update git repository Read Me</li></ul>
 |(07/12/24)|<ul><li>Interim presentation done</li><li>UML diagram for battleships prototype program updated to present current state of the program</li></ul>|<ul><li>Finish interim report</li><li>Update git repository Read Me and code comments</li></ul>
 |(06/12/24)|<ul><li>Implemented a program displaying running Threads concurrently that also take user input</li></ul>|<ul><li>Update battleships UML prototype with any changes</li><li>Finish interim report</li><li>Finish interim presentation</li></ul>
 |(05/12/24)|<ul><li>Implemented a proof of concept program to experiment with concurrency through Threads in Java, and making a class thread-safe</li></ul>|<ul><li>Finish interim report</li><li>Finish interim presentation</li><li>Create another prototype of concurrent threads which include user input, as that is what will be needed to implement in my game prototype to be able to run concurrent instances</li></ul>
