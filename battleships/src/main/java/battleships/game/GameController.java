@@ -43,6 +43,8 @@ public class GameController {
         }
 
         view = new AsciiGameView();
+        GUIView view2 = new GUIView();
+        view2.setup();
 
         Ship enemyDestroyer = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "C0");
         Ship enemySubmarine = new Ship(ShipType.SUBMARINE, Orientation.HORIZONTAL, "A2");
