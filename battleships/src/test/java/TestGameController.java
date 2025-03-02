@@ -32,9 +32,10 @@ public class TestGameController {
     }
 
     @BeforeEach
-    public void setUp() {
-        testController = new GameController();
-        testController.setup();
+    public void setUp() throws InvalidGridSizeException {
+        testView = new AsciiGameView();
+        testModel = new GameModel(3);
+        testController = new GameController(testView, testModel);
         System.setOut(new PrintStream(streamCaptor));
     }
 
@@ -97,6 +98,7 @@ public class TestGameController {
      * Test3: Test player ship grid setup
      */
     void testPlayerSetup() {
+        testController.setup();
         provideInput("H\nA0\nH\nA2");
         scanner = new Scanner(System.in);
         testController.playerSetup(scanner);
@@ -126,6 +128,7 @@ public class TestGameController {
      * Test4: Test invalid player input to setup
      */
     void testInvalidPlayerSetup() {
+        testController.setup();
         provideInput("A\nD\nH\nNA\nA0\nL\nH\nZ0\n@\nA2");
         scanner = new Scanner(System.in);
         testController.playerSetup(scanner);
@@ -163,6 +166,7 @@ public class TestGameController {
      * Test5: Test a game round
      */
     void testRound() {
+        testController.setup();
         provideInput("H\nA0\nH\nA2");
         scanner = new Scanner(System.in);
         testController.playerSetup(scanner);
@@ -204,6 +208,7 @@ public class TestGameController {
      * Test6: Test a game round where the user has invalid input
      */
     void testInvalidRound() {
+        testController.setup();
         provideInput("H\nA0\nH\nA2");
         scanner = new Scanner(System.in);
         testController.playerSetup(scanner);
@@ -568,5 +573,6 @@ public class TestGameController {
 
         assertEquals(expected, actual);
     }
+    
 
 }

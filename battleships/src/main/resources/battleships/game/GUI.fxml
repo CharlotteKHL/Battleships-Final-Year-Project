@@ -32,7 +32,7 @@
             </GridPane>
          </children>
       </Pane>
-      <Button layoutX="226.0" layoutY="474.0" mnemonicParsing="false" onAction="#placeShip" text="OK" />
+      <Button fx:id="confirmButton" layoutX="226.0" layoutY="474.0" mnemonicParsing="false" text="OK" />
       <Label fx:id="label" layoutX="212.0" layoutY="406.0" text="Place ship 1" />
       <Rectangle fx:id="submarine" arcHeight="5.0" arcWidth="5.0" fill="#969696" height="210.0" layoutX="302.0" layoutY="97.0" mouseTransparent="true" opacity="0.5" stroke="BLACK" strokeType="INSIDE" visible="false" width="52.0" />
       <Rectangle fx:id="destroyer" arcHeight="5.0" arcWidth="5.0" fill="#969696" height="143.0" layoutX="300.0" layoutY="94.0" mouseTransparent="true" opacity="0.5" stroke="BLACK" strokeType="INSIDE" visible="false" width="52.0" />

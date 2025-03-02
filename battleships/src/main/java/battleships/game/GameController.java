@@ -2,6 +2,9 @@ package battleships.game;
 
 import java.util.Scanner;
 
+import javafx.scene.paint.Paint;
+import javafx.scene.shape.Rectangle;
+
 /**
  * Controller class to handle logic of the game and changes made to the view and
  * model due to the user.
@@ -10,13 +13,48 @@ public class GameController {
 
     private int round = 0;
     private AsciiGameView view;
+    private GUIView view2;
     private GameModel model;
     private String ILLEGALMOVEEXCEPTION = "You have already attacked this grid space, pick another";
+    private Boolean GUIView = true;
 
     /**
      * Default constructor.
      */
     public GameController() {
+        try {
+            model = new GameModel(3);
+        } catch (InvalidGridSizeException e) {
+        }
+        
+        if(GUIView){
+            view2 = new GUIView();
+            view2.setUpdatePlayerShips(this::playerGUISetup);
+        } else {
+            view = new AsciiGameView();
+        }
+    }
+
+    /**
+     * Default constructor for GUIView.
+     */
+    public GameController(GUIView view, GameModel model) {
+        view2 = view;
+        this.model = model;
+        view2.setUpdatePlayerShips(this::playerGUISetup);
+    }
+
+    /**
+     * Default constructor for AsciiView.
+     */
+    public GameController(AsciiGameView view, GameModel model) {
+        GUIView = false;
+        this.view = view;
+        this.model = model;
+    }
+
+    public void setGUIView(Boolean GUI){
+        GUIView = GUI;
     }
 
     /**
@@ -37,14 +75,6 @@ public class GameController {
      * Method to initialise enemy grid, the Model and the View.
      */
     public void setup() {
-        try {
-            model = new GameModel(3);
-        } catch (InvalidGridSizeException e) {
-        }
-
-        view = new AsciiGameView();
-        GUIView view2 = new GUIView();
-        view2.setup();
 
         Ship enemyDestroyer = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "C0");
         Ship enemySubmarine = new Ship(ShipType.SUBMARINE, Orientation.HORIZONTAL, "A2");
@@ -63,6 +93,7 @@ public class GameController {
     public void playerSetup(Scanner input) {
         String orientation = "";
         String start = "";
+
         view.printShipGrid(model.getPlayerShipGrid().getGrid(), model.getPlayerShipGrid().getShips());
 
         while (!"H".equals(orientation) && !"V".equals(orientation)) {
@@ -122,6 +153,71 @@ public class GameController {
         System.out.println("Your ship grid:");
         view.printShipGrid(model.getPlayerShipGrid().getGrid(), model.getPlayerShipGrid().getShips());
 
+
+    }
+
+    public void playerGUISetup(){
+
+        view2.setCurrentShip();
+        Rectangle currentShip = view2.getCurrentShip();
+        int[][] playerShips = view2.getPlayerShips();
+        Rectangle destroyer = view2.getDestroyer();
+        Rectangle submarine = view2.getSubmarine();
+
+        // if the current placement is invalid
+        if(currentShip.getFill().equals(Paint.valueOf("df8b8b"))){
+            view2.changeErrorLabel(1);
+
+        // if the user has not chosen a place on the grid but has pressed OK
+        } else if ((playerShips[0][0] == 4 && currentShip == destroyer) || (playerShips[1][0] == 4 && currentShip == submarine)) {
+            view2.changeErrorLabel(2);
+
+        // if the placement of the first ship is valid
+        } else if (currentShip == destroyer) {
+            view2.setLabelText("Place ship 2");
+            view2.changeShip();
+
+        // if the placement of the second ship is valid
+        } else {
+            view2.setLabelText("All ships placed");
+            view2.changeShip();
+            view2.startGame();
+
+            Ship playerDestroyer;
+            Ship playerSubmarine;
+            char X = (char)(playerShips[0][0] + 'A');
+            char Y = (char)(playerShips[0][1] + '0');
+            String start = "" + X + Y + "";
+            System.out.println(start);
+    
+            switch(playerShips[0][2]){
+                case 1:
+                    playerDestroyer = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, start);
+                    break;
+                default:
+                    playerDestroyer = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, start);
+            }
+    
+            X = (char)(playerShips[1][0] + 'A');
+            Y = (char)(playerShips[1][1] + '0');
+            start = "" + X + Y;
+            System.out.println(start);
+    
+            switch(playerShips[1][2]){
+                case 1:
+                    playerSubmarine = new Ship(ShipType.SUBMARINE, Orientation.VERTICAL, start);
+                    break;
+                default:
+                    playerSubmarine = new Ship(ShipType.SUBMARINE, Orientation.HORIZONTAL, start);
+            }
+    
+            try {
+                model.updatePlayerShipGrid(playerDestroyer);
+                model.updatePlayerShipGrid(playerSubmarine);
+            } catch (InvalidShipPlacementException | InvalidGridSpaceException e){
+                e.printStackTrace();
+            }
+        }
     }
 
     /**
@@ -228,27 +324,30 @@ public class GameController {
         System.out.println("Welcome to battleships!");
         System.out.println();
         setup();
-        playerSetup(scanner);
-        System.out.println("<< Game Start >>");
-        System.out.println();
-        String winner = model.checkWinner();
-
-        // while no winner, keep running rounds 
-        while ("None".equals(winner)) {
-            System.out.println("<< Round " + (round + 1) + " >>");
+        if(!GUIView){
+            playerSetup(scanner);
+            System.out.println("<< Game Start >>");
             System.out.println();
-            // keep running a round
-            round(scanner);
-            // check if there is a winner
-            winner = model.checkWinner();
-        }
-
-        // let user know the winner and end the game 
-        view.setWinner(winner);
-        view.printWinner();
-        System.out.println();
-        System.out.println("<< Game End >>");
-        scanner.close();
+            String winner = model.checkWinner();
+    
+            // while no winner, keep running rounds 
+            while ("None".equals(winner)) {
+                System.out.println("<< Round " + (round + 1) + " >>");
+                System.out.println();
+                // keep running a round
+                round(scanner);
+                // check if there is a winner
+                winner = model.checkWinner();
+            }
+    
+            // let user know the winner and end the game 
+            view.setWinner(winner);
+            view.printWinner();
+            System.out.println();
+            System.out.println("<< Game End >>");
+            scanner.close();
+        } 
+      
 
     }
 

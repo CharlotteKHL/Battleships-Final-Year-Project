@@ -1,6 +1,5 @@
 package battleships.game;
 
-
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -8,6 +7,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.Bounds;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.input.MouseEvent;
@@ -25,9 +25,11 @@ public class GUIView extends Application {
     private Boolean verticalShip = true;
     private Rectangle currentShip;
     private int playerShips[][] = {{4,4,1}, {4,4,1}};
-
     @FXML
     private GridPane grid;
+
+    @FXML
+    private Button confirmButton;
 
     @FXML
     private Rectangle destroyer;
@@ -48,6 +50,116 @@ public class GUIView extends Application {
     private ToggleButton verticalButton;
 
     /**
+     * Getter for the player ships placement.
+     * 
+     * @return The integer grid, with the each row representing the X,Y and orientation of each ship, with 1 = vertical
+     */
+    public int[][] getPlayerShips(){
+        return playerShips;
+    }
+
+    /**
+     * Getter for the current ship being placed.
+     * 
+     * @return The current ship being placed, destroyer first then submarine
+     */
+    public Rectangle getCurrentShip(){
+        return currentShip;
+    }
+
+    /**
+     * Getter for the destroyer ship node.
+     * 
+     * @return The rectangle representing the destroyer
+     */
+    public Rectangle getDestroyer(){
+        return destroyer;
+    }
+
+    /**
+     * Getter for the submarine ship node.
+     * 
+     * @return The rectangle representing the submarine
+     */
+    public Rectangle getSubmarine(){
+        return submarine;
+    }
+
+    /**
+     * Setter for the grid representing the players ships.
+     * 
+     * @param ships The grid with each ships information included, representing the X,Y and orientation of each ship, with 1 = vertical
+     */
+    public void setPlayerShips(int[][] ships){
+        playerShips = ships;
+    }
+
+    /**
+     * Getter for the text currently in Label.
+     * 
+     * @return The text in Label.
+     */
+    public String getLabelText(){
+        return label.getText();
+    }
+
+    /**
+     * Setter for the method run when the OK button is pressed.
+     * 
+     * @param method The method to be ran when the OK button is pressed
+     */
+    public void setUpdatePlayerShips(Runnable method){
+        confirmButton.setOnAction(event -> method.run());
+    }
+
+    /**
+     * Setter for the text in Label.
+     * 
+     * @param string The text to change the Label to show
+     */
+    public void setLabelText(String string){
+        label.setText(string);
+    }
+
+    /**
+     * Method to change the error label to the appropriate message and center the label.
+     * 
+     * @param error The error to display; 1 = out of bounds, 2 = overlapping ships, 3 = ship placement not chosen
+     */
+    public void changeErrorLabel(int error){
+
+        switch(error){
+            case 1:
+                errorLabel.setLayoutX(100);
+                errorLabel.setText("The ship is out of bounds, re-place it within the water");
+        
+                // if there is an overlap when placing the second ship
+                if(checkOverlap() && currentShip == submarine){
+                    errorLabel.setText("A ship is already placed here, choose another place");
+                } 
+                break;
+            case 2:
+                errorLabel.setText("Click on the grid to place your ship");
+                errorLabel.setLayoutX(150);
+                break;
+
+            default:
+        }
+        errorLabel.setVisible(true);
+    }
+
+    /**
+     * Method to change currentShip being placed from the first ship, destroyer, to the second, submarine.
+     */
+    public void changeShip(){
+        horizontalButton.setSelected(false);
+        verticalButton.setSelected(true);
+        verticalShip = true;
+        currentShip.setOpacity(1);
+        currentShip = submarine;
+    }
+
+    /**
      * Event listener for player clicking on the grid to place their ship.
      * 
      * @param event The player clicking on the grid
@@ -65,7 +177,6 @@ public class GUIView extends Application {
      * @param event The player clicking on the grid
      */
     public void showCurrentShip(MouseEvent event) {
-
 
         // intitialise boundaries for all parts of the grid
         for(int i = 0; i < 3; i++){
@@ -187,46 +298,6 @@ public class GUIView extends Application {
     }
 
     /**
-     * Event listener for the OK button, places ship if in a valid place, otherwise tells the user an appropriate error message.
-     * 
-     * @param event OK button pressed
-     */
-    public void placeShip(ActionEvent event) {
-        setCurrentShip();
-
-        // if the current placement is invalid
-        if(currentShip.getFill().equals(Paint.valueOf("df8b8b"))){
-            errorLabel.setLayoutX(100);
-            errorLabel.setText("The ship is out of bounds, re-place it within the water");
-
-            // if there is an overlap when placing the second ship
-            if(checkOverlap() && currentShip == submarine){
-                errorLabel.setText("A ship is already placed here, choose another place");
-            } 
-            errorLabel.setVisible(true);
-
-        // if the user has not chosen a place on the grid but has pressed OK
-        } else if ((playerShips[0][0] == 4 && currentShip == destroyer) || (playerShips[1][0] == 4 && currentShip == submarine)) {
-            errorLabel.setText("Click on the grid to place your ship");
-            errorLabel.setLayoutX(150);
-            errorLabel.setVisible(true);
-
-        // if the placement of the first ship is valid
-        } else if (currentShip == destroyer) {
-            label.setText("Place ship 2");
-            horizontalButton.setSelected(false);
-            verticalButton.setSelected(true);
-            verticalShip = true;
-            currentShip.setOpacity(1);
-            currentShip = submarine;
-
-        // if the placement of the second ship is valid
-        } else {
-            label.setText("All ships placed");
-        }
-    }
-
-    /**
      * Method to set the currentShip to what ship is being placed.
      */
     public void setCurrentShip(){
@@ -235,6 +306,15 @@ public class GUIView extends Application {
         } else {
             currentShip = submarine;
         }
+    }
+
+    /**
+     * Method to hide all UI associated with the player placing ships during setup.
+     */
+    public void startGame(){
+        confirmButton.setVisible(false);
+        verticalButton.setVisible(false);
+        horizontalButton.setVisible(false);
     }
 
     @Override
@@ -250,11 +330,41 @@ public class GUIView extends Application {
             e.printStackTrace();
         }
     }
-    
-    /**
-     * Method to launch the GUI to the user.
+
+    /*
+     * Code below is acredited to Dave Cohen (d.cohen@rhul.ac.uk) from the Royal Holloway course CS2800
+     * 
      */
-    public void setup() {
-    	launch();
+
+    private static volatile GUIView instance = null;
+
+    /**
+     * Method that runs when the view is launched.
+     */
+    @FXML
+    void initialize() {
+      instance = this;
     }
+  
+    /**
+     * **
+     * This is a Singleton View constructed by the JavaaFX Thread and made available through this
+     * method.
+     * 
+     * @author Dave Cohen (d.cohen@rhul.ac.uk)
+     * @author modified by Charlotte Lam
+     * 
+     * @return The single object representing this view
+     */
+    public static synchronized GUIView getInstance() {
+      if (instance == null) {
+        new Thread(() -> Application.launch(GUIView.class)).start();
+        // Wait until the instance is ready since initialize has executed.
+        while (instance == null) {// empty body
+        }
+      }
+  
+      return instance;
+    }
+
 }
