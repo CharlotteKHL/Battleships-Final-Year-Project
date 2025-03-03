@@ -11,6 +11,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Line?>
 <?import javafx.scene.shape.Polygon?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
@@ -23,12 +24,12 @@
          <children>
             <Polygon fill="WHITE" layoutX="50.0" layoutY="-40.0" points="-50.0, 40.0, 4.333335876464844, 39.999996185302734, -50.0000114440918, 91.33334350585938" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" style="-fx-fill: f1f1f1;" />
             <Polygon fill="#eeeac8" layoutX="49.0" layoutY="-41.0" points="4.333335876464844, 91.3333511352539, 4.333335876464844, 39.999996185302734, -50.0000114440918, 91.33334350585938" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
-            <Label fx:id="label" layoutX="158.0" layoutY="383.0" text="Place ship 1">
+            <Label fx:id="label" layoutX="157.0" layoutY="340.0" text="Place ship 1">
                <font>
                   <Font name="Lucida Handwriting Italic" size="12.0" />
                </font>
             </Label>
-            <Label fx:id="errorLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="17.0" layoutY="332.0" text="The ship is out of bounds, re-place it within the water" textAlignment="CENTER" textFill="#e95151" visible="false">
+            <Label fx:id="errorLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="17.0" layoutY="379.0" text="The ship is out of bounds, re-place it within the water" textAlignment="CENTER" textFill="#e95151" visible="false">
                <font>
                   <Font name="Lucida Handwriting Italic" size="12.0" />
                </font>
@@ -80,7 +81,7 @@
                         </Label>
                      </children>
                   </Pane>
-                  <Button fx:id="attackButton" layoutX="185.0" layoutY="391.0" mnemonicParsing="false" onAction="#attack" text="Attack" visible="false">
+                  <Button fx:id="attackButton" layoutX="185.0" layoutY="391.0" mnemonicParsing="false" text="Attack" visible="false">
                      <font>
                         <Font size="19.0" />
                      </font>
@@ -150,5 +151,77 @@
       <Circle fx:id="O7" layoutX="727.0" layoutY="259.0" radius="20.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="10.0" visible="false" />
       <Circle fx:id="O8" layoutX="728.0" layoutY="259.0" radius="20.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="10.0" visible="false" />
       <Circle fx:id="O9" layoutX="727.0" layoutY="259.0" radius="20.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="10.0" visible="false" />
+      <Group fx:id="enemyAttack" layoutX="270.0" layoutY="139.0" scaleX="0.7" scaleY="0.7" visible="false">
+         <children>
+            <Line endX="-51.83332061767578" endY="-58.666664123535156" layoutX="-34.0" layoutY="9.0" startX="-104.00003051757812" startY="-0.9999923706054688" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-52.666656494140625" endY="-46.00000762939453" layoutX="-36.0" layoutY="6.0" startX="-94.00003051757812" startY="7.000007629394531" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="14.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="20.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+         </children>
+      </Group>
+      <Group fx:id="enemyAttack1" layoutX="270.0" layoutY="140.0" scaleX="0.7" scaleY="0.7" visible="false">
+         <children>
+            <Line endX="-51.83332061767578" endY="-58.666664123535156" layoutX="-34.0" layoutY="9.0" startX="-104.00003051757812" startY="-0.9999923706054688" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-52.666656494140625" endY="-46.00000762939453" layoutX="-36.0" layoutY="6.0" startX="-94.00003051757812" startY="7.000007629394531" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="14.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="20.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+         </children>
+      </Group>
+      <Group fx:id="enemyAttack3" layoutX="268.0" layoutY="139.0" scaleX="0.7" scaleY="0.7" visible="false">
+         <children>
+            <Line endX="-51.83332061767578" endY="-58.666664123535156" layoutX="-34.0" layoutY="9.0" startX="-104.00003051757812" startY="-0.9999923706054688" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-52.666656494140625" endY="-46.00000762939453" layoutX="-36.0" layoutY="6.0" startX="-94.00003051757812" startY="7.000007629394531" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="14.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="20.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+         </children>
+      </Group>
+      <Group fx:id="enemyAttack2" layoutX="270.0" layoutY="140.0" scaleX="0.7" scaleY="0.7" visible="false">
+         <children>
+            <Line endX="-51.83332061767578" endY="-58.666664123535156" layoutX="-34.0" layoutY="9.0" startX="-104.00003051757812" startY="-0.9999923706054688" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-52.666656494140625" endY="-46.00000762939453" layoutX="-36.0" layoutY="6.0" startX="-94.00003051757812" startY="7.000007629394531" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="14.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="20.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+         </children>
+      </Group>
+      <Group fx:id="enemyAttack4" layoutX="270.0" layoutY="139.0" scaleX="0.7" scaleY="0.7" visible="false">
+         <children>
+            <Line endX="-51.83332061767578" endY="-58.666664123535156" layoutX="-34.0" layoutY="9.0" startX="-104.00003051757812" startY="-0.9999923706054688" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-52.666656494140625" endY="-46.00000762939453" layoutX="-36.0" layoutY="6.0" startX="-94.00003051757812" startY="7.000007629394531" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="14.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="20.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+         </children>
+      </Group>
+      <Group fx:id="enemyAttack5" layoutX="270.0" layoutY="140.0" scaleX="0.7" scaleY="0.7" visible="false">
+         <children>
+            <Line endX="-51.83332061767578" endY="-58.666664123535156" layoutX="-34.0" layoutY="9.0" startX="-104.00003051757812" startY="-0.9999923706054688" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-52.666656494140625" endY="-46.00000762939453" layoutX="-36.0" layoutY="6.0" startX="-94.00003051757812" startY="7.000007629394531" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="14.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="20.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+         </children>
+      </Group>
+      <Group fx:id="enemyAttack6" layoutX="270.0" layoutY="140.0" scaleX="0.7" scaleY="0.7" visible="false">
+         <children>
+            <Line endX="-51.83332061767578" endY="-58.666664123535156" layoutX="-34.0" layoutY="9.0" startX="-104.00003051757812" startY="-0.9999923706054688" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-52.666656494140625" endY="-46.00000762939453" layoutX="-36.0" layoutY="6.0" startX="-94.00003051757812" startY="7.000007629394531" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="14.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="20.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+         </children>
+      </Group>
+      <Group fx:id="enemyAttack7" layoutX="270.0" layoutY="140.0" scaleX="0.7" scaleY="0.7" visible="false">
+         <children>
+            <Line endX="-51.83332061767578" endY="-58.666664123535156" layoutX="-34.0" layoutY="9.0" startX="-104.00003051757812" startY="-0.9999923706054688" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-52.666656494140625" endY="-46.00000762939453" layoutX="-36.0" layoutY="6.0" startX="-94.00003051757812" startY="7.000007629394531" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="14.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="20.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+         </children>
+      </Group>
+      <Group fx:id="enemyAttack8" layoutX="270.0" layoutY="140.0" scaleX="0.7" scaleY="0.7" visible="false">
+         <children>
+            <Line endX="-51.83332061767578" endY="-58.666664123535156" layoutX="-34.0" layoutY="9.0" startX="-104.00003051757812" startY="-0.9999923706054688" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-52.666656494140625" endY="-46.00000762939453" layoutX="-36.0" layoutY="6.0" startX="-94.00003051757812" startY="7.000007629394531" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="14.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+            <Line endX="-136.3333282470703" endY="-63.333335876464844" layoutX="3.0" layoutY="20.0" startX="-85.9166488647461" startY="-4.999992370605469" stroke="#1d1d1d" strokeLineCap="ROUND" strokeWidth="10.0" />
+         </children>
+      </Group>
    </children>
 </Pane>

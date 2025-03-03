@@ -30,6 +30,7 @@ public class GameController {
         if(GUIView){
             view2 = new GUIView();
             view2.setUpdatePlayerShips(this::playerGUISetup);
+            view2.setRound(this::GUIround);
         } else {
             view = new AsciiGameView();
         }
@@ -42,6 +43,7 @@ public class GameController {
         view2 = view;
         this.model = model;
         view2.setUpdatePlayerShips(this::playerGUISetup);
+        view2.setRound(this::GUIround);
     }
 
     /**
@@ -314,6 +316,72 @@ public class GameController {
         view.printShipGrid(model.getPlayerShipGrid().getGrid(), model.getPlayerShipGrid().getShips());
         round++;
 
+    }
+
+    public void GUIround(int roundNumber){
+
+        boolean enemyResult = false;
+        String enemyMove = "";
+
+        try {
+            // currently enemy moves are hard coded to the round, attacking row by row
+            switch (roundNumber) {
+                case 0:
+                    enemyResult = model.updateEnemyPegGrid("A0");
+                    enemyMove = "A0";
+                    break;
+                case 1:
+                    enemyResult = model.updateEnemyPegGrid("B0");
+                    enemyMove = "B0";
+                    break;
+                case 2:
+                    enemyResult = model.updateEnemyPegGrid("C0");
+                    enemyMove = "C0";
+                    break;
+                case 3:
+                    enemyResult = model.updateEnemyPegGrid("A1");
+                    enemyMove = "A1";
+                    break;
+                case 4:
+                    enemyResult =model.updateEnemyPegGrid("B1");
+                    enemyMove = "B1";
+                    break;
+                case 5:
+                    enemyResult = model.updateEnemyPegGrid("C1");
+                    enemyMove = "C1";
+                    break;
+                case 6:
+                    enemyResult = model.updateEnemyPegGrid("A2");
+                    enemyMove = "A2";
+                    break;
+                case 7:
+                    enemyResult = model.updateEnemyPegGrid("B2");
+                    enemyMove = "B2";
+                    break;
+                case 8:
+                    enemyResult= model.updateEnemyPegGrid("C2");
+                    enemyMove = "C2";
+                    break;
+            }
+            view2.setEnemyMove(enemyMove);
+        } catch (InvalidGridSpaceException e) {
+        }
+
+        // ask user for their move and validate:
+
+        boolean invalid = true;
+        boolean moveResult = false;
+        String move = view2.getCurrentMove();
+        try {
+            moveResult = model.updatePlayerPegGrid(view2.getCurrentMove());
+                if(moveResult){
+                    view2.setCurrentResult(PegType.HIT);
+                } else {
+                    view2.setCurrentResult(PegType.MISS);
+                }
+        } catch (InvalidGridSpaceException e) {
+            System.out.println("Please make sure your move is on the grid");
+        }
     }
 
     /**

@@ -2,6 +2,7 @@ package battleships.game;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 import javafx.application.Application;
 import javafx.event.ActionEvent;
@@ -37,7 +38,9 @@ public class GUIView extends Application {
     private int missPeg = 0;
     private List<Circle> missPegs = new ArrayList<Circle>();
     private List<Polygon> hitPegs = new ArrayList<Polygon>();
+    private List<Group> enemyAttacks = new ArrayList<Group>();
     private ToggleButton currentMove;
+    private int round = 0;
 
 
     @FXML
@@ -151,6 +154,33 @@ public class GUIView extends Application {
     @FXML
     private ToggleButton C2;
 
+    @FXML
+    private Group enemyAttack;
+
+    @FXML
+    private Group enemyAttack1;
+
+    @FXML
+    private Group enemyAttack2;
+
+    @FXML
+    private Group enemyAttack3;
+
+    @FXML
+    private Group enemyAttack4;
+
+    @FXML
+    private Group enemyAttack5;
+
+    @FXML
+    private Group enemyAttack6;
+
+    @FXML
+    private Group enemyAttack7;
+
+    @FXML
+    private Group enemyAttack8;
+
     /**
      * Getter for the player ships placement.
      * 
@@ -158,6 +188,15 @@ public class GUIView extends Application {
      */
     public int[][] getPlayerShips(){
         return playerShips;
+    }
+
+    /**
+     * Getter for the users current move.
+     * 
+     * @return The current move in terms of grid space, e.g. "A0"
+     */
+    public String getCurrentMove(){
+        return currentMove.getId();
     }
 
     /**
@@ -212,6 +251,10 @@ public class GUIView extends Application {
      */
     public void setUpdatePlayerShips(Runnable method){
         confirmButton.setOnAction(event -> method.run());
+    }
+
+    public void setRound(Consumer<Integer> method){
+        attackButton.setOnAction(event -> method.accept(round));
     }
 
     /**
@@ -455,21 +498,53 @@ public class GUIView extends Application {
     }
 
     /**
-     * Event handler for when the user confirms the space they want to attack.
+     * Method to present the enemy move on the GUI to the user.
      * 
-     * @param event The attack button is pressed
+     * @param move The space on the grid the enemy has attacked
      */
-    public void attack(ActionEvent event){
+    public void setEnemyMove(String move){
+        Group attackedSpace = enemyAttacks.get(round);
+        int X = move.charAt(0) - 'A';
+        int Y = move.charAt(1) - '0';
+        attackedSpace.setTranslateX(X*83);
+        attackedSpace.setTranslateY(Y*83);
+        attackedSpace.setVisible(true);
+    }
+
+    /**
+     * Method to present the users most recent move on the GUI to the user.
+     * 
+     * @param result The result of the current move, this is a hit or miss on the enemy ship
+     */
+    public void setCurrentResult(PegType result){
+        int X;
+        int Y;
         currentMove.setMouseTransparent(true);
         currentMove.setDisable(true);
-        String id = "#X" + hitPeg;
-        Polygon currentPolygon = hitPegs.get(hitPeg);
-        int X = currentMove.getId().charAt(0) - 'A';
-        int Y = currentMove.getId().charAt(1) - '0';
-        currentPolygon.setTranslateX((X-1)*83);
-        currentPolygon.setTranslateY((Y-1)*83);
-        currentPolygon.setVisible(true);
-        hitPeg++;
+
+        switch(result){
+            case HIT:
+                Polygon currentPolygon = hitPegs.get(hitPeg);
+                X = currentMove.getId().charAt(0) - 'A';
+                Y = currentMove.getId().charAt(1) - '0';
+                currentPolygon.setTranslateX((X-1)*83);
+                currentPolygon.setTranslateY((Y-1)*83);
+                currentPolygon.setVisible(true);
+                hitPeg++;
+                instructionLabel.setText("A hit!");
+                break;
+            default:
+                Circle currentCircle = missPegs.get(missPeg);
+                X = currentMove.getId().charAt(0) - 'A';
+                Y = currentMove.getId().charAt(1) - '0';
+                currentCircle.setTranslateX((X-1)*83);
+                currentCircle.setTranslateY((Y-1)*83);
+                currentCircle.setVisible(true);
+                missPeg++;
+                instructionLabel.setText("A miss!");
+        }
+
+        round++;
     }
 
     @Override
@@ -518,6 +593,16 @@ public class GUIView extends Application {
         missPegs.add(O7);
         missPegs.add(O8);
         missPegs.add(O9);
+
+        enemyAttacks.add(enemyAttack);
+        enemyAttacks.add(enemyAttack1);
+        enemyAttacks.add(enemyAttack2);
+        enemyAttacks.add(enemyAttack3);
+        enemyAttacks.add(enemyAttack4);
+        enemyAttacks.add(enemyAttack5);
+        enemyAttacks.add(enemyAttack6);
+        enemyAttacks.add(enemyAttack7);
+        enemyAttacks.add(enemyAttack8);
     }
   
     /**
