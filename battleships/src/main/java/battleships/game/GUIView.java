@@ -1,10 +1,14 @@
 package battleships.game;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import javafx.application.Application;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Bounds;
+import javafx.scene.Group;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -12,8 +16,12 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
 import javafx.scene.paint.Paint;
+import javafx.scene.shape.Circle;
+import javafx.scene.shape.Polygon;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 /**
@@ -25,8 +33,69 @@ public class GUIView extends Application {
     private Boolean verticalShip = true;
     private Rectangle currentShip;
     private int playerShips[][] = {{4,4,1}, {4,4,1}};
+    private int hitPeg = 0;
+    private int missPeg = 0;
+    private List<Circle> missPegs = new ArrayList<Circle>();
+    private List<Polygon> hitPegs = new ArrayList<Polygon>();
+    private ToggleButton currentMove;
+
+
     @FXML
-    private GridPane grid;
+    private Circle O1;
+
+    @FXML
+    private Circle O2;
+
+    @FXML
+    private Circle O3;
+
+    @FXML
+    private Circle O4;
+
+    @FXML
+    private Circle O5;
+
+    @FXML
+    private Circle O6;
+
+    @FXML
+    private Circle O7;
+
+    @FXML
+    private Circle O8;
+
+    @FXML
+    private Circle O9;
+
+    @FXML
+    private Polygon X1;
+
+    @FXML
+    private Polygon X2;
+
+    @FXML
+    private Polygon X3;
+
+    @FXML
+    private Polygon X4;
+
+    @FXML
+    private Polygon X5;
+
+    @FXML
+    private Polygon X6;
+
+    @FXML
+    private Polygon X7;
+
+    @FXML
+    private Polygon X8;
+
+    @FXML
+    private Polygon X9;
+
+    @FXML
+    private Button attackButton;
 
     @FXML
     private Button confirmButton;
@@ -35,19 +104,52 @@ public class GUIView extends Application {
     private Rectangle destroyer;
 
     @FXML
-    private Rectangle submarine;
-
-    @FXML
-    private Label label;
-
-    @FXML
     private Label errorLabel;
+
+    @FXML
+    private GridPane grid;
 
     @FXML
     private ToggleButton horizontalButton;
 
     @FXML
+    private Label label;
+
+    @FXML
+    private Label instructionLabel;
+
+    @FXML
+    private Rectangle submarine;
+
+    @FXML
     private ToggleButton verticalButton;
+
+    @FXML
+    private ToggleButton A0;
+
+    @FXML
+    private ToggleButton A1;
+
+    @FXML
+    private ToggleButton A2;
+
+    @FXML
+    private ToggleButton B0;
+
+    @FXML
+    private ToggleButton B1;
+
+    @FXML
+    private ToggleButton B2;
+
+    @FXML
+    private ToggleButton C0;
+
+    @FXML
+    private ToggleButton C1;
+
+    @FXML
+    private ToggleButton C2;
 
     /**
      * Getter for the player ships placement.
@@ -130,7 +232,6 @@ public class GUIView extends Application {
 
         switch(error){
             case 1:
-                errorLabel.setLayoutX(100);
                 errorLabel.setText("The ship is out of bounds, re-place it within the water");
         
                 // if there is an overlap when placing the second ship
@@ -191,7 +292,7 @@ public class GUIView extends Application {
         
         for(int i = 0; i < gridCells.length; i++){
             for(int j = 0; j < gridCells.length; j++){
-
+                
                 // check if mouse click is within the current cell in the grid 
                 if(gridCells[i][j].contains(event.getX(), event.getY())){
 
@@ -315,13 +416,67 @@ public class GUIView extends Application {
         confirmButton.setVisible(false);
         verticalButton.setVisible(false);
         horizontalButton.setVisible(false);
+
+        A0.setMouseTransparent(false);
+        A1.setMouseTransparent(false);
+        A2.setMouseTransparent(false);
+        B0.setMouseTransparent(false);
+        B1.setMouseTransparent(false);
+        B2.setMouseTransparent(false);
+        C0.setMouseTransparent(false);
+        C1.setMouseTransparent(false);
+        C2.setMouseTransparent(false);
+        instructionLabel.setVisible(true);
+    }
+
+    /**
+     * Event handler for when the user clicks on a space on the attack grid.
+     * 
+     * @param event A space on the grid is toggled
+     */
+    public void showCurrentPeg(ActionEvent event) {
+
+        // unselect all other spaces
+        A0.setSelected(false);
+        A1.setSelected(false);
+        A2.setSelected(false);
+        B0.setSelected(false);
+        B1.setSelected(false);
+        B2.setSelected(false);
+        C0.setSelected(false);
+        C1.setSelected(false);
+        C2.setSelected(false);
+
+        ToggleButton currentButton = (ToggleButton) event.getSource();
+        currentButton.setSelected(true);
+        attackButton.setVisible(true);
+        // sets current space selected as the current move
+        currentMove = currentButton;
+    }
+
+    /**
+     * Event handler for when the user confirms the space they want to attack.
+     * 
+     * @param event The attack button is pressed
+     */
+    public void attack(ActionEvent event){
+        currentMove.setMouseTransparent(true);
+        currentMove.setDisable(true);
+        String id = "#X" + hitPeg;
+        Polygon currentPolygon = hitPegs.get(hitPeg);
+        int X = currentMove.getId().charAt(0) - 'A';
+        int Y = currentMove.getId().charAt(1) - '0';
+        currentPolygon.setTranslateX((X-1)*83);
+        currentPolygon.setTranslateY((Y-1)*83);
+        currentPolygon.setVisible(true);
+        hitPeg++;
     }
 
     @Override
     public void start(Stage primaryStage){
         try {
             Parent root = FXMLLoader.load(getClass().getResource("GUI.fxml"));
-            Scene scene = new Scene(root, 486, 567);
+            Scene scene = new Scene(root, 1000, 567);
             primaryStage.setScene(scene);
             primaryStage.setTitle("Battleships");
             primaryStage.show();
@@ -343,7 +498,26 @@ public class GUIView extends Application {
      */
     @FXML
     void initialize() {
-      instance = this;
+        instance = this;
+        hitPegs.add(X1);
+        hitPegs.add(X2);
+        hitPegs.add(X3);
+        hitPegs.add(X4);
+        hitPegs.add(X5);
+        hitPegs.add(X6);
+        hitPegs.add(X7);
+        hitPegs.add(X8);
+        hitPegs.add(X9);
+
+        missPegs.add(O1);
+        missPegs.add(O2);
+        missPegs.add(O3);
+        missPegs.add(O4);
+        missPegs.add(O5);
+        missPegs.add(O6);
+        missPegs.add(O7);
+        missPegs.add(O8);
+        missPegs.add(O9);
     }
   
     /**
