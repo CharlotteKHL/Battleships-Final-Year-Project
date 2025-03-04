@@ -19,19 +19,37 @@
 
 <Pane fx:id="backgroundPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="567.0" prefWidth="1000.0" style="-fx-background-color: #f1f1f1;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="battleships.game.GUIView">
    <children>
-      <Pane layoutX="71.0" layoutY="32.0" prefHeight="523.0" prefWidth="379.0" style="-fx-background-color: #e5e5e5;" />
-      <Pane layoutX="43.0" layoutY="17.0" prefHeight="530.0" prefWidth="395.0" style="-fx-background-color: f9f5d7;">
+      <Pane layoutX="47.0" layoutY="27.0" prefHeight="523.0" prefWidth="402.0" style="-fx-background-color: #e5e5e5;" />
+      <Pane layoutX="43.0" layoutY="11.0" prefHeight="530.0" prefWidth="395.0" style="-fx-background-color: f9f5d7;">
          <children>
+            <Polygon fill="#bcb795" layoutX="54.0" layoutY="-42.0" points="4.333335876464844, 101.00000762939453, 0.33333587646484375, 41.99999237060547, -54.0000114440918, 93.33333587646484" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
             <Polygon fill="WHITE" layoutX="50.0" layoutY="-40.0" points="-50.0, 40.0, 4.333335876464844, 39.999996185302734, -50.0000114440918, 91.33334350585938" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" style="-fx-fill: f1f1f1;" />
             <Polygon fill="#eeeac8" layoutX="49.0" layoutY="-41.0" points="4.333335876464844, 91.3333511352539, 4.333335876464844, 39.999996185302734, -50.0000114440918, 91.33334350585938" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" />
-            <Label fx:id="label" layoutX="157.0" layoutY="340.0" text="Place ship 1">
+            <Label fx:id="placeLabel1" layoutX="120.0" layoutY="336.0" text="1. place the destroyer">
                <font>
-                  <Font name="Lucida Handwriting Italic" size="12.0" />
+                  <Font name="Lucida Console" size="12.0" />
                </font>
             </Label>
-            <Label fx:id="errorLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="17.0" layoutY="379.0" text="The ship is out of bounds, re-place it within the water" textAlignment="CENTER" textFill="#e95151" visible="false">
+            <Label fx:id="errorLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="9.0" layoutY="367.0" prefHeight="33.0" prefWidth="377.0" text="The ship is out of bounds" textAlignment="CENTER" textFill="#e95151" visible="false">
                <font>
-                  <Font name="Lucida Handwriting Italic" size="12.0" />
+                  <Font name="Lucida Console" size="12.0" />
+               </font>
+            </Label>
+            <Label fx:id="label" layoutX="117.0" layoutY="18.0" text="Place ship 1" visible="false">
+               <font>
+                  <Font name="Lucida Console" size="12.0" />
+               </font>
+            </Label>
+            <Line fx:id="line1" endX="38.333343505859375" endY="-3.0517578125E-5" layoutX="244.0" layoutY="343.0" startX="-108.00001525878906" startY="-3.0517578125E-5" visible="false" />
+            <Label fx:id="placeLabel2" layoutX="120.0" layoutY="355.0" text="2. place the submarine">
+               <font>
+                  <Font name="Lucida Console" size="12.0" />
+               </font>
+            </Label>
+            <Line fx:id="line2" endX="34.000030517578125" endY="-3.0517578125E-5" layoutX="252.0" layoutY="362.0" startX="-116.00001525878906" startY="-3.0517578125E-5" visible="false" />
+            <Label fx:id="updateLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="9.0" layoutY="393.0" prefHeight="14.0" prefWidth="377.0">
+               <font>
+                  <Font name="Lucida Console" size="14.0" />
                </font>
             </Label>
          </children>
@@ -74,14 +92,14 @@
                   <Circle fx:id="O81111" fill="#8f8f8f" layoutX="34.0" layoutY="34.0" radius="20.0" stroke="#777777" strokeType="INSIDE" strokeWidth="10.0" />
                   <Pane layoutX="53.0" layoutY="334.0" prefHeight="40.0" prefWidth="351.0" style="-fx-background-color: #87cd57; -fx-border-color: #000000;">
                      <children>
-                        <Label fx:id="instructionLabel" layoutX="29.0" layoutY="10.0" text="Click on the space to attack the enemy ships" textFill="WHITE" visible="false">
+                        <Label fx:id="instructionLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="-1.0" layoutY="14.0" prefHeight="14.0" prefWidth="351.0" text="Choose the space to attack the enemy" textFill="WHITE">
                            <font>
-                              <Font size="15.0" />
+                              <Font name="Lucida Console" size="12.0" />
                            </font>
                         </Label>
                      </children>
                   </Pane>
-                  <Button fx:id="attackButton" layoutX="185.0" layoutY="391.0" mnemonicParsing="false" text="Attack" visible="false">
+                  <Button fx:id="attackButton" disable="true" layoutX="185.0" layoutY="391.0" mnemonicParsing="false" text="Attack">
                      <font>
                         <Font size="19.0" />
                      </font>

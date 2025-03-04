@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.function.Consumer;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -20,6 +21,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.Line;
 import javafx.scene.shape.Polygon;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
@@ -119,6 +121,12 @@ public class GUIView extends Application {
     private Label label;
 
     @FXML
+    private Label placeLabel1;
+
+    @FXML
+    private Label placeLabel2;
+
+    @FXML
     private Label instructionLabel;
 
     @FXML
@@ -180,6 +188,15 @@ public class GUIView extends Application {
 
     @FXML
     private Group enemyAttack8;
+
+    @FXML
+    private Line line1;
+
+    @FXML
+    private Line line2;
+
+    @FXML
+    private Label updateLabel;
 
     /**
      * Getter for the player ships placement.
@@ -253,6 +270,11 @@ public class GUIView extends Application {
         confirmButton.setOnAction(event -> method.run());
     }
 
+    /**
+     * Setter for the method run when the attack button is pressed. 
+     * 
+     * @param method The method to be ran when the attack button is pressed
+     */
     public void setRound(Consumer<Integer> method){
         attackButton.setOnAction(event -> method.accept(round));
     }
@@ -264,6 +286,33 @@ public class GUIView extends Application {
      */
     public void setLabelText(String string){
         label.setText(string);
+    }
+
+    /**
+     * Method that ends the game and announces the winner to the player.
+     * 
+     * @param winner The name of the winner, "Enemy" or "Player"
+     */
+    public void setWinner(String winner) throws InterruptedException{
+        if(winner.equals("Player")){
+            instructionLabel.setText("All enemy ships sunk, You win!"); 
+
+        } else {
+            Paint errorColour = Paint.valueOf("#e95151"); 
+            instructionLabel.setTextFill(errorColour);
+            instructionLabel.setText("The enemy has sunk all your ships, You lose!"); 
+        }
+
+        attackButton.setDisable(true);
+        A0.setDisable(true);
+        A1.setDisable(true);
+        A2.setDisable(true);
+        B0.setDisable(true);
+        B1.setDisable(true);
+        B2.setDisable(true);
+        C0.setDisable(true);
+        C1.setDisable(true);
+        C2.setDisable(true);
     }
 
     /**
@@ -301,6 +350,7 @@ public class GUIView extends Application {
         verticalShip = true;
         currentShip.setOpacity(1);
         currentShip = submarine;
+        line1.setVisible(true);
     }
 
     /**
@@ -459,6 +509,7 @@ public class GUIView extends Application {
         confirmButton.setVisible(false);
         verticalButton.setVisible(false);
         horizontalButton.setVisible(false);
+        line2.setVisible(true);
 
         A0.setMouseTransparent(false);
         A1.setMouseTransparent(false);
@@ -493,6 +544,7 @@ public class GUIView extends Application {
         ToggleButton currentButton = (ToggleButton) event.getSource();
         currentButton.setSelected(true);
         attackButton.setVisible(true);
+        attackButton.setDisable(false);
         // sets current space selected as the current move
         currentMove = currentButton;
     }
@@ -509,6 +561,7 @@ public class GUIView extends Application {
         attackedSpace.setTranslateX(X*83);
         attackedSpace.setTranslateY(Y*83);
         attackedSpace.setVisible(true);
+        updateLabel.setText("The enemy has attacked " + move);
     }
 
     /**
@@ -544,6 +597,7 @@ public class GUIView extends Application {
                 instructionLabel.setText("A miss!");
         }
 
+        attackButton.setDisable(true);
         round++;
     }
 
