@@ -12,6 +12,7 @@ import battleships.game.Orientation;
 import battleships.game.Ship;
 import battleships.game.ShipGrid;
 import battleships.game.ShipType;
+import javafx.scene.control.ToggleButton;
 
 
 public class TestGUIGameController {
@@ -76,5 +77,38 @@ public class TestGUIGameController {
             }
         }
         
+    }
+
+    @Test
+    /*
+     * Test 3: Test a round played updates the model accordingly
+     */
+    void testRound() throws InvalidGridSizeException, InvalidShipPlacementException, InvalidGridSpaceException {
+        int[][] testPlayerShips = {{0,0,0}, {2,0,1}};
+        testView.setPlayerShips(testPlayerShips);
+
+        testController.playerGUISetup();
+
+        Ship destroyer = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, "A0");
+        Ship submarine = new Ship(ShipType.SUBMARINE, Orientation.VERTICAL, "C0");
+
+        ShipGrid grid = new ShipGrid(3);
+        grid.placeShip(destroyer);
+        grid.placeShip(submarine);
+
+        ToggleButton testMove = new ToggleButton();
+        testMove.setId("C1");
+        testView.setCurrentMove(testMove);
+
+        testController.GUIround(0);
+
+        grid.checkHit("C1");
+
+        for(int i = 0; i < 3; i++ ){
+            for(int j = 0; j < 0; j ++){
+                assertEquals(grid.getGrid()[i][j], testModel.getPlayerShipGrid().getGrid()[i][j]);
+            }
+        }
+
     }
 }

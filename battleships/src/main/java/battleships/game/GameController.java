@@ -158,6 +158,9 @@ public class GameController {
 
     }
 
+    /**
+     * Method to update the model with the ship setup on the GUI
+     */
     public void playerGUISetup(){
 
         view2.setCurrentShip();
@@ -190,7 +193,6 @@ public class GameController {
             char X = (char)(playerShips[0][0] + 'A');
             char Y = (char)(playerShips[0][1] + '0');
             String start = "" + X + Y + "";
-            System.out.println(start);
     
             switch(playerShips[0][2]){
                 case 1:
@@ -341,11 +343,7 @@ public class GameController {
         String winner = model.checkWinner();
 
         if(!"None".equals(winner)){
-            try {
-                view2.setWinner(winner);
-            } catch (InterruptedException e) {
-                e.printStackTrace();
-            }
+            view2.setWinner(winner);
         } else {
             String enemyMove = "";
             try {

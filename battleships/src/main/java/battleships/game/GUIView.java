@@ -208,12 +208,62 @@ public class GUIView extends Application {
     }
 
     /**
+     * Getter for the node on the GUI that represents the grid.
+     * 
+     * @return The node that represents the grid
+     */
+    public GridPane getGrid(){
+        return this.grid;
+    }
+
+    /**
+     * Getter for the instruction label. 
+     * 
+     * @return The text in the instruction label
+     */
+    public String getInstructionLabel(){
+        return instructionLabel.getText();
+    }
+
+    /**
+     * Getter for the text in the error label.
+     * 
+     * @return The text currently in the error label
+     */
+    public String getErrorLabel(){
+        return errorLabel.getText();
+    }
+
+    /**
      * Getter for the users current move.
      * 
      * @return The current move in terms of grid space, e.g. "A0"
      */
     public String getCurrentMove(){
         return currentMove.getId();
+    }
+
+    /**
+     * Setter for the users current move.
+     */
+    public void setCurrentMove(ToggleButton button){
+        currentMove = button;
+    }
+
+    /**
+     * Setter for vertical field.
+     */
+    public void setVertical(Boolean vertical){
+        this.verticalShip = vertical;
+    }
+
+    /**
+     * Getter for the verticality of the current ship.
+     * 
+     * @return True if the ship is vertical
+     */
+    public Boolean getVertical(){
+        return verticalShip;
     }
 
     /**
@@ -262,6 +312,15 @@ public class GUIView extends Application {
     }
 
     /**
+     * Getter for the label updated with the enemy move.
+     * 
+     * @return The text in the update label
+     */
+    public String getUpdateLabel(){
+        return updateLabel.getText();
+    }
+
+    /**
      * Setter for the method run when the OK button is pressed.
      * 
      * @param method The method to be ran when the OK button is pressed
@@ -293,7 +352,7 @@ public class GUIView extends Application {
      * 
      * @param winner The name of the winner, "Enemy" or "Player"
      */
-    public void setWinner(String winner) throws InterruptedException{
+    public void setWinner(String winner){
         if(winner.equals("Player")){
             instructionLabel.setText("All enemy ships sunk, You win!"); 
 
@@ -360,6 +419,7 @@ public class GUIView extends Application {
      */
     public void showShip(MouseEvent event){
         if(!label.getText().equals("All ships placed")){
+            System.out.println("hi");
             setCurrentShip();
             showCurrentShip(event);
         }
@@ -371,17 +431,21 @@ public class GUIView extends Application {
      * @param event The player clicking on the grid
      */
     public void showCurrentShip(MouseEvent event) {
+        System.out.println(event.getSource() + "/" + event.getTarget() + "/" + event.getEventType() + "/" + event.getX() + "/" + event.getY() + "/" +  event.getScreenX() + "/" + event.getScreenY() + "/" + event.getButton() + "/" + event.getClickCount() + "/" + event.isShiftDown() + "/" + event.isControlDown() + "/" + event.isAltDown() + "/" + event.isMetaDown() + "/" + event.isPrimaryButtonDown() + "/" + event.isMiddleButtonDown() + "/" + event.isSecondaryButtonDown() + "/" + event.isBackButtonDown() + "/" + event.isBackButtonDown() + "/" + event.isForwardButtonDown() + "/" + event.isSynthesized() + "/" + event.isPopupTrigger() + "/" + event.isStillSincePress() + "/" + event.getPickResult());
 
         // intitialise boundaries for all parts of the grid
         for(int i = 0; i < 3; i++){
             for(int j = 0; j < 3; j++){
                 gridCells[i][j] = grid.getCellBounds(i, j);
+                System.out.println(gridCells[i][j]);
             }
         }
 
         // hide error label and reset colour of ship to grey
         errorLabel.setVisible(false);
         currentShip.setFill(Paint.valueOf("969696"));
+        
+        System.out.println("x: " + event.getX() + "y: " + event.getY());
         
         for(int i = 0; i < gridCells.length; i++){
             for(int j = 0; j < gridCells.length; j++){
@@ -396,6 +460,7 @@ public class GUIView extends Application {
                         currentShip.setY(gridCells[i][j].getMinY());
                         // sets coordinates for the current ship and checks if a valid placement, if not ship colour is made red
                         if(currentShip == destroyer){
+                            System.out.println("hi");
                             playerShips[0][0] = i;
                             playerShips[0][1] = j;
                             playerShips[0][2] = 1;
