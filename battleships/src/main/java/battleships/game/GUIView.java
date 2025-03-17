@@ -1,11 +1,11 @@
 package battleships.game;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
 import javafx.application.Application;
-import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -18,13 +18,11 @@ import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Pane;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Polygon;
 import javafx.scene.shape.Rectangle;
-import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 /**
@@ -43,7 +41,10 @@ public class GUIView extends Application {
     private List<Group> enemyAttacks = new ArrayList<Group>();
     private ToggleButton currentMove;
     private int round = 0;
-
+    private List<GameModel> model = new ArrayList<GameModel>();
+    private static GameController controller;
+    private Stage activeStage;
+    private int windowNumber = -1;
 
     @FXML
     private Circle O1;
@@ -198,12 +199,24 @@ public class GUIView extends Application {
     @FXML
     private Label updateLabel;
 
+    public GameModel getModel(){
+        return model.get(Integer.parseInt((Thread.currentThread().getName())));
+    }
+
+    public void setModel(GameModel model){
+        this.model.set(Integer.parseInt((Thread.currentThread().getName())), model);
+    }
+
+    public int getRound(){
+        return round;
+    }
+
     /**
      * Getter for the player ships placement.
      * 
      * @return The integer grid, with the each row representing the X,Y and orientation of each ship, with 1 = vertical
      */
-    public int[][] getPlayerShips(){
+    public synchronized int[][] getPlayerShips(){
         return playerShips;
     }
 
@@ -212,7 +225,7 @@ public class GUIView extends Application {
      * 
      * @return The node that represents the grid
      */
-    public GridPane getGrid(){
+    public synchronized GridPane getGrid(){
         return this.grid;
     }
 
@@ -221,7 +234,7 @@ public class GUIView extends Application {
      * 
      * @return The text in the instruction label
      */
-    public String getInstructionLabel(){
+    public synchronized String getInstructionLabel(){
         return instructionLabel.getText();
     }
 
@@ -230,7 +243,7 @@ public class GUIView extends Application {
      * 
      * @return The text currently in the error label
      */
-    public String getErrorLabel(){
+    public synchronized String getErrorLabel(){
         return errorLabel.getText();
     }
 
@@ -239,21 +252,21 @@ public class GUIView extends Application {
      * 
      * @return The current move in terms of grid space, e.g. "A0"
      */
-    public String getCurrentMove(){
+    public synchronized String getCurrentMove(){
         return currentMove.getId();
     }
 
     /**
      * Setter for the users current move.
      */
-    public void setCurrentMove(ToggleButton button){
+    public synchronized void setCurrentMove(ToggleButton button){
         currentMove = button;
     }
 
     /**
      * Setter for vertical field.
      */
-    public void setVertical(Boolean vertical){
+    public synchronized void setVertical(Boolean vertical){
         this.verticalShip = vertical;
     }
 
@@ -262,7 +275,7 @@ public class GUIView extends Application {
      * 
      * @return True if the ship is vertical
      */
-    public Boolean getVertical(){
+    public synchronized Boolean getVertical(){
         return verticalShip;
     }
 
@@ -271,7 +284,7 @@ public class GUIView extends Application {
      * 
      * @return The current ship being placed, destroyer first then submarine
      */
-    public Rectangle getCurrentShip(){
+    public synchronized Rectangle getCurrentShip(){
         return currentShip;
     }
 
@@ -280,7 +293,7 @@ public class GUIView extends Application {
      * 
      * @return The rectangle representing the destroyer
      */
-    public Rectangle getDestroyer(){
+    public synchronized Rectangle getDestroyer(){
         return destroyer;
     }
 
@@ -289,7 +302,7 @@ public class GUIView extends Application {
      * 
      * @return The rectangle representing the submarine
      */
-    public Rectangle getSubmarine(){
+    public synchronized Rectangle getSubmarine(){
         return submarine;
     }
 
@@ -298,7 +311,7 @@ public class GUIView extends Application {
      * 
      * @param ships The grid with each ships information included, representing the X,Y and orientation of each ship, with 1 = vertical
      */
-    public void setPlayerShips(int[][] ships){
+    public synchronized void setPlayerShips(int[][] ships){
         playerShips = ships;
     }
 
@@ -307,7 +320,7 @@ public class GUIView extends Application {
      * 
      * @return The text in Label.
      */
-    public String getLabelText(){
+    public synchronized String getLabelText(){
         return label.getText();
     }
 
@@ -316,7 +329,7 @@ public class GUIView extends Application {
      * 
      * @return The text in the update label
      */
-    public String getUpdateLabel(){
+    public synchronized String getUpdateLabel(){
         return updateLabel.getText();
     }
 
@@ -325,7 +338,7 @@ public class GUIView extends Application {
      * 
      * @param method The method to be ran when the OK button is pressed
      */
-    public void setUpdatePlayerShips(Runnable method){
+    public synchronized void setUpdatePlayerShips(Runnable method){
         confirmButton.setOnAction(event -> method.run());
     }
 
@@ -334,8 +347,51 @@ public class GUIView extends Application {
      * 
      * @param method The method to be ran when the attack button is pressed
      */
-    public void setRound(Consumer<Integer> method){
-        attackButton.setOnAction(event -> method.accept(round));
+    public synchronized void setRound(Consumer<GameModel> method){
+        attackButton.setOnAction(event -> method.accept(model.get(Integer.parseInt((Thread.currentThread().getName())))));
+    }
+
+    /**
+     * Setter for the method run when the OK button is pressed.
+     * 
+     * @param method The method to be ran when the OK button is pressed
+     */
+    public void setUpdatePlayerShips(ActionEvent event){
+        
+        Thread thread = new Thread(controller, "0");
+        thread.start();
+
+        System.out.println(Thread.currentThread().getName());
+
+        setCurrentShip();
+
+        // if the current placement is invalid
+        if(currentShip.getFill().equals(Paint.valueOf("df8b8b"))){
+            changeErrorLabel(1);
+
+        // if the user has not chosen a place on the grid but has pressed OK
+        } else if ((playerShips[0][0] == 4 && currentShip == destroyer) || (playerShips[1][0] == 4 && currentShip == submarine)) {
+            changeErrorLabel(2);
+
+        // if the placement of the first ship is valid
+        } else if (currentShip == destroyer) {
+            setLabelText("Place ship 2");
+            changeShip();
+
+        // if the placement of the second ship is valid
+        } else {
+            setLabelText("All ships placed");
+            changeShip();
+            startGame();
+
+            Ship playerDestroyer;
+            Ship playerSubmarine;
+            char X = (char)(playerShips[0][0] + 'A');
+            char Y = (char)(playerShips[0][1] + '0');
+            String start = "" + X + Y + "";
+
+        }
+
     }
 
     /**
@@ -343,16 +399,26 @@ public class GUIView extends Application {
      * 
      * @param string The text to change the Label to show
      */
-    public void setLabelText(String string){
+    public synchronized void setLabelText(String string){
         label.setText(string);
     }
+
+    public synchronized void setCurrentWindow(){
+        activeStage = (Stage) confirmButton.getScene().getWindow();
+        controller.setGUIView(this);
+        if(Integer.parseInt(activeStage.getTitle()) < model.size()-1){
+            GameModel currentModel = model.get(Integer.parseInt(activeStage.getTitle()));
+            round = currentModel.getPlayerPegGrid().getPegNumber();
+        }
+    }
+
 
     /**
      * Method that ends the game and announces the winner to the player.
      * 
      * @param winner The name of the winner, "Enemy" or "Player"
      */
-    public void setWinner(String winner){
+    public synchronized void setWinner(String winner){
         if(winner.equals("Player")){
             instructionLabel.setText("All enemy ships sunk, You win!"); 
 
@@ -379,7 +445,7 @@ public class GUIView extends Application {
      * 
      * @param error The error to display; 1 = out of bounds, 2 = overlapping ships, 3 = ship placement not chosen
      */
-    public void changeErrorLabel(int error){
+    public synchronized void changeErrorLabel(int error){
 
         switch(error){
             case 1:
@@ -403,7 +469,7 @@ public class GUIView extends Application {
     /**
      * Method to change currentShip being placed from the first ship, destroyer, to the second, submarine.
      */
-    public void changeShip(){
+    public synchronized void changeShip(){
         horizontalButton.setSelected(false);
         verticalButton.setSelected(true);
         verticalShip = true;
@@ -417,9 +483,8 @@ public class GUIView extends Application {
      * 
      * @param event The player clicking on the grid
      */
-    public void showShip(MouseEvent event){
+    public synchronized void showShip(MouseEvent event){
         if(!label.getText().equals("All ships placed")){
-            System.out.println("hi");
             setCurrentShip();
             showCurrentShip(event);
         }
@@ -430,22 +495,18 @@ public class GUIView extends Application {
      * 
      * @param event The player clicking on the grid
      */
-    public void showCurrentShip(MouseEvent event) {
-        System.out.println(event.getSource() + "/" + event.getTarget() + "/" + event.getEventType() + "/" + event.getX() + "/" + event.getY() + "/" +  event.getScreenX() + "/" + event.getScreenY() + "/" + event.getButton() + "/" + event.getClickCount() + "/" + event.isShiftDown() + "/" + event.isControlDown() + "/" + event.isAltDown() + "/" + event.isMetaDown() + "/" + event.isPrimaryButtonDown() + "/" + event.isMiddleButtonDown() + "/" + event.isSecondaryButtonDown() + "/" + event.isBackButtonDown() + "/" + event.isBackButtonDown() + "/" + event.isForwardButtonDown() + "/" + event.isSynthesized() + "/" + event.isPopupTrigger() + "/" + event.isStillSincePress() + "/" + event.getPickResult());
+    public synchronized void showCurrentShip(MouseEvent event) {
 
         // intitialise boundaries for all parts of the grid
         for(int i = 0; i < 3; i++){
             for(int j = 0; j < 3; j++){
                 gridCells[i][j] = grid.getCellBounds(i, j);
-                System.out.println(gridCells[i][j]);
             }
         }
 
         // hide error label and reset colour of ship to grey
         errorLabel.setVisible(false);
         currentShip.setFill(Paint.valueOf("969696"));
-        
-        System.out.println("x: " + event.getX() + "y: " + event.getY());
         
         for(int i = 0; i < gridCells.length; i++){
             for(int j = 0; j < gridCells.length; j++){
@@ -460,7 +521,6 @@ public class GUIView extends Application {
                         currentShip.setY(gridCells[i][j].getMinY());
                         // sets coordinates for the current ship and checks if a valid placement, if not ship colour is made red
                         if(currentShip == destroyer){
-                            System.out.println("hi");
                             playerShips[0][0] = i;
                             playerShips[0][1] = j;
                             playerShips[0][2] = 1;
@@ -513,7 +573,7 @@ public class GUIView extends Application {
      * 
      * @return True if the new ship overlaps with the already placed ship
      */
-    public Boolean checkOverlap(){
+    public synchronized Boolean checkOverlap(){
         if(verticalShip){
             // if first ship vertical
             if(playerShips[0][2] == 1){
@@ -535,7 +595,7 @@ public class GUIView extends Application {
      * 
      * @param event Vertical button is toggled
      */
-    public void vertical(ActionEvent event) {
+    public synchronized void vertical(ActionEvent event) {
         setCurrentShip();
         currentShip.setVisible(false);
         verticalShip = true;
@@ -548,7 +608,7 @@ public class GUIView extends Application {
      * 
      * @param event Horizontal button is toggled
      */
-    public void horizontal(ActionEvent event) {
+    public synchronized void horizontal(ActionEvent event) {
         setCurrentShip();
         currentShip.setVisible(false);
         verticalShip = false;
@@ -559,7 +619,7 @@ public class GUIView extends Application {
     /**
      * Method to set the currentShip to what ship is being placed.
      */
-    public void setCurrentShip(){
+    public synchronized void setCurrentShip(){
         if(label.getText().equals("Place ship 1")){
             currentShip = destroyer;
         } else {
@@ -570,7 +630,8 @@ public class GUIView extends Application {
     /**
      * Method to hide all UI associated with the player placing ships during setup.
      */
-    public void startGame(){
+    public synchronized void startGame(){
+
         confirmButton.setVisible(false);
         verticalButton.setVisible(false);
         horizontalButton.setVisible(false);
@@ -593,7 +654,7 @@ public class GUIView extends Application {
      * 
      * @param event A space on the grid is toggled
      */
-    public void showCurrentPeg(ActionEvent event) {
+    public synchronized void showCurrentPeg(ActionEvent event) {
 
         // unselect all other spaces
         A0.setSelected(false);
@@ -619,7 +680,7 @@ public class GUIView extends Application {
      * 
      * @param move The space on the grid the enemy has attacked
      */
-    public void setEnemyMove(String move){
+    public synchronized void setEnemyMove(String move){
         Group attackedSpace = enemyAttacks.get(round);
         int X = move.charAt(0) - 'A';
         int Y = move.charAt(1) - '0';
@@ -634,11 +695,12 @@ public class GUIView extends Application {
      * 
      * @param result The result of the current move, this is a hit or miss on the enemy ship
      */
-    public void setCurrentResult(PegType result){
+    public synchronized void setCurrentResult(PegType result){
         int X;
         int Y;
         currentMove.setMouseTransparent(true);
         currentMove.setDisable(true);
+        System.out.println(result);
 
         switch(result){
             case HIT:
@@ -663,21 +725,15 @@ public class GUIView extends Application {
         }
 
         attackButton.setDisable(true);
-        round++;
     }
 
     @Override
-    public void start(Stage primaryStage){
-        try {
-            Parent root = FXMLLoader.load(getClass().getResource("GUI.fxml"));
-            Scene scene = new Scene(root, 1000, 567);
-            primaryStage.setScene(scene);
-            primaryStage.setTitle("Battleships");
-            primaryStage.show();
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+    public void start(Stage stage) throws IOException {
+        Parent root = FXMLLoader.load(getClass().getResource("primary.fxml"));
+        scene = new Scene(root, 640, 480);
+        stage.setScene(scene);
+        stage.show();
+        stages.add(stage);
     }
 
     /*
@@ -691,7 +747,7 @@ public class GUIView extends Application {
      * Method that runs when the view is launched.
      */
     @FXML
-    void initialize() {
+    void initialize() {   
         instance = this;
         hitPegs.add(X1);
         hitPegs.add(X2);
@@ -722,6 +778,8 @@ public class GUIView extends Application {
         enemyAttacks.add(enemyAttack6);
         enemyAttacks.add(enemyAttack7);
         enemyAttacks.add(enemyAttack8);
+
+
     }
   
     /**
@@ -741,8 +799,132 @@ public class GUIView extends Application {
         while (instance == null) {// empty body
         }
       }
+
+      instance.newController();
   
       return instance;
+    }
+
+    public void newController(){
+        controller = new GameController();
+    }
+
+    private static Scene scene;
+    private List<Stage> stages = new ArrayList<Stage>();
+
+    @FXML
+    private void updateModel() throws InvalidGridSizeException{
+
+        if(controller == null){
+            controller = (GameController) activeStage.getUserData();
+        }
+
+        System.out.println(controller);
+
+        if(controller.getGUIView() == null){
+            controller.setGUIView(this);
+        }
+
+        setCurrentShip();
+
+        // if the current placement is invalid
+        if(currentShip.getFill().equals(Paint.valueOf("df8b8b"))){
+            changeErrorLabel(1);
+
+        // if the user has not chosen a place on the grid but has pressed OK
+        } else if ((playerShips[0][0] == 4 && currentShip == destroyer) || (playerShips[1][0] == 4 && currentShip == submarine)) {
+            changeErrorLabel(2);
+
+        // if the placement of the first ship is valid
+        } else if (currentShip == destroyer) {
+            setLabelText("Place ship 2");
+            changeShip();
+
+        // if the placement of the second ship is valid
+        } else {
+            while (Integer.parseInt(activeStage.getTitle())+1 > controller.getModelNumber()){
+                GameModel newModel = new GameModel(3);
+                this.model.add(newModel);
+                controller.addModel(newModel);
+                System.out.println("Number of models: " + controller.getModelNumber());
+            }
+
+            setLabelText("All ships placed");
+            changeShip();
+            startGame();
+
+            Ship playerDestroyer;
+            Ship playerSubmarine;
+            char X = (char)(playerShips[0][0] + 'A');
+            char Y = (char)(playerShips[0][1] + '0');
+            String start = "" + X + Y + "";
+                
+            System.out.println(activeStage.getTitle());
+            Thread thread = new Thread(controller, activeStage.getTitle());
+            thread.start();
+
+        }
+    }
+
+
+    @FXML
+    public void attackRound(ActionEvent event){
+        controller.setGUIView(this);
+
+        Thread thread = new Thread(controller, activeStage.getTitle());
+        thread.start();
+
+        System.out.println(controller);
+
+        while(thread.isAlive()){}
+
+        if(moveResult){
+            setCurrentResult(PegType.HIT);
+        } else {
+            setCurrentResult(PegType.MISS);
+        }
+
+        setEnemyMove(enemyMove);
+        System.out.println(enemyMove);
+        round++;
+        if(!winner.equals("None")){
+            setWinner(winner);
+        }
+    }
+
+    private boolean moveResult = false;
+    private String enemyMove = "";
+    private String winner = "None";
+
+    public void setMoveResult(Boolean result){
+        moveResult = result;
+    }
+
+    public void setEnemyMoveResult(String move) {
+        enemyMove = move;
+    }
+
+    public void setNewWinner(String winner) {
+        this.winner = winner;
+    }
+
+    @FXML
+    private void switchToSecondary() throws IOException, InvalidGridSizeException {
+        windowNumber++;
+
+        Parent root;
+        try {  
+            root = FXMLLoader.load(getClass().getResource("GUI.fxml"));
+            Stage stage = new Stage();
+            stage.setTitle(String.valueOf(windowNumber));
+            stage.setUserData(controller);
+            stage.setScene(new Scene(root, 1000, 567));
+            stage.show();
+            stages.add(stage);
+        }
+        catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
 }

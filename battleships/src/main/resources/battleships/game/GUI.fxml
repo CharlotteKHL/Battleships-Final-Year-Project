@@ -17,7 +17,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<Pane fx:id="backgroundPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="567.0" prefWidth="1000.0" style="-fx-background-color: #f1f1f1;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="battleships.game.GUIView">
+<Pane fx:id="backgroundPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#setCurrentWindow" prefHeight="567.0" prefWidth="1000.0" style="-fx-background-color: #f1f1f1;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="battleships.game.GUIView">
    <children>
       <Pane layoutX="47.0" layoutY="27.0" prefHeight="523.0" prefWidth="402.0" style="-fx-background-color: #e5e5e5;" />
       <Pane layoutX="43.0" layoutY="11.0" prefHeight="530.0" prefWidth="395.0" style="-fx-background-color: f9f5d7;">
@@ -73,7 +73,7 @@
             </GridPane>
          </children>
       </Pane>
-      <Button fx:id="confirmButton" layoutX="226.0" layoutY="474.0" mnemonicParsing="false" text="OK" />
+      <Button fx:id="confirmButton" layoutX="226.0" layoutY="474.0" mnemonicParsing="false" onAction="#updateModel" text="OK" />
       <Rectangle fx:id="submarine" arcHeight="5.0" arcWidth="5.0" fill="#969696" height="210.0" layoutX="302.0" layoutY="97.0" mouseTransparent="true" opacity="0.5" stroke="BLACK" strokeType="INSIDE" visible="false" width="52.0" />
       <Rectangle fx:id="destroyer" arcHeight="5.0" arcWidth="5.0" fill="#969696" height="143.0" layoutX="300.0" layoutY="94.0" mouseTransparent="true" opacity="0.5" stroke="BLACK" strokeType="INSIDE" visible="false" width="52.0" />
       <ButtonBar layoutX="126.0" layoutY="434.0" prefHeight="40.0" prefWidth="200.0">
@@ -92,14 +92,14 @@
                   <Circle fx:id="O81111" fill="#8f8f8f" layoutX="34.0" layoutY="34.0" radius="20.0" stroke="#777777" strokeType="INSIDE" strokeWidth="10.0" />
                   <Pane layoutX="53.0" layoutY="334.0" prefHeight="40.0" prefWidth="351.0" style="-fx-background-color: #87cd57; -fx-border-color: #000000;">
                      <children>
-                        <Label fx:id="instructionLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="-1.0" layoutY="14.0" prefHeight="14.0" prefWidth="351.0" text="Choose the space to attack the enemy" textFill="WHITE">
+                        <Label fx:id="instructionLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="-1.0" layoutY="14.0" prefHeight="14.0" prefWidth="351.0" text="Choose the space to attack the enemy" textFill="WHITE" visible="false">
                            <font>
                               <Font name="Lucida Console" size="12.0" />
                            </font>
                         </Label>
                      </children>
                   </Pane>
-                  <Button fx:id="attackButton" disable="true" layoutX="185.0" layoutY="391.0" mnemonicParsing="false" text="Attack">
+                  <Button fx:id="attackButton" disable="true" layoutX="185.0" layoutY="391.0" mnemonicParsing="false" onAction="#attackRound" text="Attack">
                      <font>
                         <Font size="19.0" />
                      </font>

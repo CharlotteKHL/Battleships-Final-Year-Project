@@ -6,6 +6,7 @@ package battleships.game;
 public class PegGrid {
 
     private int size;
+    private int pegs;
     private PegType[][] grid;
     private final String INVALIDGRIDSIZEEXCEPTION = "Invalid grid size, must be between 3 and 10";
     private final String OFFGRIDEXCEPTION = "This grid space is off the grid";
@@ -49,6 +50,10 @@ public class PegGrid {
         }
     }
 
+    public int getPegNumber(){
+        return pegs;
+    }
+
     /**
      * Getter for the size of the PegGrid.
      *
@@ -88,6 +93,7 @@ public class PegGrid {
 
         int row = gridSpace.charAt(1) - '0';
         int column = gridSpace.charAt(0) - 'A';
+        pegs++;
 
         grid[row][column] = peg;
     }

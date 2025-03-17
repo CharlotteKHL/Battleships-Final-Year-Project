@@ -9,10 +9,21 @@ public class Main {
      * Main.
      */
     public static void main(String[] args) throws InvalidGridSizeException {
-        // create a new controller and runs the game
-        GameModel model = new GameModel(3);
-        GUIView view = GUIView.getInstance();
-        GameController game = new GameController(view,model);
-        game.game();
+        GUIView.getInstance();
+        //GameController controller = new GameController();
+        //Thread thread = new Thread(controller);
+        //thread.start();
+        /*
+        ThreadController obj = new ThreadController();
+        Thread thread = new Thread(obj);
+        Thread thread2 = new Thread(obj);
+        Thread thread3 = new Thread(obj);
+        System.out.println("Threads start");
+        thread.start();
+        thread2.start();
+        thread3.start(); 
+        */
     }
+
+
 }

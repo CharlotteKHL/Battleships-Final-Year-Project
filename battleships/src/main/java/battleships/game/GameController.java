@@ -1,7 +1,10 @@
 package battleships.game;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
+import javafx.application.Application;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
 
@@ -9,7 +12,7 @@ import javafx.scene.shape.Rectangle;
  * Controller class to handle logic of the game and changes made to the view and
  * model due to the user.
  */
-public class GameController {
+public class GameController implements Runnable {
 
     private int round = 0;
     private AsciiGameView view;
@@ -17,22 +20,26 @@ public class GameController {
     private GameModel model;
     private String ILLEGALMOVEEXCEPTION = "You have already attacked this grid space, pick another";
     private Boolean GUIView = true;
+    private Boolean concurrentThreads = true;
+    private List<GameModel> models = new ArrayList<GameModel>();
 
     /**
      * Default constructor.
      */
     public GameController() {
-        try {
-            model = new GameModel(3);
-        } catch (InvalidGridSizeException e) {
-        }
-        
-        if(GUIView){
-            view2 = new GUIView();
-            view2.setUpdatePlayerShips(this::playerGUISetup);
-            view2.setRound(this::GUIround);
-        } else {
-            view = new AsciiGameView();
+        if(!concurrentThreads){
+            try {
+                model = new GameModel(3);
+            } catch (InvalidGridSizeException e) {
+            }
+            
+            if(GUIView){
+                view2 = new GUIView();
+                view2.setUpdatePlayerShips(this::playerGUISetup);
+                view2.setRound(this::GUIround);
+            } else {
+                view = new AsciiGameView();
+            }
         }
     }
 
@@ -59,11 +66,22 @@ public class GameController {
         GUIView = GUI;
     }
 
+    public void setGUIView(GUIView view){
+        view2 = view;
+    }
+
     /**
      * Getter for view associated with GameController.
      */
     public AsciiGameView getView() {
         return view;
+    }
+
+        /**
+     * Getter for view associated with GameController.
+     */
+    public GUIView getGUIView() {
+        return view2;
     }
 
     /**
@@ -223,6 +241,7 @@ public class GameController {
             }
         }
     }
+
 
     /**
      * Method to simulate a round of the game.
@@ -401,8 +420,9 @@ public class GameController {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Welcome to battleships!");
         System.out.println();
-        setup();
+        
         if(!GUIView){
+            setup();
             playerSetup(scanner);
             System.out.println("<< Game Start >>");
             System.out.println();
@@ -424,9 +444,182 @@ public class GameController {
             System.out.println();
             System.out.println("<< Game End >>");
             scanner.close();
-        } 
-      
+        }
 
+    }
+
+    public synchronized void game(GameModel model, GUIView view){
+        setup(model, view);
+        System.out.println("Welcome to battleships!");
+        System.out.println();
+    }
+
+    /**
+     * Method to initialise enemy grid, the Model and the View.
+     */
+    public synchronized void setup(GameModel model, GUIView view2) {
+
+        view2.setUpdatePlayerShips(this::playerGUISetup);
+        view2.setRound(this::GUIround);
+
+        Ship enemyDestroyer = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "C0");
+        Ship enemySubmarine = new Ship(ShipType.SUBMARINE, Orientation.HORIZONTAL, "A2");
+
+        try {
+            model.updateEnemyShipGrid(enemyDestroyer);
+            model.updateEnemyShipGrid(enemySubmarine);
+        } catch (InvalidShipPlacementException | InvalidGridSpaceException e) {
+        }
+
+    }
+
+    /**
+     * Method to update the model with the ship setup on the GUI
+     */
+    public synchronized void playerGUISetup(GameModel model){
+
+        Rectangle currentShip = view2.getCurrentShip();
+        int[][] playerShips = view2.getPlayerShips();
+        Ship playerDestroyer;
+        Ship playerSubmarine;
+        char X = (char)(playerShips[0][0] + 'A');
+        char Y = (char)(playerShips[0][1] + '0');
+        String start = "" + X + Y + "";
+
+        switch(playerShips[0][2]){
+            case 1:
+                playerDestroyer = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, start);
+                break;
+            default:
+                playerDestroyer = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, start);
+        }
+
+        X = (char)(playerShips[1][0] + 'A');
+        Y = (char)(playerShips[1][1] + '0');
+        start = "" + X + Y;
+
+        switch(playerShips[1][2]){
+            case 1:
+                playerSubmarine = new Ship(ShipType.SUBMARINE, Orientation.VERTICAL, start);
+                break;
+            default:
+                playerSubmarine = new Ship(ShipType.SUBMARINE, Orientation.HORIZONTAL, start);
+        }
+
+        try {
+            model.updatePlayerShipGrid(playerDestroyer);
+            model.updatePlayerShipGrid(playerSubmarine);
+        } catch (InvalidShipPlacementException | InvalidGridSpaceException e){
+            e.printStackTrace();
+        }
+
+        Ship enemyDestroyer = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "C0");
+        Ship enemySubmarine = new Ship(ShipType.SUBMARINE, Orientation.HORIZONTAL, "A2");
+
+        try {
+            model.updateEnemyShipGrid(enemyDestroyer);
+            model.updateEnemyShipGrid(enemySubmarine);
+        } catch (InvalidShipPlacementException | InvalidGridSpaceException e) {
+        }
+    
+    }
+
+    /**
+     * A round simulated for a GUIView. 
+     * 
+     * @param roundNumber The number of the round, starting from 0
+     */
+    public synchronized void GUIround(GameModel model){
+
+        boolean moveResult = false;
+        String move = view2.getCurrentMove();
+        try {
+            moveResult = model.updatePlayerPegGrid(view2.getCurrentMove());
+            view2.setMoveResult(moveResult);
+
+        } catch (InvalidGridSpaceException e) {
+            System.out.println("Please make sure your move is on the grid");
+        }
+
+        String winner = model.checkWinner();
+        int roundNumber = view2.getRound();
+
+        if(!"None".equals(winner)){
+            view2.setNewWinner(winner);
+        } else {
+            String enemyMove = "";
+            try {
+                // currently enemy moves are hard coded to the round, attacking row by row
+                switch (roundNumber) {
+                    case 1:
+                        model.updateEnemyPegGrid("B0");
+                        enemyMove = "B0";
+                        break;
+                    case 2:
+                        model.updateEnemyPegGrid("C0");
+                        enemyMove = "C0";
+                        break;
+                    case 3:
+                        model.updateEnemyPegGrid("A1");
+                        enemyMove = "A1";
+                        break;
+                    case 4:
+                        model.updateEnemyPegGrid("B1");
+                        enemyMove = "B1";
+                        break;
+                    case 5:
+                        model.updateEnemyPegGrid("C1");
+                        enemyMove = "C1";
+                        break;
+                    case 6:
+                        model.updateEnemyPegGrid("A2");
+                        enemyMove = "A2";
+                        break;
+                    case 7:
+                        model.updateEnemyPegGrid("B2");
+                        enemyMove = "B2";
+                        break;
+                    case 8:
+                        model.updateEnemyPegGrid("C2");
+                        enemyMove = "C2";
+                        break;
+                    default:
+                        model.updateEnemyPegGrid("A0");
+                        enemyMove = "A0";
+                        break;
+                }
+                view2.setEnemyMoveResult(enemyMove);
+            } catch (InvalidGridSpaceException e) {
+            }
+
+        }
+
+    }
+
+    @Override
+    public void run() {
+        System.out.println("hi");
+
+        int number = Integer.valueOf(Thread.currentThread().getName());
+        GameModel model = models.get(number);
+
+        if(model.getPlayerShipGrid().getShipNumber() == 0){ //if havent placed ship
+            playerGUISetup(model);
+        } else {
+            GUIround(model);
+        }
+    }
+
+    public synchronized void addModel(GameModel model){
+        models.addLast(model);
+    }
+
+    public int getModelNumber(){
+        return models.size();
+    }
+
+    public List<GameModel> getModels(){
+        return models;
     }
 
 }
