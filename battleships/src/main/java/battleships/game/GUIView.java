@@ -45,168 +45,15 @@ public class GUIView extends Application {
     private static GameController controller;
     private Stage activeStage;
     private int windowNumber = -1;
+    private boolean moveResult = false;
+    private String enemyMove = "";
+    private String winner = "None";
 
-    @FXML
-    private Circle O1;
-
-    @FXML
-    private Circle O2;
-
-    @FXML
-    private Circle O3;
-
-    @FXML
-    private Circle O4;
-
-    @FXML
-    private Circle O5;
-
-    @FXML
-    private Circle O6;
-
-    @FXML
-    private Circle O7;
-
-    @FXML
-    private Circle O8;
-
-    @FXML
-    private Circle O9;
-
-    @FXML
-    private Polygon X1;
-
-    @FXML
-    private Polygon X2;
-
-    @FXML
-    private Polygon X3;
-
-    @FXML
-    private Polygon X4;
-
-    @FXML
-    private Polygon X5;
-
-    @FXML
-    private Polygon X6;
-
-    @FXML
-    private Polygon X7;
-
-    @FXML
-    private Polygon X8;
-
-    @FXML
-    private Polygon X9;
-
-    @FXML
-    private Button attackButton;
-
-    @FXML
-    private Button confirmButton;
-
-    @FXML
-    private Rectangle destroyer;
-
-    @FXML
-    private Label errorLabel;
-
-    @FXML
-    private GridPane grid;
-
-    @FXML
-    private ToggleButton horizontalButton;
-
-    @FXML
-    private Label label;
-
-    @FXML
-    private Label placeLabel1;
-
-    @FXML
-    private Label placeLabel2;
-
-    @FXML
-    private Label instructionLabel;
-
-    @FXML
-    private Rectangle submarine;
-
-    @FXML
-    private ToggleButton verticalButton;
-
-    @FXML
-    private ToggleButton A0;
-
-    @FXML
-    private ToggleButton A1;
-
-    @FXML
-    private ToggleButton A2;
-
-    @FXML
-    private ToggleButton B0;
-
-    @FXML
-    private ToggleButton B1;
-
-    @FXML
-    private ToggleButton B2;
-
-    @FXML
-    private ToggleButton C0;
-
-    @FXML
-    private ToggleButton C1;
-
-    @FXML
-    private ToggleButton C2;
-
-    @FXML
-    private Group enemyAttack;
-
-    @FXML
-    private Group enemyAttack1;
-
-    @FXML
-    private Group enemyAttack2;
-
-    @FXML
-    private Group enemyAttack3;
-
-    @FXML
-    private Group enemyAttack4;
-
-    @FXML
-    private Group enemyAttack5;
-
-    @FXML
-    private Group enemyAttack6;
-
-    @FXML
-    private Group enemyAttack7;
-
-    @FXML
-    private Group enemyAttack8;
-
-    @FXML
-    private Line line1;
-
-    @FXML
-    private Line line2;
-
-    @FXML
-    private Label updateLabel;
-
-    public GameModel getModel(){
-        return model.get(Integer.parseInt((Thread.currentThread().getName())));
-    }
-
-    public void setModel(GameModel model){
-        this.model.set(Integer.parseInt((Thread.currentThread().getName())), model);
-    }
-
+    /**
+     * Getter for the current round number.
+     * 
+     * @return the round number starting at 0
+     */
     public int getRound(){
         return round;
     }
@@ -892,10 +739,6 @@ public class GUIView extends Application {
         }
     }
 
-    private boolean moveResult = false;
-    private String enemyMove = "";
-    private String winner = "None";
-
     public void setMoveResult(Boolean result){
         moveResult = result;
     }
@@ -926,5 +769,108 @@ public class GUIView extends Application {
             e.printStackTrace();
         }
     }
+
+    @FXML
+    private Circle O1;
+    @FXML
+    private Circle O2;
+    @FXML
+    private Circle O3;
+    @FXML
+    private Circle O4;
+    @FXML
+    private Circle O5;
+    @FXML
+    private Circle O6;
+    @FXML
+    private Circle O7;
+    @FXML
+    private Circle O8;
+    @FXML
+    private Circle O9;
+    @FXML
+    private Polygon X1;
+    @FXML
+    private Polygon X2;
+    @FXML
+    private Polygon X3;
+    @FXML
+    private Polygon X4;
+    @FXML
+    private Polygon X5;
+    @FXML
+    private Polygon X6;
+    @FXML
+    private Polygon X7;
+    @FXML
+    private Polygon X8;
+    @FXML
+    private Polygon X9;
+    @FXML
+    private Button attackButton;
+    @FXML
+    private Button confirmButton;
+    @FXML
+    private Rectangle destroyer;
+    @FXML
+    private Label errorLabel;
+    @FXML
+    private GridPane grid;
+    @FXML
+    private ToggleButton horizontalButton;
+    @FXML
+    private Label label;
+    @FXML
+    private Label placeLabel1;
+    @FXML
+    private Label placeLabel2;
+    @FXML
+    private Label instructionLabel;
+    @FXML
+    private Rectangle submarine;
+    @FXML
+    private ToggleButton verticalButton;
+    @FXML
+    private ToggleButton A0;
+    @FXML
+    private ToggleButton A1;
+    @FXML
+    private ToggleButton A2;
+    @FXML
+    private ToggleButton B0;
+    @FXML
+    private ToggleButton B1;
+    @FXML
+    private ToggleButton B2;
+    @FXML
+    private ToggleButton C0;
+    @FXML
+    private ToggleButton C1;
+    @FXML
+    private ToggleButton C2;
+    @FXML
+    private Group enemyAttack;
+    @FXML
+    private Group enemyAttack1;
+    @FXML
+    private Group enemyAttack2;
+    @FXML
+    private Group enemyAttack3;
+    @FXML
+    private Group enemyAttack4;
+    @FXML
+    private Group enemyAttack5;
+    @FXML
+    private Group enemyAttack6;
+    @FXML
+    private Group enemyAttack7;
+    @FXML
+    private Group enemyAttack8;
+    @FXML
+    private Line line1;
+    @FXML
+    private Line line2;
+    @FXML
+    private Label updateLabel;
 
 }

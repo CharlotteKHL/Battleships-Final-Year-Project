@@ -592,6 +592,11 @@ public class GameController implements Runnable {
             } catch (InvalidGridSpaceException e) {
             }
 
+            winner = model.checkWinner();
+            if("Enemy".equals(winner)){
+                view2.setNewWinner(winner);
+            }
+
         }
 
     }
