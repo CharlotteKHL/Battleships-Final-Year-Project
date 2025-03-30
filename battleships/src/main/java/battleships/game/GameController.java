@@ -2,6 +2,7 @@ package battleships.game;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.Scanner;
 
 import javafx.scene.paint.Paint;
@@ -21,6 +22,19 @@ public class GameController implements Runnable {
     private Boolean GUIView = true;
     private Boolean concurrentThreads = true;
     private List<GameModel> models = new ArrayList<GameModel>();
+    private final String[][] enemyShips = {
+        {"B0","A0"}, {"B1","A0"}, {"C0","A0"}, {"C1","A0"}, // vertical submarine + vertical destroyer
+        {"A0","B0"}, {"A1","B0"}, {"C0","B0"}, {"C1","B0"},
+        {"A0","C0"}, {"A1","C0"}, {"B0","C0"}, {"B1","C0"},
+        {"A1","A0"}, {"A2","A0"}, {"B1","A0"}, {"B2","A0"}, // horizontal submarine + horizontal destroyer
+        {"A0","A1"}, {"B0","A1"}, {"A2","A1"}, {"B2","A1"},
+        {"A0","A2"}, {"A1","A2"}, {"B0","A2"}, {"B1","A2"},
+
+        {"B0","A0"}, {"B1","A0"}, {"B2","A0"},              // vertical submarine + horizontal destroyer
+        {"A0","C0"}, {"A1","C0"}, {"A2","C0"}, 
+        {"A1","A0"}, {"B1","A0"}, {"C1","A0"},              // horizontal submarine + vertical destroyer
+        {"A0","A2"}, {"B0","A2"}, {"C0","A2"}
+    };
 
     /**
      * Default constructor.
@@ -513,14 +527,48 @@ public class GameController implements Runnable {
         } catch (InvalidShipPlacementException | InvalidGridSpaceException e){
         }
 
-        Ship enemyDestroyer = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, "C0");
-        Ship enemySubmarine = new Ship(ShipType.SUBMARINE, Orientation.HORIZONTAL, "A2");
+        Random number = new Random();
+        Ship enemySubmarine;
+        Ship enemyDestroyer;
+
+        long startTime = System.currentTimeMillis();
+        int randomStart = number.nextInt(36);   // chooses random combination of starting places for enemy ships out of all possible combinations
+        String[] enemyStarts = enemyShips[randomStart];
+
+        if(randomStart <= 11){              // vertical destroyer and submarine
+            
+            enemyDestroyer = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, enemyStarts[0]);
+            enemySubmarine = new Ship(ShipType.SUBMARINE, Orientation.VERTICAL, enemyStarts[1]);
+
+        } else if (randomStart <= 23) {     // horizontal destroyer and submarine
+            
+            enemyDestroyer = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, enemyStarts[0]);
+            enemySubmarine = new Ship(ShipType.SUBMARINE, Orientation.HORIZONTAL, enemyStarts[1]);
+
+        } else if (randomStart <= 29){      // horizontal destroyer and vertical submarine
+            
+            enemyDestroyer = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, enemyStarts[0]);
+            enemySubmarine = new Ship(ShipType.SUBMARINE, Orientation.VERTICAL, enemyStarts[1]);
+            
+        } else {                            // vertical destroyer and horizontal submarine
+            
+            enemyDestroyer = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, enemyStarts[0]);
+            enemySubmarine = new Ship(ShipType.SUBMARINE, Orientation.HORIZONTAL, enemyStarts[1]);
+
+        }
+
+        System.out.println("Destroyer: " + enemyStarts[0]);
+        System.out.println("Submarine: " + enemyStarts[1]);
 
         try {
             model.updateEnemyShipGrid(enemyDestroyer);
             model.updateEnemyShipGrid(enemySubmarine);
         } catch (InvalidShipPlacementException | InvalidGridSpaceException e) {
+            e.printStackTrace();
         }
+
+        long endTime = System.currentTimeMillis();
+        System.out.println("Time: " + (endTime-startTime));
     
     }
 
