@@ -23,6 +23,7 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Line;
 import javafx.scene.shape.Polygon;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 /**
@@ -56,6 +57,10 @@ public class GUIView extends Application {
     * /////////////////////////////////////////////////////////////////////////////////////////////////////////////
     */
 
+    @FXML
+    private Text win;
+    @FXML
+    private Text loss;
     @FXML
     private Circle O1;
     @FXML
@@ -360,6 +365,16 @@ public class GUIView extends Application {
             showCurrentShip(event);
         }
     }
+
+    /**
+     * Event handler to update the players scores when the primary window is hovered over by the mouse.
+     * 
+     * @param event The mouse hovering over the primary "Game" window
+     */
+    public void updateScore(MouseEvent event) {
+        win.setText(String.valueOf(controller.getWins()));
+        loss.setText(String.valueOf(controller.getLosses()));
+    }
     
     /**
      * Event handler for player pressing the OK button to place a ship. Creates a thread to update corrosponding models once both ships are placed correctly.
@@ -381,14 +396,14 @@ public class GUIView extends Application {
 
         setCurrentShip();
 
-        // if the current placement is invalid
-        if(currentShip.getFill().equals(Paint.valueOf("df8b8b"))){
-            changeErrorLabel(1);
-
         // if the user has not chosen a place on the grid but has pressed OK
-        } else if ((playerShips[0][0] == 4 && currentShip == destroyer) || (playerShips[1][0] == 4 && currentShip == submarine)) {
+        if ((playerShips[0][0] == 4 && currentShip == destroyer) || (playerShips[1][0] == 4 && currentShip == submarine) || (!submarine.isVisible() && (destroyer.getOpacity() == 1)) || (!submarine.isVisible() && !destroyer.isVisible())) {
             changeErrorLabel(2);
 
+        // if the current placement is invalid
+        } else if(currentShip.getFill().equals(Paint.valueOf("df8b8b"))){
+            changeErrorLabel(1);
+            
         // if the placement of the first ship is valid
         } else if (currentShip == destroyer) {
             setLabelText("Place ship 2");
@@ -458,7 +473,7 @@ public class GUIView extends Application {
             Stage stage = new Stage();
             stage.setTitle(String.valueOf(windowNumber));
             stage.setUserData(controller);
-            stage.setScene(new Scene(root, 1000, 567));
+            stage.setScene(new Scene(root, 1000, 552));
             stage.show();
         }
         catch (IOException e) {
@@ -476,6 +491,7 @@ public class GUIView extends Application {
         verticalShip = true;
         horizontalButton.setSelected(false);
         currentShip.setRotate(0);
+        errorLabel.setVisible(false);
     }
 
     /**
@@ -489,6 +505,7 @@ public class GUIView extends Application {
         verticalShip = false;
         verticalButton.setSelected(false);
         currentShip.setRotate(-90);
+        errorLabel.setVisible(false);
     }
 
     /**
@@ -570,6 +587,7 @@ public class GUIView extends Application {
         C0.setDisable(true);
         C1.setDisable(true);
         C2.setDisable(true);
+
     }
 
     /**
@@ -581,16 +599,15 @@ public class GUIView extends Application {
 
         switch(error){
             case 1 -> {
-                errorLabel.setText("The ship is out of bounds, re-place it within the water");
+                errorLabel.setText("The ship is out of bounds,\n re-place it within the water");
         
                 // if there is an overlap when placing the second ship
                 if(checkOverlap() && currentShip == submarine){
-                    errorLabel.setText("A ship is already placed here, choose another place");
+                    errorLabel.setText("A ship is already placed here, \nchoose another place");
                 }
             }
             case 2 -> errorLabel.setText("Click on the grid to place your ship");
         }
-        errorLabel.setLayoutX(150);
         errorLabel.setVisible(true);
     }
 
@@ -798,7 +815,8 @@ public class GUIView extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         Parent root = FXMLLoader.load(getClass().getResource("primary.fxml"));
-        scene = new Scene(root, 139, 102);
+        scene = new Scene(root, 438, 355);
+        stage.setTitle("Game");
         stage.setScene(scene);
         stage.show();
     }

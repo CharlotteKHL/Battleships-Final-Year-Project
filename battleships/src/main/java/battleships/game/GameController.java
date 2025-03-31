@@ -22,6 +22,8 @@ public class GameController implements Runnable {
     private Boolean GUIView = true;
     private Boolean concurrentThreads = true;
     private List<GameModel> models = new ArrayList<GameModel>();
+    private int losses = 0;
+    private int wins = 0;
     private final String[][] enemyShips = {
         {"B0","A0"}, {"B1","A0"}, {"C0","A0"}, {"C1","A0"}, // vertical submarine + vertical destroyer
         {"A0","B0"}, {"A1","B0"}, {"C0","B0"}, {"C1","B0"},
@@ -102,6 +104,24 @@ public class GameController implements Runnable {
      */
     public GameModel getModel() {
         return model;
+    }
+
+    /**
+     * Getter for the number of games the player has won.
+     * 
+     * @return The number of games the player has won
+     */
+    public int getWins(){
+        return wins;
+    }
+
+    /**
+     * Getter for the number of games the player has lost.
+     * 
+     * @return The number of games the player has lost
+     */
+    public int getLosses(){
+        return losses;
     }
 
     /**
@@ -593,6 +613,8 @@ public class GameController implements Runnable {
         int roundNumber = view2.getRound();
 
         if(!"None".equals(winner)){
+            wins++;
+            System.out.println("Win");
             view2.setNewWinner(winner);
         } else {
             String enemyMove;
@@ -643,6 +665,7 @@ public class GameController implements Runnable {
             winner = model.checkWinner();
             if("Enemy".equals(winner)){
                 view2.setNewWinner(winner);
+                losses++;
             }
 
         }
