@@ -1,5 +1,6 @@
 package battleships.game;
 
+
 /**
  * Main.
  */
