@@ -21,6 +21,7 @@ public class GameController implements Runnable {
     private String ILLEGALMOVEEXCEPTION = "You have already attacked this grid space, pick another";
     private Boolean GUIView = true;
     private Boolean concurrentThreads = true;
+    private GameController enemy;
     private List<GameModel> models = new ArrayList<GameModel>();
     private List<GUIView> views = new ArrayList<GUIView>();
     private int losses = 0;
@@ -57,7 +58,7 @@ public class GameController implements Runnable {
             } else {
                 view = new AsciiGameView();
             }
-        }
+        } 
     }
 
     /**
@@ -85,6 +86,26 @@ public class GameController implements Runnable {
 
     public void setGUIView(GUIView view){
         view2 = view;
+    }
+
+    /**
+     * Setter to turn multiplayer conditions off or on for this controller.
+     * 
+     * @param enemy The controller for the enemies game.
+     */
+    public void setEnemy(GameController enemy){
+        this.enemy = enemy;
+        try {
+            model = new GameModel(3);
+        } catch (InvalidGridSizeException ex) {
+        }
+    }
+
+    /**
+     * Getter for the controller for the enemies game.
+     */
+    public GameController getEnemy(){
+        return enemy;
     }
 
     /**

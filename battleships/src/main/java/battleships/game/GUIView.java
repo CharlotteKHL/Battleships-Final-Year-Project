@@ -567,7 +567,6 @@ public class GUIView extends Application {
             stage.setTitle("Player 1");
             GameController one = new GameController();
             stage.setScene(new Scene(root, 1000, 552));
-            stage.show();
 
             root2 = FXMLLoader.load(getClass().getResource("GUI.fxml"));
             Stage stage2 = new Stage();
@@ -575,6 +574,14 @@ public class GUIView extends Application {
             stage2.setTitle("Player 2");
             GameController two = new GameController();
             stage2.setScene(new Scene(root2, 1000, 552));
+
+            one.setEnemy(two);
+            two.setEnemy(one);
+
+            stage.setUserData(one);
+            stage2.setUserData(two);
+
+            stage.show();
             stage2.show();
 
             multiplayerButton.setDisable(true);
@@ -597,9 +604,15 @@ public class GUIView extends Application {
      */
     public synchronized void setCurrentWindow(){
         activeStage = (Stage) confirmButton.getScene().getWindow();
+        
         controller.setGUIView(this);
 
-        if(Integer.parseInt(activeStage.getTitle()) < models.size()-1){
+        if(activeStage.getTitle().equals("Player 1") || activeStage.getTitle().equals("Player 2") ){
+            if(controller == null){
+                controller = (GameController) activeStage.getUserData();
+            }
+
+        } else if(Integer.parseInt(activeStage.getTitle()) < models.size()-1){
             GameModel currentModel = models.get(Integer.parseInt(activeStage.getTitle()));
             round = currentModel.getPlayerPegGrid().getPegNumber();
         }
