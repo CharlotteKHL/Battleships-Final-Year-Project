@@ -280,6 +280,13 @@ public class GUIView extends Application {
      * /////////////////////////////////////////////////////////////////////////////////////////////////////////////
      */
 
+     /**
+      * Setter to add a round.
+      */
+    public synchronized void addRound(){
+        round++;
+    }
+
     /**
      * Setter for the users current move.
      */
@@ -390,8 +397,8 @@ public class GUIView extends Application {
 
         System.out.println(controller);
 
-        if(controller.getGUIView() == null){
-            controller.setGUIView(this);
+        if(!controller.isViewAdded(Integer.parseInt(activeStage.getTitle()))){
+            controller.addView(this);
         }
 
         setCurrentShip();

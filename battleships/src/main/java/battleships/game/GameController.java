@@ -22,8 +22,10 @@ public class GameController implements Runnable {
     private Boolean GUIView = true;
     private Boolean concurrentThreads = true;
     private List<GameModel> models = new ArrayList<GameModel>();
+    private List<GUIView> views = new ArrayList<GUIView>();
     private int losses = 0;
     private int wins = 0;
+    private String winner = "None";
     private final String[][] enemyShips = {
         {"B0","A0"}, {"B1","A0"}, {"C0","A0"}, {"C1","A0"}, // vertical submarine + vertical destroyer
         {"A0","B0"}, {"A1","B0"}, {"C0","B0"}, {"C1","B0"},
@@ -92,7 +94,7 @@ public class GameController implements Runnable {
         return view;
     }
 
-        /**
+    /**
      * Getter for view associated with GameController.
      */
     public GUIView getGUIView() {
@@ -496,6 +498,29 @@ public class GameController implements Runnable {
     }
 
     /**
+     * Method to add a new view when a new game is started.
+     * 
+     * @param model The new view to be tracked
+     */
+    public synchronized void addView(GUIView view){
+        views.addLast(view);
+    }
+
+    /**
+     * Check if a specified view is added.
+     * 
+     * @return True if the specified view is being tracked
+     */
+    public boolean isViewAdded(int viewNumber){
+        if(views.size() <= viewNumber){
+            return false;
+        } else if(views.get(viewNumber) == null){
+            return false;
+        }
+        return true;
+    }
+
+    /**
      * Getter for the number of models currently tracked.
      * 
      * @return The number of models currently tracked, as the size of the models array
@@ -518,9 +543,10 @@ public class GameController implements Runnable {
      * 
      * @param model The corrosponding game model to the current game to be updated
      */
-    public synchronized void playerGUISetup(GameModel model){
+    public void playerGUISetup(GameModel model){
 
-        int[][] playerShips = view2.getPlayerShips();
+        int threadNumber = Integer.valueOf(Thread.currentThread().getName());
+        int[][] playerShips = views.get(threadNumber).getPlayerShips();
         Ship playerDestroyer;
         Ship playerSubmarine;
         char X = (char)(playerShips[0][0] + 'A');
@@ -600,27 +626,29 @@ public class GameController implements Runnable {
     public synchronized void GUIround(GameModel model){
 
         boolean moveResult;
+        int threadNumber = Integer.valueOf(Thread.currentThread().getName());
+        GUIView view = views.get(threadNumber);
 
         try {
-            moveResult = model.updatePlayerPegGrid(view2.getCurrentMove());
-            view2.setMoveResult(moveResult);
+            moveResult = model.updatePlayerPegGrid(view.getCurrentMove());
+            view.setMoveResult(moveResult);
 
         } catch (InvalidGridSpaceException e) {
             System.out.println("Please make sure your move is on the grid");
         }
 
-        String winner = model.checkWinner();
-        int roundNumber = view2.getRound();
+        this.winner = model.checkWinner();
+        this.round = view.getRound();
 
         if(!"None".equals(winner)){
             wins++;
             System.out.println("Win");
-            view2.setNewWinner(winner);
+            view.setNewWinner(winner);
         } else {
             String enemyMove;
             try {
                 // currently enemy moves are hard coded to the round, attacking row by row
-                switch (roundNumber) {
+                switch (round) {
                     case 1 -> {
                         model.updateEnemyPegGrid("B0");
                         enemyMove = "B0";
@@ -658,13 +686,13 @@ public class GameController implements Runnable {
                         enemyMove = "A0";
                     }
                 }
-                view2.setEnemyMoveResult(enemyMove);
+                view.setEnemyMoveResult(enemyMove);
             } catch (InvalidGridSpaceException e) {
             }
 
             winner = model.checkWinner();
             if("Enemy".equals(winner)){
-                view2.setNewWinner(winner);
+                view.setNewWinner(winner);
                 losses++;
             }
 
