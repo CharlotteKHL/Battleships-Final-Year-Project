@@ -541,6 +541,33 @@ public class GUIView extends Application {
         currentMove = currentButton;
     }
 
+    /**
+     * Event handler for when the user clicks on the 'Start multiplayer ame' button.
+     * 
+     * @param event Start multiplayer game button is pressed
+     */
+    public void startMultiplayerGame(ActionEvent event) {
+
+        Parent root;
+        Parent root2;
+        try {  
+            root = FXMLLoader.load(getClass().getResource("GUI.fxml"));
+            Stage stage = new Stage();
+            stage.setTitle("Player 1");
+            stage.setScene(new Scene(root, 1000, 552));
+            stage.show();
+
+            root2 = FXMLLoader.load(getClass().getResource("GUI.fxml"));
+            Stage stage2 = new Stage();
+            stage2.setTitle("Player 2");
+            stage2.setScene(new Scene(root2, 1000, 552));
+            stage2.show();
+        }
+        catch (IOException e) {
+        }
+
+    }
+
 
     /*
     * /////////////////////////////////////////////////////////////////////////////////////////////////////////////
