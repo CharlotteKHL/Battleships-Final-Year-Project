@@ -50,6 +50,8 @@ public class GUIView extends Application {
     private String enemyMove = "";
     private String winner = "None";
     private static Scene scene;
+    private Stage player1;
+    private Stage player2;
 
     /*
     * /////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -159,6 +161,8 @@ public class GUIView extends Application {
     private Line line2;
     @FXML
     private Label updateLabel;
+    @FXML
+    private Button multiplayerButton;
 
     /*
      * /////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -381,6 +385,12 @@ public class GUIView extends Application {
     public void updateScore(MouseEvent event) {
         win.setText(String.valueOf(controller.getWins()));
         loss.setText(String.valueOf(controller.getLosses()));
+
+        if(multiplayerButton.isDisabled()){
+            if(!(player1.isShowing() || player2.isShowing())){
+                multiplayerButton.setDisable(false);
+            }
+        }
     }
     
     /**
@@ -553,15 +563,22 @@ public class GUIView extends Application {
         try {  
             root = FXMLLoader.load(getClass().getResource("GUI.fxml"));
             Stage stage = new Stage();
+            this.player1 = stage;
             stage.setTitle("Player 1");
+            GameController one = new GameController();
             stage.setScene(new Scene(root, 1000, 552));
             stage.show();
 
             root2 = FXMLLoader.load(getClass().getResource("GUI.fxml"));
             Stage stage2 = new Stage();
+            this.player2 = stage2;
             stage2.setTitle("Player 2");
+            GameController two = new GameController();
             stage2.setScene(new Scene(root2, 1000, 552));
             stage2.show();
+
+            multiplayerButton.setDisable(true);
+            
         }
         catch (IOException e) {
         }
@@ -581,6 +598,7 @@ public class GUIView extends Application {
     public synchronized void setCurrentWindow(){
         activeStage = (Stage) confirmButton.getScene().getWindow();
         controller.setGUIView(this);
+
         if(Integer.parseInt(activeStage.getTitle()) < models.size()-1){
             GameModel currentModel = models.get(Integer.parseInt(activeStage.getTitle()));
             round = currentModel.getPlayerPegGrid().getPegNumber();
