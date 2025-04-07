@@ -407,9 +407,12 @@ public class GUIView extends Application {
 
         System.out.println(controller);
 
-        if(!controller.isViewAdded(Integer.parseInt(activeStage.getTitle()))){
-            controller.addView(this);
+        if(!(activeStage.getTitle().equals("Player 1") || activeStage.getTitle().equals("Player 2"))){
+            if(!controller.isViewAdded(Integer.parseInt(activeStage.getTitle()))){
+                controller.addView(this);
+            }
         }
+
 
         setCurrentShip();
 
@@ -428,20 +431,26 @@ public class GUIView extends Application {
 
         // if the placement of the second ship is valid
         } else {
-            while (Integer.parseInt(activeStage.getTitle())+1 > controller.getModelNumber()){
-                GameModel newModel = new GameModel(3);
-                this.models.add(newModel);
-                controller.addModel(newModel);
-                System.out.println("Number of models: " + controller.getModelNumber());
-            }
 
-            setLabelText("All ships placed");
-            changeShip();
-            startGame();
-                
-            System.out.println(activeStage.getTitle());
-            Thread thread = new Thread(controller, activeStage.getTitle());
-            thread.start();
+            if(activeStage.getTitle().equals("Player 1") || activeStage.getTitle().equals("Player 2")){
+                controller = (GameController) activeStage.getUserData();
+                controller.playerGUISetup();
+            } else {
+                while (Integer.parseInt(activeStage.getTitle())+1 > controller.getModelNumber()){
+                    GameModel newModel = new GameModel(3);
+                    this.models.add(newModel);
+                    controller.addModel(newModel);
+                    System.out.println("Number of models: " + controller.getModelNumber());
+                }
+    
+                setLabelText("All ships placed");
+                changeShip();
+                startGame();
+                    
+                System.out.println(activeStage.getTitle());
+                Thread thread = new Thread(controller, activeStage.getTitle());
+                thread.start();
+            }
 
         }
     }
@@ -556,36 +565,39 @@ public class GUIView extends Application {
      * 
      * @param event Start multiplayer game button is pressed
      */
+    @FXML
     public void startMultiplayerGame(ActionEvent event) {
 
         Parent root;
         Parent root2;
+        
+        GameController one = new GameController();
+        GameController two = new GameController();
+
+        one.setEnemy(two);
+        two.setEnemy(one);
+        System.out.println(one);
+        System.out.println(two);
+
         try {  
             root = FXMLLoader.load(getClass().getResource("GUI.fxml"));
             Stage stage = new Stage();
+            stage.setUserData(one);
             this.player1 = stage;
             stage.setTitle("Player 1");
-            GameController one = new GameController();
             stage.setScene(new Scene(root, 1000, 552));
 
             root2 = FXMLLoader.load(getClass().getResource("GUI.fxml"));
             Stage stage2 = new Stage();
+            stage2.setUserData(two);
             this.player2 = stage2;
             stage2.setTitle("Player 2");
-            GameController two = new GameController();
             stage2.setScene(new Scene(root2, 1000, 552));
 
-            one.setEnemy(two);
-            two.setEnemy(one);
+            player1.show();
+            player2.show();
 
-            stage.setUserData(one);
-            stage2.setUserData(two);
-
-            stage.show();
-            stage2.show();
-
-            multiplayerButton.setDisable(true);
-            
+            multiplayerButton.setDisable(true);    
         }
         catch (IOException e) {
         }
@@ -604,14 +616,10 @@ public class GUIView extends Application {
      */
     public synchronized void setCurrentWindow(){
         activeStage = (Stage) confirmButton.getScene().getWindow();
-        
         controller.setGUIView(this);
 
         if(activeStage.getTitle().equals("Player 1") || activeStage.getTitle().equals("Player 2") ){
-            if(controller == null){
-                controller = (GameController) activeStage.getUserData();
-            }
-
+            controller = (GameController) activeStage.getUserData();
         } else if(Integer.parseInt(activeStage.getTitle()) < models.size()-1){
             GameModel currentModel = models.get(Integer.parseInt(activeStage.getTitle()));
             round = currentModel.getPlayerPegGrid().getPegNumber();
