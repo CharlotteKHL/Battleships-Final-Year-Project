@@ -1,4 +1,4 @@
-# -- RELEASE 2.0 NOTES --
+# **RELEASE 2.0 NOTES**
 
 ## Release description:
 A concurrency-based game environment where the user can start and play multiple battleships games concurrently against an updated enemy AI using a Graphical User Interface (GUI).
@@ -12,8 +12,9 @@ A concurrency-based game environment where the user can start and play multiple 
 
 ## Testing done:
 - Configuration testing done on Windows OS
+<br>
 
-# -- RELEASE 1.0 NOTES -- 
+# **RELEASE 1.0 NOTES**
 
 ## Release description
 A program emulating a simple battleships game with a Graphical User Interface (GUI) and simple enemy AI.
