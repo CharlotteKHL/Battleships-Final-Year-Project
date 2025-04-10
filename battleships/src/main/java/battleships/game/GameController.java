@@ -390,11 +390,11 @@ public class GameController implements Runnable {
     if (views.size() <= viewNumber) {
       return false;
     } else if (views.get(viewNumber).getCurrentShip() == null) {
-      System.out.println("not added");
+      System.out.println("Not added");
       return false;
     }
     System.out.println("View: " + viewNumber + views.get(viewNumber));
-    System.out.println("already there");
+    System.out.println("Already added");
     return true;
   }
 
