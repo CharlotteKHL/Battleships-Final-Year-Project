@@ -62,16 +62,17 @@ public class GameController implements Runnable {
         this.model = model;
     }
 
-    public void setGUIView(Boolean GUI){
-        GUIView = GUI;
-    }
-
+    /**
+     * Setter for the GUIView the controller is observing.
+     * 
+     * @param view The GUIView object that should be set as the view for the controller to observe
+     */
     public void setGUIView(GUIView view){
         view2 = view;
     }
 
     /**
-     * Getter for view associated with GameController.
+     * Getter for AsciiGameView associated with GameController.
      */
     public AsciiGameView getView() {
         return view;
