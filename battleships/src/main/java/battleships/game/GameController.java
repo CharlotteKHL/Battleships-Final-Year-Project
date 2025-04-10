@@ -5,9 +5,6 @@ import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 
-import javafx.scene.paint.Paint;
-import javafx.scene.shape.Rectangle;
-
 /**
  * Controller class to handle logic of the game and changes made to the view and
  * model due to the user.
@@ -50,24 +47,10 @@ public class GameController implements Runnable {
             } catch (InvalidGridSizeException e) {
             }
             
-            if(GUIView){
-                view2 = new GUIView();
-                view2.setUpdatePlayerShips(this::playerGUISetup);
-                view2.setRound(this::GUIround);
-            } else {
+            if(!GUIView){
                 view = new AsciiGameView();
             }
         }
-    }
-
-    /**
-     * Default constructor for GUIView.
-     */
-    public GameController(GUIView view, GameModel model) {
-        view2 = view;
-        this.model = model;
-        view2.setUpdatePlayerShips(this::playerGUISetup);
-        view2.setRound(this::GUIround);
     }
 
     /**
@@ -211,71 +194,6 @@ public class GameController implements Runnable {
 
     }
 
-    /**
-     * Method to update the model with the ship setup on the GUI
-     */
-    public void playerGUISetup(){
-
-        view2.setCurrentShip();
-        Rectangle currentShip = view2.getCurrentShip();
-        int[][] playerShips = view2.getPlayerShips();
-        Rectangle destroyer = view2.getDestroyer();
-        Rectangle submarine = view2.getSubmarine();
-
-        // if the current placement is invalid
-        if(currentShip.getFill().equals(Paint.valueOf("df8b8b"))){
-            view2.changeErrorLabel(1);
-
-        // if the user has not chosen a place on the grid but has pressed OK
-        } else if ((playerShips[0][0] == 4 && currentShip == destroyer) || (playerShips[1][0] == 4 && currentShip == submarine)) {
-            view2.changeErrorLabel(2);
-
-        // if the placement of the first ship is valid
-        } else if (currentShip == destroyer) {
-            view2.setLabelText("Place ship 2");
-            view2.changeShip();
-
-        // if the placement of the second ship is valid
-        } else {
-            view2.setLabelText("All ships placed");
-            view2.changeShip();
-            view2.startGame();
-
-            Ship playerDestroyer;
-            Ship playerSubmarine;
-            char X = (char)(playerShips[0][0] + 'A');
-            char Y = (char)(playerShips[0][1] + '0');
-            String start = "" + X + Y + "";
-    
-            switch(playerShips[0][2]){
-                case 1:
-                    playerDestroyer = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, start);
-                    break;
-                default:
-                    playerDestroyer = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, start);
-            }
-    
-            X = (char)(playerShips[1][0] + 'A');
-            Y = (char)(playerShips[1][1] + '0');
-            start = "" + X + Y;
-    
-            switch(playerShips[1][2]){
-                case 1:
-                    playerSubmarine = new Ship(ShipType.SUBMARINE, Orientation.VERTICAL, start);
-                    break;
-                default:
-                    playerSubmarine = new Ship(ShipType.SUBMARINE, Orientation.HORIZONTAL, start);
-            }
-    
-            try {
-                model.updatePlayerShipGrid(playerDestroyer);
-                model.updatePlayerShipGrid(playerSubmarine);
-            } catch (InvalidShipPlacementException | InvalidGridSpaceException e){
-                e.printStackTrace();
-            }
-        }
-    }
-
 
     /**
      * Method to simulate a round of the game.
@@ -370,80 +288,6 @@ public class GameController implements Runnable {
         view.printCurrentResult();
         view.printShipGrid(model.getPlayerShipGrid().getGrid(), model.getPlayerShipGrid().getShips());
         round++;
-
-    }
-
-    /**
-     * Method to simulate a round for a GUIView. 
-     * 
-     * @param roundNumber The number of the round, starting from 0
-     */
-    public void GUIround(int roundNumber){
-
-        boolean moveResult = false;
-        String move = view2.getCurrentMove();
-        try {
-            moveResult = model.updatePlayerPegGrid(view2.getCurrentMove());
-                if(moveResult){
-                    view2.setCurrentResult(PegType.HIT);
-                } else {
-                    view2.setCurrentResult(PegType.MISS);
-                }
-        } catch (InvalidGridSpaceException e) {
-            System.out.println("Please make sure your move is on the grid");
-        }
-
-        String winner = model.checkWinner();
-
-        if(!"None".equals(winner)){
-            view2.setWinner(winner);
-        } else {
-            String enemyMove = "";
-            try {
-                // currently enemy moves are hard coded to the round, attacking row by row
-                switch (roundNumber) {
-                    case 0:
-                        model.updateEnemyPegGrid("A0");
-                        enemyMove = "A0";
-                        break;
-                    case 1:
-                        model.updateEnemyPegGrid("B0");
-                        enemyMove = "B0";
-                        break;
-                    case 2:
-                        model.updateEnemyPegGrid("C0");
-                        enemyMove = "C0";
-                        break;
-                    case 3:
-                        model.updateEnemyPegGrid("A1");
-                        enemyMove = "A1";
-                        break;
-                    case 4:
-                        model.updateEnemyPegGrid("B1");
-                        enemyMove = "B1";
-                        break;
-                    case 5:
-                        model.updateEnemyPegGrid("C1");
-                        enemyMove = "C1";
-                        break;
-                    case 6:
-                        model.updateEnemyPegGrid("A2");
-                        enemyMove = "A2";
-                        break;
-                    case 7:
-                        model.updateEnemyPegGrid("B2");
-                        enemyMove = "B2";
-                        break;
-                    case 8:
-                        model.updateEnemyPegGrid("C2");
-                        enemyMove = "C2";
-                        break;
-                }
-                view2.setEnemyMove(enemyMove);
-            } catch (InvalidGridSpaceException e) {
-            }
-
-        }
 
     }
 

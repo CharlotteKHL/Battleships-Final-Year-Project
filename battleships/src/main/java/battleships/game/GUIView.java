@@ -723,7 +723,7 @@ public class GUIView extends Application {
             }
         } else {
             if(playerShips[0][2] == 1){
-                return (playerShips[0][1] == playerShips[1][1] || playerShips[0][1] + 1 == playerShips[1][1]);
+                return ((playerShips[0][0] >= playerShips[1][0] && playerShips[0][1] == playerShips[1][1]) || (playerShips[0][1] + 1 == playerShips[1][1] && playerShips[0][0] >= playerShips[1][0]));
             } else {
                 return (playerShips[0][1] == playerShips[1][1] && playerShips[0][1] <= playerShips[0][0] + 1);
             }
