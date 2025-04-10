@@ -407,7 +407,7 @@ public class GUIView extends Application {
     System.out.println(controller);
 
     if (!controller.isViewAdded(Integer.parseInt(activeStage.getTitle()))) {
-      controller.addView(this);
+      controller.addView(Integer.parseInt(activeStage.getTitle()), this);
     }
 
     setCurrentShip();
@@ -457,15 +457,15 @@ public class GUIView extends Application {
    */
   @FXML
   public void attackRound(ActionEvent event) {
-    controller.setGUIView(this);
 
     Thread thread = new Thread(controller, activeStage.getTitle());
     thread.start();
 
     System.out.println(controller);
 
-    while (thread.isAlive()) {
-    }
+    while (thread.isAlive()) {}
+
+    System.out.println(enemyMove);
 
     if (moveResult) {
       setCurrentResult(PegType.HIT);
@@ -554,7 +554,7 @@ public class GUIView extends Application {
     attackButton.setVisible(true);
     attackButton.setDisable(false);
     // sets current space selected as the current move
-    currentMove = currentButton;
+    setCurrentMove(currentButton);
   }
 
 

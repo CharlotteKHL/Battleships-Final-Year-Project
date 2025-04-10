@@ -40,8 +40,8 @@ public class TestConcurrentController {
     controller.addModel(model1);
     controller.addModel(model2);
 
-    controller.addView(view1);
-    controller.addView(view2);
+    controller.addView(0, view1);
+    controller.addView(1, view2);
 
     Thread thread1 = new Thread(controller, "0");
     Thread thread2 = new Thread(controller, "1");
@@ -81,8 +81,8 @@ public class TestConcurrentController {
     controller.addModel(model1);
     controller.addModel(model2);
 
-    controller.addView(view1);
-    controller.addView(view2);
+    controller.addView(0, view1);
+    controller.addView(1, view2);
 
     Thread thread1 = new Thread(controller, "0");
     Thread thread2 = new Thread(controller, "1");
@@ -206,8 +206,8 @@ public class TestConcurrentController {
     controller.addModel(model1);
     controller.addModel(model2);
 
-    controller.addView(view1);
-    controller.addView(view2);
+    controller.addView(0, view1);
+    controller.addView(1, view2);
 
     Thread thread1 = new Thread(controller, "0");
     Thread thread2 = new Thread(controller, "1");

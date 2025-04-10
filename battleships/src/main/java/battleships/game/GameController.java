@@ -356,8 +356,29 @@ public class GameController implements Runnable {
    *
    * @param view The new view to be tracked
    */
-  public synchronized void addView(GUIView view) {
-    views.addLast(view);
+  public synchronized void addView(int viewNumber, GUIView view) {
+    if(views.isEmpty()){
+      views.add(new GUIView());
+    }
+    int index = 0;
+    if(views.size() < viewNumber){
+      while(index < viewNumber){
+        if (views.size() <= index){
+          views.add(new GUIView());
+        } else if (views.get(index) == null){
+          views.add(new GUIView());
+        }
+        index++;
+      }
+    }
+
+    if(views.size() < viewNumber+1){
+      views.addLast(view);
+    } else if(views.get(viewNumber).getCurrentShip() == null){
+      views.set(viewNumber, view);
+    } 
+
+    System.out.println("Added");
   }
 
   /**
@@ -368,9 +389,12 @@ public class GameController implements Runnable {
   public boolean isViewAdded(int viewNumber) {
     if (views.size() <= viewNumber) {
       return false;
-    } else if (views.get(viewNumber) == null) {
+    } else if (views.get(viewNumber).getCurrentShip() == null) {
+      System.out.println("not added");
       return false;
     }
+    System.out.println("View: " + viewNumber + views.get(viewNumber));
+    System.out.println("already there");
     return true;
   }
 
@@ -486,23 +510,24 @@ public class GameController implements Runnable {
 
     boolean moveResult;
     int threadNumber = Integer.valueOf(Thread.currentThread().getName());
-    GUIView view = views.get(threadNumber);
+    GUIView currentView = views.get(threadNumber);
+    System.out.println("get: " + views.get(0));
 
     try {
-      moveResult = model.updatePlayerPegGrid(view.getCurrentMove());
-      view.setMoveResult(moveResult);
+      moveResult = model.updatePlayerPegGrid(currentView.getCurrentMove());
+      currentView.setMoveResult(moveResult);
 
     } catch (InvalidGridSpaceException e) {
       System.out.println("Please make sure your move is on the grid");
     }
 
     this.winner = model.checkWinner();
-    this.round = view.getRound();
+    this.round = currentView.getRound();
 
     if (!"None".equals(winner)) {
       wins++;
       System.out.println("Win");
-      view.setNewWinner(winner);
+      currentView.setNewWinner(winner);
     } else {
       String enemyMove;
       try {
@@ -545,18 +570,21 @@ public class GameController implements Runnable {
             enemyMove = "A0";
           }
         }
-        view.setEnemyMoveResult(enemyMove);
+        currentView.setEnemyMoveResult(enemyMove);
+        System.out.println("Move: " + enemyMove); 
+        System.out.println("View: " + currentView);
       } catch (InvalidGridSpaceException e) {
         e.printStackTrace();
       }
 
       winner = model.checkWinner();
       if ("Enemy".equals(winner)) {
-        view.setNewWinner(winner);
+        currentView.setNewWinner(winner);
         losses++;
       }
 
     }
+
 
   }
 
