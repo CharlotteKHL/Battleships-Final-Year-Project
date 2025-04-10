@@ -413,7 +413,6 @@ public class GUIView extends Application {
             }
         }
 
-
         setCurrentShip();
 
         // if the user has not chosen a place on the grid but has pressed OK
@@ -435,6 +434,13 @@ public class GUIView extends Application {
             if(activeStage.getTitle().equals("Player 1") || activeStage.getTitle().equals("Player 2")){
                 controller = (GameController) activeStage.getUserData();
                 controller.playerGUISetup();
+                Thread setupThread = new Thread(controller);
+                setupThread.start();
+                
+                while(setupThread.isAlive()){}
+
+                startGame();
+
             } else {
                 while (Integer.parseInt(activeStage.getTitle())+1 > controller.getModelNumber()){
                     GameModel newModel = new GameModel(3);
@@ -573,6 +579,9 @@ public class GUIView extends Application {
         
         GameController one = new GameController();
         GameController two = new GameController();
+
+        one.setMultiplayer(true);
+        two.setMultiplayer(true);
 
         one.setEnemy(two);
         two.setEnemy(one);

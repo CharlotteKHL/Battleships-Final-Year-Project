@@ -1,12 +1,11 @@
 package battleships.game;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Queue;
 import java.util.Random;
 import java.util.Scanner;
-
-import javafx.scene.paint.Paint;
-import javafx.scene.shape.Rectangle;
 
 /**
  * Controller class to handle logic of the game and changes made to the view and
@@ -21,6 +20,7 @@ public class GameController implements Runnable {
     private String ILLEGALMOVEEXCEPTION = "You have already attacked this grid space, pick another";
     private Boolean GUIView = true;
     private Boolean concurrentThreads = true;
+    private Boolean multiplayer = false;
     private GameController enemy;
     private List<GameModel> models = new ArrayList<GameModel>();
     private List<GUIView> views = new ArrayList<GUIView>();
@@ -40,6 +40,9 @@ public class GameController implements Runnable {
         {"A1","A0"}, {"B1","A0"}, {"C1","A0"},              // horizontal submarine + vertical destroyer
         {"A0","A2"}, {"B0","A2"}, {"C0","A2"}
     };
+    private final String[] player2Ships = {"0", "0"};
+    private Queue<String> communicationQueue = new LinkedList<>();
+    private int recievedShips = 0;
 
     /**
      * Default constructor.
@@ -99,6 +102,15 @@ public class GameController implements Runnable {
             model = new GameModel(3);
         } catch (InvalidGridSizeException ex) {
         }
+    }
+
+    /**
+     * Setter to turn multiplayer conditions off or on for this controller.
+     * 
+     * @param condition True if multiplayer is enabled, false if not
+     */
+    public void setMultiplayer(Boolean condition){
+        this.multiplayer = condition;
     }
 
     /**
@@ -237,64 +249,55 @@ public class GameController implements Runnable {
      */
     public void playerGUISetup(){
 
-        view2.setCurrentShip();
-        Rectangle currentShip = view2.getCurrentShip();
         int[][] playerShips = view2.getPlayerShips();
-        Rectangle destroyer = view2.getDestroyer();
-        Rectangle submarine = view2.getSubmarine();
 
-        // if the current placement is invalid
-        if(currentShip.getFill().equals(Paint.valueOf("df8b8b"))){
-            view2.changeErrorLabel(1);
+        Ship playerDestroyer;
+        Ship playerSubmarine;
+        char X = (char)(playerShips[0][0] + 'A');
+        char Y = (char)(playerShips[0][1] + '0');
+        String start = "" + X + Y + "";
 
-        // if the user has not chosen a place on the grid but has pressed OK
-        } else if ((playerShips[0][0] == 4 && currentShip == destroyer) || (playerShips[1][0] == 4 && currentShip == submarine)) {
-            view2.changeErrorLabel(2);
+        switch(playerShips[0][2]){
+            case 1:
+                playerDestroyer = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, start);
+                break;
+            default:
+                playerDestroyer = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, start);
+        }
 
-        // if the placement of the first ship is valid
-        } else if (currentShip == destroyer) {
-            view2.setLabelText("Place ship 2");
-            view2.changeShip();
-
-        // if the placement of the second ship is valid
-        } else {
-            view2.setLabelText("All ships placed");
-            view2.changeShip();
-            view2.startGame();
-
-            Ship playerDestroyer;
-            Ship playerSubmarine;
-            char X = (char)(playerShips[0][0] + 'A');
-            char Y = (char)(playerShips[0][1] + '0');
-            String start = "" + X + Y + "";
-    
-            switch(playerShips[0][2]){
-                case 1:
-                    playerDestroyer = new Ship(ShipType.DESTROYER, Orientation.VERTICAL, start);
-                    break;
-                default:
-                    playerDestroyer = new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, start);
-            }
-    
-            X = (char)(playerShips[1][0] + 'A');
-            Y = (char)(playerShips[1][1] + '0');
-            start = "" + X + Y;
-    
-            switch(playerShips[1][2]){
-                case 1:
-                    playerSubmarine = new Ship(ShipType.SUBMARINE, Orientation.VERTICAL, start);
-                    break;
-                default:
-                    playerSubmarine = new Ship(ShipType.SUBMARINE, Orientation.HORIZONTAL, start);
-            }
-    
+        if(multiplayer){
             try {
-                model.updatePlayerShipGrid(playerDestroyer);
-                model.updatePlayerShipGrid(playerSubmarine);
-            } catch (InvalidShipPlacementException | InvalidGridSpaceException e){
-                e.printStackTrace();
+                shipsAdd(start + playerShips[0][2]);
+            } catch (InterruptedException e) {
             }
         }
+
+        X = (char)(playerShips[1][0] + 'A');
+        Y = (char)(playerShips[1][1] + '0');
+        start = "" + X + Y;
+
+        switch(playerShips[1][2]){
+            case 1:
+                playerSubmarine = new Ship(ShipType.SUBMARINE, Orientation.VERTICAL, start);
+                break;
+            default:
+                playerSubmarine = new Ship(ShipType.SUBMARINE, Orientation.HORIZONTAL, start);
+        }
+
+        if(multiplayer){
+            try {
+                shipsAdd(start + playerShips[1][2]);
+            } catch (InterruptedException e) {
+            }
+        }
+
+        try {
+            model.updatePlayerShipGrid(playerDestroyer);
+            model.updatePlayerShipGrid(playerSubmarine);
+        } catch (InvalidShipPlacementException | InvalidGridSpaceException e){
+            e.printStackTrace();
+        }
+        
     }
 
 
@@ -597,7 +600,7 @@ public class GameController implements Runnable {
         Random number = new Random();
         Ship enemySubmarine;
         Ship enemyDestroyer;
-
+        
         long startTime = System.currentTimeMillis();
         int randomStart = number.nextInt(36);   // chooses random combination of starting places for enemy ships out of all possible combinations
         String[] enemyStarts = enemyShips[randomStart];
@@ -636,7 +639,6 @@ public class GameController implements Runnable {
 
         long endTime = System.currentTimeMillis();
         System.out.println("Time: " + (endTime-startTime));
-    
     }
 
     /**
@@ -721,26 +723,74 @@ public class GameController implements Runnable {
 
     }
 
+    public synchronized String getShips() throws InterruptedException {
+        notifyAll();
+        while(communicationQueue.isEmpty()){
+            wait();
+        }
+        return communicationQueue.remove();
+    }
+
+    public synchronized void shipsAdd(String move) throws InterruptedException {
+        communicationQueue.add(move);
+        notifyAll();
+    }
+
     /**
      * The method threads run when updating the model.
      */
     @Override
     public void run() {
         System.out.println();
-        System.out.println("Current thread: " + Integer.valueOf(Thread.currentThread().getName()));
+        System.out.println("Current thread: " + Thread.currentThread().getName());
         System.out.println("Current controller: " + this);
         System.out.println("Current view: " + view2);
 
-        int number = Integer.valueOf(Thread.currentThread().getName());
-        GameModel model = models.get(number);
+        if(multiplayer){
+            while(recievedShips < 2){
+                try {
+                    player2Ships[0] = enemy.getShips();
+                    player2Ships[1] = enemy.getShips();
+                    recievedShips += 2;
+                } catch (InterruptedException ex) {
+                }
+            }
 
-        System.out.println("Current model: " + model);
+            System.out.println(player2Ships[0]);
+            System.out.println(player2Ships[1]);
 
-        if(model.getPlayerShipGrid().getShipNumber() == 0){ //if havent placed ship
-            playerGUISetup(model);
+            Ship enemySubmarine;
+            Ship enemyDestroyer;
+
+            enemyDestroyer = switch (player2Ships[0].substring(2)) {
+                case "1" -> new Ship(ShipType.DESTROYER, Orientation.VERTICAL, player2Ships[0].substring(0,2));
+                default -> new Ship(ShipType.DESTROYER, Orientation.HORIZONTAL, player2Ships[0].substring(0,2));
+            };
+            
+            enemySubmarine = switch (player2Ships[1].substring(2)) {
+                case "1" -> new Ship(ShipType.SUBMARINE, Orientation.VERTICAL, player2Ships[1].substring(0,2));
+                default -> new Ship(ShipType.SUBMARINE, Orientation.HORIZONTAL, player2Ships[1].substring(0,2));
+            };
+
+            try {
+                model.updateEnemyShipGrid(enemyDestroyer);
+                model.updateEnemyShipGrid(enemySubmarine);
+            } catch (InvalidShipPlacementException | InvalidGridSpaceException e) {}
+
         } else {
-            GUIround(model);
+            int number = Integer.valueOf(Thread.currentThread().getName());
+            GameModel model = models.get(number);
+    
+            System.out.println("Current model: " + model);
+    
+            if(model.getPlayerShipGrid().getShipNumber() == 0){ //if havent placed ship
+                playerGUISetup(model);
+            } else {
+                GUIround(model);
+            }
         }
+
     }
 
 }
+
