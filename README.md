@@ -15,7 +15,7 @@ This project has two main releases:
 - release-1.0
 - release-2.0
 
-More detail on features and bug fixes belonging to each release can be found in 'RELEASE-NOTES.txt'.
+More detail on features and bug fixes belonging to each release can be found in 'RELEASE-NOTES.md'.
 
 ## How to use this project:
 As this project is a game-playing environment, there is only a need to run it in order to play. Below describes the two ways this can be done:
