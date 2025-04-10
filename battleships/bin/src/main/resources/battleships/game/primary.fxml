@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<VBox alignment="CENTER" onMouseEntered="#updateScore" prefHeight="355.0" prefWidth="438.0" spacing="20.0" style="-fx-background-color: #C5E6FD; -fx-border-color: #FFFFFF; -fx-border-width: 10;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="battleships.game.GUIView">
+   <children>
+      <Pane prefHeight="12.0" prefWidth="142.0" style="-fx-border-color: #33486b; -fx-background-color: ffffff; -fx-border-width: 2;" />
+      <Pane prefHeight="86.0" prefWidth="378.0" style="-fx-border-color: ffffff; -fx-background-color: #33486b; -fx-border-width: 2;">
+         <children>
+            <Pane layoutX="15.0" prefHeight="33.0" prefWidth="347.0" style="-fx-border-color: ffffff; -fx-background-color: ffffff; -fx-border-width: 2;">
+               <children>
+                  <Label layoutX="96.0" layoutY="7.0" text="Welcome to Battleships">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font>
+                  </Label>
+               </children>
+            </Pane>
+         </children>
+      </Pane>
+      <Button fx:id="primaryButton" onAction="#startNewGame" text="Start new game">
+         <font>
+            <Font name="System Bold Italic" size="12.0" />
+         </font>
+      </Button>
+      <BorderPane prefHeight="200.0" prefWidth="200.0">
+         <center>
+            <GridPane alignment="CENTER" prefHeight="157.0" prefWidth="377.0" BorderPane.alignment="CENTER">
+              <columnConstraints>
+                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints halignment="CENTER" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints maxHeight="85.0" minHeight="10.0" prefHeight="33.0" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="150.99996948242188" minHeight="10.0" prefHeight="114.33333333333336" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <Pane prefHeight="12.0" prefWidth="142.0" style="-fx-border-color: #33486b; -fx-background-color: ffffff; -fx-border-width: 2;" />
+                  <Pane prefHeight="59.0" prefWidth="95.0" style="-fx-background-color: ffffff; -fx-border-color: #33486b;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <children>
+                        <Text fx:id="loss" fill="#962c2c" layoutX="51.0" layoutY="78.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0" textAlignment="CENTER" wrappingWidth="86.80334854125977">
+                           <font>
+                              <Font size="48.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </Pane>
+                  <Pane prefHeight="12.0" prefWidth="142.0" style="-fx-background-color: ffffff; -fx-border-color: #33486b;" GridPane.rowIndex="1">
+                     <children>
+                        <Text fx:id="win" fill="#4eb734" layoutX="51.0" layoutY="78.0" strokeType="OUTSIDE" strokeWidth="0.0" text="0" textAlignment="CENTER" wrappingWidth="86.80334854125977">
+                           <font>
+                              <Font size="48.0" />
+                           </font>
+                        </Text>
+                     </children>
+                  </Pane>
+                  <Pane prefHeight="45.0" prefWidth="347.0" style="-fx-border-color: #33486b; -fx-background-color: ffffff; -fx-border-width: 2;" GridPane.columnIndex="1" />
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Wins" textAlignment="CENTER" wrappingWidth="169.47003555297852">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Text>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Losses" textAlignment="CENTER" wrappingWidth="169.47003555297852" GridPane.columnIndex="1">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font>
+                  </Text>
+               </children>
+            </GridPane>
+         </center>
+      </BorderPane>
+      <Pane prefHeight="12.0" prefWidth="142.0" style="-fx-border-color: #33486b; -fx-background-color: ffffff; -fx-border-width: 2;" />
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>
