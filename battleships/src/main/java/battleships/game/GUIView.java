@@ -579,8 +579,6 @@ public class GUIView extends Application {
             instructionLabel.setText("All enemy ships sunk, You win!"); 
 
         } else {
-            Paint errorColour = Paint.valueOf("#e95151"); 
-            instructionLabel.setTextFill(errorColour);
             instructionLabel.setText("The enemy has sunk all your ships, You lose!"); 
         }
 

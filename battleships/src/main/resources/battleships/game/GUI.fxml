@@ -36,7 +36,7 @@
                   <Font name="Lucida Console" size="12.0" />
                </font>
             </Label>
-            <Label fx:id="errorLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="9.0" layoutY="367.0" prefHeight="33.0" prefWidth="377.0" text="The ship is out of bounds" textAlignment="CENTER" textFill="#e95151" visible="false">
+            <Label fx:id="errorLabel" alignment="CENTER" contentDisplay="CENTER" layoutX="9.0" layoutY="383.0" prefHeight="33.0" prefWidth="377.0" text="The ship is out of bounds" textAlignment="CENTER" textFill="WHITE" visible="false">
                <font>
                   <Font name="Lucida Console" size="12.0" />
                </font>
