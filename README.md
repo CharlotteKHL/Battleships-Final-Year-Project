@@ -1,27 +1,36 @@
 # Final Year Project - A concurrency-based game environment
 
-## Aims: 
-The aim of the project is to develop a game-playing environment using a programming language such as Java. Besides providing appropriate error reports, the system should have a nice graphical interface and provide such advanced features such as allowing multiple games to be played at the same time.
+## Project Description: 
+The intial aim of the project was to develop a game-playing environment using a programming language such as Java. 
+<br><br>
+The game-playing environment developed in this project is a simplified version of the board game battleships, where the user can start and play multiple games concurrently against an enemy AI. 
+<br><br>
+The systems general features are detailed as followed:
+- A graphical user interface
+- Advanced feature to be able to play multiple games simultaneously 
+- Error reporting within the environment
+- User wins and losses are tracked and displayed
 
-## Interim deliverables:
+This project has two main releases:
+- release-1.0
+- release-2.0
 
-### Battleships Game prototype
-Implemented required functionality to run a game of Battleships using an Ascii text user interface.
+More detail on features and bug fixes belonging to each release can be found in 'RELEASE-NOTES.txt'.
 
-To run:
-- Import the maven project into an IDE
-- Run the 'Main.java' file to start the game
+## How to use this project:
+As this project is a game-playing environment, there is only a need to run it in order to play. Below describes the two ways this can be done:
 
-### Concurrency prototype
-Implemented to display concurrency using variable sharing through locks.
+### Running the jar file
+This project was created with the use of maven and configured with the Apache Maven Assembly plugin. The plugin has allowed me to package the project into a single runnable jar file including dependencies that can be easily downloaded and ran.
 
-To run:
-- Import the maven project into an IDE
-- Run the 'ConcurrentPrototype.java' file
+The relevant jar file can be found in the /target/ folder, named 'battleships-1.0-SNAPSHOT-jar-with-dependencies.jar'.
+To play, download this file and run it on your computer.
 
-### Concurrency prototype with user input
-Implemented to display concurrency with user input, using variable sharing through locks.
+### Running the Main class in an IDE
+As this is a maven project, the steps below can be followed to import and run the project on an IDE that can support maven. 
 
-To run:
-- Import the maven project into an IDE
-- Run the 'ConcurrentPrototypeWithInput.java' file
+1. Download this project
+2. Import the downloaded file as a maven project in your chosen IDE
+3. Run the 'Main.java' file found in the /battleships/src/main/java/battleships/game/ folder
+
+
