@@ -23,7 +23,7 @@ As this project is a game-playing environment, there is only a need to run it in
 ### Running the jar file
 This project was created with the use of maven and configured with the Apache Maven Assembly plugin. The plugin has allowed me to package the project into a single runnable jar file including dependencies that can be easily downloaded and ran.
 
-The relevant jar file can be found in the /target/ folder, named 'battleships-1.0-SNAPSHOT-jar-with-dependencies.jar'.
+The relevant jar file can be found in the battleships/packaged jar file/ folder, named 'battleships-1.0-SNAPSHOT-jar-with-dependencies.jar'.
 To play, download this file and run it on your computer.
 
 ### Running the Main class in an IDE
