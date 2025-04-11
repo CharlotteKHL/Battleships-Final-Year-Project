@@ -6,12 +6,12 @@ package battleships.game;
  */
 public class Main {
 
-    /**
-     * Main.
-     */
-    public static void main(String[] args) throws InvalidGridSizeException {
-        GUIView.getInstance();
-    }
+  /**
+   * Main.
+   */
+  public static void main(String[] args) throws InvalidGridSizeException {
+    GUIView.getInstance();
+  }
 
 
 }
