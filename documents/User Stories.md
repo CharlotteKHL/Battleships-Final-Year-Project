@@ -18,16 +18,8 @@
 - As a user I want to be able to start multiple games so I can play different games at once.
 - As a user I want to be able to switch between multiple games and have their information update when I make a move in each game, so I can play different games at once.
 #### Priority: Ideal
-- As a user I want to be able to play against multiple of my friends at the same time, so I can switch between different games at once.
+- As a user I want to be able to tell how many games I have won and lost.
 
 ## Graphical User Interface (GUI)
 #### Priority: Essential
 - As a user I want to be able to have a Graphical User Interface to interact with so I can easily play the game and so the application is aesthetically pleasing to look at.
-
-## Multiplayer
-#### Priority: Ideal
-- As a user I want to be able to play against another user player, so I can play against my friends.
-- As a user I want to be able to play against multiple of my friends at the same time, so I can switch between different games at once.
-#### Priority: Optional
-- As a user I want to be able to use a chat function to talk to the enemy player, so I can comment about moves and talk to other users.
-
